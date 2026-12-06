@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RC Setlist. App de setlist para o Ableton Live</title>
+    <meta
+      name="description"
+      content="O RC Setlist é um app para Windows que controla o Ableton Live música por música. Músicas e seções vêm dos locators do seu Arranjo. O celular mostra a letra ou vira controle remoto."
+    />
+    <meta name="theme-color" content="#0e0e0e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="RC Setlist. App de setlist para o Ableton Live" />
+    <meta
+      property="og:description"
+      content="Clique numa música e o Live pula pra ela. Músicas e seções são lidas dos locators do seu Arranjo. Grátis por 10 dias no Windows."
+    />
+    <meta property="og:image" content="https://ntworm.github.io/rc-setlist-desktop/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://ntworm.github.io/rc-setlist-desktop/pt-br/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ntworm.github.io/rc-setlist-desktop/pt-br/" />
+    <link rel="alternate" hreflang="en" href="https://ntworm.github.io/rc-setlist-desktop/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://ntworm.github.io/rc-setlist-desktop/pt-br/" />
+    <link rel="alternate" hreflang="x-default" href="https://ntworm.github.io/rc-setlist-desktop/" />
+    <link rel="icon" href="../assets/brand/rc-setlist-icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Ir para o conteúdo</a>
+
+    <header class="top" id="top">
+      <a class="brand" href="#top" aria-label="RC Setlist">
+        <img src="../assets/brand/rc-setlist-logo-horizontal.svg" alt="RC Setlist" width="138" height="32" />
+      </a>
+
+      <nav class="set-nav" aria-label="Página">
+        <a href="#stage" data-nav="stage"><i style="--c: #fcae92">01</i>Palco</a>
+        <a href="#markers" data-nav="markers"><i style="--c: #eafc92">02</i>Marcadores</a>
+        <a href="#network" data-nav="network"><i style="--c: #92fcbe">03</i>Rede</a>
+        <a href="#sheet" data-nav="sheet"><i style="--c: #92cafc">04</i>Ficha</a>
+        <a href="#trial" data-nav="trial"><i style="--c: #ee92fc">05</i>Teste</a>
+      </nav>
+
+      <button class="now" id="now" type="button" aria-label="Tocar ou parar o show de demonstração" title="Tocar ou parar o show de demonstração">
+        <span class="now-icon" id="nowIcon" aria-hidden="true"></span>
+        <span class="now-song" id="nowSong">GLASS FERRY</span>
+        <span class="now-section" id="nowSection">VERSE</span>
+        <span class="now-bar" id="nowBar">1.1</span>
+        <span class="now-beats" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+      </button>
+
+      <a class="lang" href="../" lang="en" hreflang="en" title="English page">EN</a>
+      <a class="cta small" href="https://gabworm.gumroad.com/l/rc-setlist-trial">Teste grátis</a>
+    </header>
+
+    <main id="content">
+      <!-- ============ Hero ============ -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">Para Ableton Live <span>/</span> Windows <span>/</span> 1.0.0</p>
+          <h1>RC<br />Setlist</h1>
+          <p class="lead">Um app de setlist para o Ableton Live no Windows.</p>
+          <p class="sub">
+            Clique numa música e o Live pula pra ela. Músicas e seções são lidas dos locators do seu Arranjo, sem configurar nada a mais.
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="https://gabworm.gumroad.com/l/rc-setlist-trial">
+              Começar o teste de 10 dias
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
+            </a>
+            <span class="fine">Chave pelo Gumroad. Um teste por computador.</span>
+          </div>
+        </div>
+
+        <div class="hero-app">
+          <p class="tag"><b class="live-dot"></b>Demo ao vivo <span>O app de verdade com um show de demonstração. Clique numa seção ou aperte play.</span></p>
+          <div class="window" id="window">
+            <div class="window-bar">
+              <img src="../assets/brand/rc-setlist-icon.svg" alt="" width="16" height="16" />
+              <span>RC Setlist</span>
+              <span class="window-keys" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <iframe
+              id="frameApp"
+              src="../demo/app/index.html?lang=pt"
+              title="App RC Setlist rodando um show de demonstração"
+              width="440"
+              height="560"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="ribbon-wrap">
+          <div class="ribbon-head">
+            <span>Seus locators</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
+            <span>o show</span>
+            <em id="ribbonRead"></em>
+          </div>
+          <div class="ribbon" id="ribbon" role="group" aria-label="O show de demonstração. Clique numa seção para ir até ela."></div>
+        </div>
+      </section>
+
+      <!-- ============ Stage ============ -->
+      <section class="part" id="stage">
+        <header class="row-head">
+          <i style="--c: #fcae92">01</i>
+          <h2>Palco</h2>
+          <span>Celulares na mesma rede</span>
+        </header>
+
+        <div class="stage">
+          <div class="stage-copy">
+            <p class="verse" aria-label="Tela de letra e controle remoto em qualquer celular.">
+              <span>Tela de letra</span>
+              <span>e controle remoto</span>
+              <span class="lit">em qualquer celular.</span>
+            </p>
+            <p class="body">
+              Leia o QR code do app para abrir no celular a página Display (letra sincronizada) ou a página Controle (transporte e setlist). Tudo roda na sua rede local, sem conta e sem nuvem.
+            </p>
+            <p class="hint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
+              Os dois celulares seguem o app lá de cima. Teste os controles no da direita.
+            </p>
+          </div>
+
+          <figure class="phone">
+            <figcaption><b>Display</b>letra para quem canta</figcaption>
+            <div class="device">
+              <iframe
+                id="frameDisplay"
+                src="../demo/performance/index.html?lang=pt"
+                title="Página Display do RC Setlist num celular"
+                width="390"
+                height="800"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </figure>
+
+          <figure class="phone">
+            <figcaption><b>Controle</b>transporte e setlist</figcaption>
+            <div class="device">
+              <iframe
+                id="frameControl"
+                class="mirror"
+                src="../demo/app/index.html?phone=1&amp;lang=pt"
+                title="Página Controle do RC Setlist num celular"
+                width="390"
+                height="800"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ Markers ============ -->
+      <section class="part" id="markers">
+        <header class="row-head">
+          <i style="--c: #eafc92">02</i>
+          <h2>Marcadores</h2>
+          <span>Ajustes por música e seção</span>
+        </header>
+
+        <div class="mark">
+          <div class="mark-copy">
+            <h3>Defina como cada seção toca.</h3>
+            <p class="body">
+              Dê dois cliques numa música ou seção no modo Edição. O editor à direita é o de verdade, aberto na seção que está tocando. Salve uma mudança e a página inteira acompanha.
+            </p>
+            <ul class="facts">
+              <li><b>Loop</b>para sempre, ou um número de vezes</li>
+              <li><b>Ao terminar</b>segue, para, ou pula a seção</li>
+              <li><b>Pular para</b>qualquer outra seção da música</li>
+              <li><b>Click</b>metrônomo ligado ou desligado numa seção</li>
+              <li><b>Andamento</b>cada música no seu andamento</li>
+              <li><b>Cor</b>catorze tons, claros e vivos</li>
+            </ul>
+          </div>
+
+          <div class="window flat">
+            <div class="window-bar">
+              <img src="../assets/brand/rc-setlist-icon.svg" alt="" width="16" height="16" />
+              <span>RC Setlist</span>
+              <span class="window-keys" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <iframe
+              id="frameMarker"
+              class="mirror"
+              src="../demo/app/index.html?mirror=1&amp;marker=now&amp;lang=pt"
+              title="Editor de seção do RC Setlist"
+              width="440"
+              height="700"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Network ============ -->
+      <section class="part" id="network">
+        <header class="row-head">
+          <i style="--c: #92fcbe">03</i>
+          <h2>Rede</h2>
+          <span>Sincronize mais de um computador</span>
+        </header>
+
+        <div class="rigs">
+          <div class="rigs-main">
+          <figure class="rig master">
+            <figcaption><b>Master</b><span>Main rig</span><em>controla a reprodução</em></figcaption>
+            <div class="screen">
+              <div class="desk">
+              <div class="live" aria-hidden="true"></div>
+              <div class="appwin">
+                <div class="window-bar">
+                  <img src="../assets/brand/rc-setlist-icon.svg" alt="" width="16" height="16" />
+                  <span>RC Setlist</span>
+                  <span class="window-keys" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <iframe class="mirror" src="../demo/app/index.html?mirror=1&amp;lang=pt" title="RC Setlist no computador master" width="440" height="560" loading="lazy"></iframe>
+              </div>
+              </div>
+            </div>
+          </figure>
+
+            <div class="net-copy">
+              <div>
+                <h3>Computadores de backup sincronizados.</h3>
+                <p class="body">
+                  Pareie outros computadores pela rede local. Os slaves repetem o que o master faz, num dos modos abaixo. Aperte play na tela grande pra ver.
+                </p>
+              </div>
+              <ul class="facts">
+                <li><b>Tudo</b>músicas, seções e reprodução</li>
+                <li><b>Transporte</b>só play e stop</li>
+                <li><b>Independente</b>pareado, operado na mão</li>
+                <li><b>Link</b>início e parada do Ableton Link</li>
+              </ul>
+            </div>
+          </div>
+          <div class="rigs-side">
+          <figure class="rig">
+            <figcaption><b>Slave</b><span>Keys rig</span><em><i></i>segue tudo <span data-ms="3">4 ms</span></em></figcaption>
+            <div class="screen">
+              <div class="desk">
+              <div class="live" aria-hidden="true"></div>
+              <div class="appwin">
+                <div class="window-bar">
+                  <img src="../assets/brand/rc-setlist-icon.svg" alt="" width="16" height="16" />
+                  <span>RC Setlist</span>
+                  <span class="window-keys" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <iframe class="mirror" src="../demo/app/index.html?mirror=1&amp;role=slave&amp;lang=pt" title="RC Setlist num computador slave" width="440" height="560" loading="lazy"></iframe>
+              </div>
+              </div>
+            </div>
+          </figure>
+          <figure class="rig">
+            <figcaption><b>Slave</b><span>Stage PC</span><em><i></i>segue tudo <span data-ms="6">7 ms</span></em></figcaption>
+            <div class="screen">
+              <div class="desk">
+              <div class="live" aria-hidden="true"></div>
+              <div class="appwin">
+                <div class="window-bar">
+                  <img src="../assets/brand/rc-setlist-icon.svg" alt="" width="16" height="16" />
+                  <span>RC Setlist</span>
+                  <span class="window-keys" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <iframe class="mirror" src="../demo/app/index.html?mirror=1&amp;role=slave&amp;lang=pt" title="RC Setlist num segundo computador slave" width="440" height="560" loading="lazy"></iframe>
+              </div>
+              </div>
+            </div>
+          </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Sheet ============ -->
+      <section class="part" id="sheet">
+        <header class="row-head">
+          <i style="--c: #92cafc">04</i>
+          <h2>Ficha</h2>
+          <span>Recursos e requisitos</span>
+        </header>
+
+        <div class="sheet">
+          <dl>
+            <h3>No app</h3>
+            <div><dt>Setlists</dt><dd>Arraste as músicas pra ordem do show. Salve quantos setlists precisar para um Live Set.</dd></div>
+            <div><dt>Arquivos</dt><dd>Exporte um setlist como pacote <code>.rcsetlist</code> ou em CSV.</dd></div>
+            <div><dt>Letras</dt><dd>Marque cada verso apertando Espaço enquanto a música toca, ou cole os tempos em LRC.</dd></div>
+            <div><dt>Atalhos</dt><dd>MIDI ou teclado para play, stop e música ou seção seguinte e anterior.</dd></div>
+            <div><dt>Guia</dt><dd>Um botão liga e desliga a faixa guia que você escolher.</dd></div>
+            <div><dt>Atualizações</dt><dd>Oferecidas no app e conferidas pela assinatura do vendedor.</dd></div>
+          </dl>
+          <dl>
+            <h3>O que você precisa</h3>
+            <div><dt>Computador</dt><dd>Windows 10 ou 11, 64 bits. O download traz uma versão para Mac, ainda não testada.</dd></div>
+            <div><dt>Live</dt><dd>Ableton Live com Remote Scripts. O app instala o RC Bridge pra você.</dd></div>
+            <div><dt>Celulares</dt><dd>Qualquer celular com navegador, na mesma rede, por HTTPS.</dd></div>
+            <div><dt>Licença</dt><dd>Um computador por chave. Funciona sem internet por até 14 dias seguidos.</dd></div>
+            <div><dt>Internet</dt><dd>Só para ativar e atualizar. No show, não precisa.</dd></div>
+            <div><dt>Suporte</dt><dd><a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ Trial ============ -->
+      <section class="part trial" id="trial">
+        <header class="row-head">
+          <i style="--c: #ee92fc">05</i>
+          <h2>Teste</h2>
+          <span>10 dias, todos os recursos</span>
+        </header>
+
+        <div class="trial-grid">
+          <div class="trial-lead">
+            <h3>Teste no seu próprio set.</h3>
+            <a class="cta" href="https://gabworm.gumroad.com/l/rc-setlist-trial">
+              Começar o teste de 10 dias
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
+            </a>
+            <span class="fine">Grátis. Os 10 dias começam na primeira ativação.</span>
+          </div>
+          <ol class="steps">
+            <li><b>01</b><span>Pegue uma chave de teste no Gumroad e execute <code>RC-Setlist-Setup-1.0.0.exe</code>.</span></li>
+            <li><b>02</b><span>Cole a chave. Deixe o app instalar o RC Bridge no Live.</span></li>
+            <li><b>03</b><span>No Live, escolha RCBridge em Control Surface. Seus locators aparecem como o show.</span></li>
+          </ol>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>O que acontece quando o teste termina?</summary>
+            <p>A tela de licença abre e as páginas do celular param de responder. Seus setlists e letras continuam no computador. Com uma chave paga você segue de onde parou.</p>
+          </details>
+          <details>
+            <summary>Precisa de internet no palco?</summary>
+            <p>Não. Depois de ativada, a licença paga funciona sem internet por até 14 dias e se renova em segundo plano quando o computador está online.</p>
+          </details>
+          <details>
+            <summary>O que é instalado no Live?</summary>
+            <p>O RC Bridge, um Remote Script. O app copia o script para a sua User Library e você seleciona RCBridge em Control Surface.</p>
+          </details>
+          <details>
+            <summary>Como o celular conecta?</summary>
+            <p>Seu computador serve as páginas por HTTPS na rede local. Marque o certificado como confiável uma vez por celular e depois leia o QR code em Rede.</p>
+          </details>
+          <details>
+            <summary>Posso usar no Mac?</summary>
+            <p>O download traz uma versão para Mac, para Apple silicon e Intel. Ela ainda não foi testada num Mac e não tem a notarização da Apple. Use o teste pra conferir antes de um show.</p>
+          </details>
+          <details>
+            <summary>Como transfiro uma chave paga?</summary>
+            <p>Cada chave funciona em um computador por vez. Escreva para gabwormtrad@gmail.com para transferir.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <img src="../assets/brand/rc-setlist-logo-horizontal.svg" alt="RC Setlist" width="104" height="24" />
+      <a href="https://ntworm.github.io/rc-setlist/">Extensão gratuita RC Setlist para o Live</a>
+      <a href="mailto:gabwormtrad@gmail.com">Suporte</a>
+      <a href="https://ntworm.github.io/">Gabriel Worm</a>
+      <small>Ableton e Live são marcas da Ableton AG. O RC Setlist não tem vínculo com a Ableton.</small>
+    </footer>
+
+    <script src="../assets/site.js"></script>
+  </body>
+</html>

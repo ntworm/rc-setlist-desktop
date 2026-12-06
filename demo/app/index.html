@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  Copyright (c) 2026 Gabriel Worm
+  SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+  Source: https://github.com/ntworm/ableton-rc-setlist
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RC Setlist</title>
+    <link rel="stylesheet" href="../shared/ui-system.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body class="rc-app rc-live">
+    <div id="app">
+      <header class="bar">
+        <nav class="tabs" id="tabs" role="tablist"></nav>
+        <div class="bar-side">
+          <div id="modeSwitch" class="mode-switch"></div>
+          <button id="btnLock" class="icon-btn" type="button" aria-pressed="false"></button>
+          <button id="btnStatus" class="status" type="button">
+            <span class="dot" id="statusDot"></span>
+            <span class="status-text" id="statusText"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view" id="view-show" data-view="show"></main>
+      <main class="view" id="view-setlists" data-view="setlists"></main>
+      <main class="view" id="view-settings" data-view="settings"></main>
+      <main class="view" id="view-network" data-view="network"></main>
+    </div>
+
+    <div id="menuLayer" class="menu-layer" hidden></div>
+    <div id="sheetLayer" class="sheet-layer" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="../demo-frame.js"></script>
+    <script>
+      // Landing page demo: the app window as it ships, with a made-up show
+      // and no connection to Live.
+      if (!new URLSearchParams(location.search).has('phone')) globalThis.rcDesktop = { demo: true };
+    </script>
+    <script src="../panel/qrcode.js"></script>
+    <script src="app-strings.js"></script>
+    <script>
+      // The page around the frame says which language it is in.
+      globalThis.rcDemoLang = new URLSearchParams(location.search).get('lang') === 'pt' ? 'pt' : 'en';
+      globalThis.RcStrings.setLang(globalThis.rcDemoLang);
+      document.documentElement.lang = globalThis.rcDemoLang === 'pt' ? 'pt-BR' : 'en';
+    </script>
+    <script src="demo-data.js"></script>
+    <script src="app-core.js"></script>
+    <script src="app-bar.js"></script>
+    <script src="app-show.js"></script>
+    <script src="app-setlists.js"></script>
+    <script src="app-settings.js"></script>
+    <script src="app-network.js"></script>
+    <script src="app-actions.js"></script>
+    <script src="../setlist/count-in.js"></script>
+    <script src="../setlist/marker-editor.js"></script>
+    <script src="demo-bridge.js"></script>
+  </body>
+</html>

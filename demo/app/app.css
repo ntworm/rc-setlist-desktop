@@ -1,0 +1,1874 @@
+/*
+ * Copyright (c) 2026 Gabriel Worm
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ * Source: https://github.com/ntworm/ableton-rc-setlist
+ */
+
+/*
+ * The app window. A narrow column beside Live, 420 px wide by default.
+ *
+ * Rules of the sheet:
+ *   - nothing to press is under 44 px (the floor asked for is 40);
+ *   - no text is under 14 px;
+ *   - one family, three sizes: 14 (labels and values), 16 (rows), 22+ (now);
+ *   - colour only says something: amber is "here", green is "playing / ok",
+ *     red is "stop / down". The chosen one is an inverted block, as in Live.
+ */
+
+.rc-app {
+  --pad: 12px;
+  --hit: 44px;
+  --row: 52px;
+  --bar: 48px;
+  /* Greys measured against the black of the page. The shared tokens are for
+     the panel inside Live, read on a studio monitor; here the secondary ink
+     and the faint one are lifted (9.7:1 and 5.2:1), and controls get an
+     outline that can be seen from the stage (2.8:1). Rows keep the quiet
+     rule. */
+  --ui-text-2: #b8b8b8;
+  --ui-text-3: #858585;
+  --ctl: #5a5a5a;
+  --tab-pad: 8px;
+  --t-s: 14px;
+  --t-m: 16px;
+  --narrow: 'wdth' 75;
+  --dense: 'wdth' 87.5;
+  height: 100%;
+  overflow: hidden;
+  font-size: var(--t-s);
+  line-height: 1.36;
+  font-variation-settings: var(--dense);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html:has(.rc-app) {
+  height: 100%;
+  overflow: hidden;
+}
+
+.rc-app [hidden] {
+  display: none !important;
+}
+
+.rc-app button {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.rc-app button:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+.rc-app svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.rc-app ::-webkit-scrollbar {
+  width: 8px;
+}
+.rc-app ::-webkit-scrollbar-thumb {
+  background: var(--ui-rule);
+}
+.rc-app ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: var(--bar) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+/* ===== Top bar ===== */
+
+.bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-width: 0;
+  border-bottom: 1px solid var(--ui-rule);
+  background: var(--ui-bg);
+}
+
+.tabs {
+  display: flex;
+  min-width: 0;
+  /* The first word starts on the same line as everything under it. */
+  margin-left: calc(var(--pad) - var(--tab-pad));
+}
+
+.rc-app .tab {
+  position: relative;
+  min-width: 44px;
+  padding: 0 var(--tab-pad);
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rc-app .tab:hover {
+  color: var(--ui-text);
+}
+
+.rc-app .tab[aria-selected='true'] {
+  color: var(--ui-text);
+  font-weight: 700;
+}
+
+.rc-app .tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  right: var(--tab-pad);
+  bottom: -1px;
+  left: var(--tab-pad);
+  height: 3px;
+  background: var(--ui-accent);
+}
+
+.bar-side {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+/* Edit or Show, beside the lock: written as the tabs are. */
+.mode-switch {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+.rc-app .icon-btn.mode-pencil {
+  height: var(--bar);
+}
+
+.rc-app .icon-btn.mode-pencil[aria-pressed='true'] {
+  background: none;
+  box-shadow: inset 0 -3px 0 var(--ui-accent);
+  color: var(--ui-accent);
+}
+
+.rc-app .icon-btn {
+  display: grid;
+  width: var(--hit);
+  height: var(--hit);
+  place-items: center;
+  color: var(--ui-text-2);
+}
+
+.rc-app .icon-btn:hover {
+  color: var(--ui-text);
+}
+
+.rc-app .icon-btn[aria-pressed='true'] {
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+}
+
+.rc-app .status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: var(--hit);
+  height: var(--hit);
+  justify-content: flex-end;
+  padding: 0 var(--pad) 0 8px;
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-text:empty {
+  display: none;
+}
+
+/* In the narrow window the red dot says it alone: the words would crush
+   the tabs together. */
+@media (max-width: 559px) {
+  .status-text {
+    display: none;
+  }
+}
+
+.rc-app .tab {
+  flex: 0 0 auto;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ui-text-3);
+}
+.dot.ok {
+  background: var(--ui-success);
+}
+.dot.warn {
+  background: var(--ui-accent);
+}
+.dot.down {
+  background: var(--ui-danger);
+}
+
+/* ===== Views ===== */
+
+.view {
+  display: none;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.view.on {
+  display: flex;
+}
+
+.scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* The Show is read from a distance; the other pages are read sitting down,
+   but their text stays at 14 px too: nothing in the app reads under 14 px,
+   and nothing to press goes under 40 px. */
+.page,
+.sheet,
+.menu {
+  --t-s: 14px;
+  --t-m: 16px;
+  --hit: 40px;
+}
+
+/* The three pages of lists keep a readable measure in a wide window. */
+.page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+/* ===== Show: the "now" strip ===== */
+
+.now {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.now-main {
+  min-width: 0;
+  padding: 10px var(--pad) 10px;
+}
+
+.now-top,
+.now-bottom {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* The time of the song, in the corner beside its name. */
+/* The time of the show, under the time of the song: same right edge. */
+.now-show {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.now-show b {
+  color: var(--ui-text);
+  font-size: var(--t-m);
+  font-weight: 700;
+}
+
+.now-clock {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ui-text-2);
+  font-size: var(--t-m);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.now-clock b {
+  color: var(--ui-text);
+  font-size: clamp(22px, 4.4vw, 30px);
+  font-weight: 800;
+}
+
+.now-song {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ui-text);
+  font-size: clamp(24px, 5.6vw, 34px);
+  font-weight: 800;
+  font-variation-settings: var(--narrow);
+  line-height: 1.32;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.now-section {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  align-items: center;
+  color: var(--ui-text-2);
+  font-size: clamp(16px, 4vw, 18px);
+  font-weight: 500;
+  line-height: 1.36;
+  white-space: nowrap;
+}
+
+/* When the line is short of room, the name of what comes next gives way;
+   the section that plays and its loop never do. */
+.now-section > span {
+  min-width: 0;
+  overflow: hidden;
+  font-variation-settings: var(--narrow);
+  text-overflow: ellipsis;
+}
+
+.now-section > i,
+.now-section > em {
+  flex: 0 0 auto;
+}
+
+.now-section b {
+  flex: 0 0 auto;
+  overflow: hidden;
+  color: var(--ui-accent);
+  font-weight: 800;
+  text-overflow: ellipsis;
+}
+
+.now-section i {
+  padding: 0 0.5em;
+  color: var(--ui-text-2);
+  font-style: normal;
+}
+
+.now-section .loop {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  background: var(--ui-loop-ink);
+  padding: 0 7px;
+  color: var(--ui-bg);
+  font-size: var(--t-m);
+  font-style: normal;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 26px;
+}
+
+.now-section .loop svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* One thin line under the name: the tempo, which flashes on the beat, and
+   the bar with its beat lights. No titles: the unit and the lights say it. */
+.readouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--ui-rule);
+}
+
+.ro {
+  display: flex;
+  min-width: 0;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ro + .ro {
+  border-left: 1px solid var(--ui-rule);
+}
+
+.ro b {
+  color: var(--ui-text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ro b.count {
+  color: var(--ui-accent);
+}
+
+.beats {
+  display: grid;
+  grid-auto-columns: 12px;
+  grid-auto-flow: column;
+  gap: 4px;
+}
+
+.beats i {
+  height: 16px;
+  background: var(--ctl);
+}
+
+.beats i.on {
+  background: var(--ui-text);
+}
+
+.beats i.on:first-child {
+  background: var(--ui-success);
+}
+
+/* The song going by. Green, amber in its last section, red in its last two
+   bars. The notches are where the sections start. */
+.progress {
+  position: relative;
+  height: 8px;
+  flex: 0 0 auto;
+  background: var(--ui-rule);
+}
+
+.progress > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--ui-success);
+}
+
+.progress.last > i {
+  background: var(--ui-accent);
+}
+
+.progress.end > i {
+  background: var(--ui-danger);
+}
+
+/* A section that loops does not move toward the end: the bar says so. */
+.progress.loop > i {
+  background: var(--ui-loop);
+}
+
+.now-section span.queued {
+  color: var(--ui-accent-ink);
+  font-weight: 800;
+}
+
+.rc-app.is-stopped .progress > i {
+  background: var(--ui-text-3);
+}
+
+#progressTicks i {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  background: var(--ui-bg);
+}
+
+.head-clock span {
+  color: var(--ui-text-2);
+  font-weight: 400;
+}
+
+/* ===== Show: the list ===== */
+
+/* Show mode: room after the last song, so it can also reach the top. */
+.rc-app.mode-show #songList::after {
+  content: '';
+  display: block;
+  height: 70vh;
+}
+
+.head-clock {
+  flex: 0 0 auto;
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.song {
+  border-bottom: 1px solid var(--ui-rule);
+}
+
+.song-row {
+  display: grid;
+  min-height: var(--row);
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0 var(--pad);
+  cursor: pointer;
+}
+
+.song-row:hover {
+  background: var(--ui-surface);
+}
+
+.song-n {
+  color: var(--ui-text-3);
+  font-size: var(--t-s);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.song-name {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--ui-text);
+  font-size: var(--t-m);
+  font-weight: 600;
+  font-variation-settings: var(--narrow);
+  line-height: 1.36;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-app.mode-edit .song-row {
+  grid-template-columns: 24px 30px minmax(0, 1fr) auto auto var(--hit);
+  padding-right: 0;
+}
+
+/* Where a song is taken to be moved. The whole row drags; this says so. */
+.song-grip {
+  display: grid;
+  height: var(--row);
+  align-items: center;
+  justify-items: start;
+  color: var(--ui-text-3);
+  cursor: grab;
+}
+
+.song-grip svg {
+  width: 16px;
+  height: 16px;
+  margin-left: -5px;
+}
+
+.song-row.dragging {
+  opacity: 0.4;
+}
+
+.song-row.drop-before {
+  box-shadow: inset 0 3px 0 var(--ui-accent);
+}
+
+.song-row.drop-after {
+  box-shadow: inset 0 -3px 0 var(--ui-accent);
+}
+
+/* The colour a song was given in its editor, as the stage page of the
+   extension shows it: a band at the edge, the number as a block in that
+   colour with dark ink, and a faint wash that is gone before the middle of
+   the row. The colour marks the song; it never carries text of its own. */
+.song.tinted {
+  box-shadow: inset 6px 0 0 var(--c);
+}
+
+.song.tinted .song-row {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c) 12%, transparent),
+    transparent 40%
+  );
+}
+
+.rc-app .song.tinted .song-n {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  background: var(--c);
+  color: var(--ui-bg);
+  font-weight: 800;
+}
+
+/* A section keeps its colour as a band only: the cell is too small for more. */
+.rc-app .section.tinted {
+  border-left: 4px solid var(--c);
+  padding-left: 4px;
+}
+
+.song-bpm {
+  padding-left: 10px;
+  color: var(--ui-text-3);
+  font-size: var(--t-s);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.song-time {
+  min-width: 50px;
+  padding-left: 12px;
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rc-app .song-fold {
+  display: grid;
+  width: var(--hit);
+  height: var(--row);
+  place-items: center end;
+  padding-right: 7px;
+  color: var(--ui-text-3);
+}
+
+.rc-app .song-fold:hover {
+  color: var(--ui-text);
+}
+
+.song.open .song-fold svg {
+  transform: rotate(180deg);
+}
+
+.song.done .song-name {
+  color: var(--ui-text-2);
+  font-weight: 500;
+}
+
+/* The song that plays is framed in amber, as a chosen card is, with a warm
+   wash on the far side. Its own colour stays where it was, inside the frame. */
+.song.current {
+  box-shadow: inset 0 0 0 2px var(--ui-accent);
+  background: linear-gradient(
+    90deg,
+    var(--ui-surface) 45%,
+    color-mix(in srgb, var(--ui-accent) 10%, var(--ui-surface))
+  );
+}
+
+.song.current.tinted {
+  box-shadow:
+    inset 0 0 0 2px var(--ui-accent),
+    inset 8px 0 0 var(--c);
+}
+
+.song.current .song-n,
+.song.current .song-time {
+  color: var(--ui-accent);
+  font-weight: 700;
+}
+
+.song.current .song-bpm {
+  color: var(--ui-text-2);
+}
+
+.song.current .song-name {
+  font-weight: 700;
+}
+
+.sections {
+  display: grid;
+  /* Small cells, three across in the narrowest window: the sections are the
+     detail of a song and must not weigh more than its name. */
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 4px;
+  padding: 0 var(--pad) 10px;
+}
+
+.rc-app .section {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--ctl);
+  background: var(--ui-bg);
+  padding: 0 7px;
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  font-weight: 500;
+  text-align: left;
+}
+
+.rc-app .section:hover {
+  border-color: var(--ui-text-2);
+  background: var(--ui-surface-raised);
+}
+
+.section > span:first-child {
+  overflow: hidden;
+  font-variation-settings: var(--narrow);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  color: var(--ui-text-2);
+  font-weight: 500;
+}
+
+.tag svg {
+  width: 12px;
+  height: 12px;
+}
+
+.tag .loop {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ui-loop-ink);
+  font-weight: 700;
+}
+
+.rc-app .section.skip > span:first-child {
+  color: var(--ui-text-3);
+  text-decoration: line-through;
+}
+
+/* The cell of the section that plays fills as the section goes by. */
+.section.here::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--p, 0%);
+  height: 5px;
+  background: var(--ui-bg);
+  opacity: 0.55;
+}
+
+.rc-app .section.past {
+  color: var(--ui-text-2);
+  font-weight: 500;
+}
+
+.rc-app .section.here,
+.rc-app .section.here:hover {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+  font-weight: 800;
+}
+
+.section.here .tag,
+.section.here .loop {
+  color: var(--ui-bg);
+}
+
+.rc-app .section.queued {
+  border-color: var(--ui-accent);
+  box-shadow: inset 0 0 0 2px var(--ui-accent);
+  color: var(--ui-accent);
+  animation: queued 0.9s steps(2, jump-none) infinite;
+}
+
+/* A flat volume fader in the app's own look: a square amber thumb on a thin rail. */
+.rc-app input.range {
+  width: 52%;
+  height: var(--hit);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.rc-app input.range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--ui-accent) 0 var(--fill, 50%),
+    var(--ctl) var(--fill, 50%) 100%
+  );
+}
+
+.rc-app input.range::-webkit-slider-thumb {
+  width: 14px;
+  height: 24px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ui-accent);
+  appearance: none;
+}
+
+.rc-app input.range:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.rc-app a.item {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rc-app .btn.learning {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+  animation: learning 0.9s steps(2, jump-none) infinite;
+}
+
+@keyframes learning {
+  50% {
+    background: transparent;
+    color: var(--ui-accent);
+  }
+}
+
+@keyframes queued {
+  50% {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+}
+
+.empty {
+  margin: auto;
+  max-width: 300px;
+  padding: 24px var(--pad);
+  text-align: center;
+}
+
+.empty h2 {
+  margin: 0 0 8px;
+  color: var(--ui-text);
+  font-size: var(--t-m);
+  font-weight: 700;
+}
+
+.empty p {
+  margin: 0;
+  color: var(--ui-text-2);
+}
+
+/* ===== Show: what stays at the foot ===== */
+
+.rc-app .alert {
+  display: flex;
+  min-height: var(--hit);
+  width: 100%;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--ui-rule);
+  padding: 6px var(--pad);
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  font-weight: 600;
+  text-align: left;
+}
+
+.rc-app .alert.danger {
+  background: var(--ui-danger);
+  color: #0e0e0e;
+}
+
+.alert.danger .dot {
+  background: #0e0e0e;
+}
+
+.alert > span:nth-child(2) {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.options {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) var(--hit);
+  gap: 6px;
+  border-top: 1px solid var(--ui-rule);
+  padding: 8px var(--pad) 6px;
+}
+
+.rc-app .opt,
+.rc-app select.opt {
+  height: var(--hit);
+  min-width: 0;
+  border: 1px solid var(--ctl);
+  border-radius: 0;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A Guide button without a guide track to switch. */
+.rc-app .opt[data-ready='false'] {
+  color: var(--ui-text-3);
+}
+
+.rc-app .opt:hover {
+  border-color: var(--ui-text-2);
+}
+
+.rc-app .opt[aria-pressed='true'] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+  font-weight: 700;
+}
+
+.rc-app select.opt,
+.rc-app select.field {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 6px center;
+  background-repeat: no-repeat;
+  padding: 0 24px 0 10px;
+  cursor: pointer;
+}
+
+.rc-app .opt.icon {
+  display: grid;
+  place-items: center;
+  color: var(--ui-text-2);
+}
+
+.transport {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr 1.7fr 1.2fr 1fr 1fr;
+  gap: 6px;
+  padding: 0 var(--pad) var(--pad);
+}
+
+.rc-app .tr {
+  position: relative;
+  display: grid;
+  height: 60px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--ctl);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.rc-app .tr:hover {
+  border-color: var(--ui-text-2);
+  background: var(--ui-surface-raised);
+}
+
+.tr svg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.rc-app .tr.play {
+  border-color: var(--ui-success);
+  color: var(--ui-success);
+}
+
+.tr.play svg {
+  width: 28px;
+  height: 28px;
+}
+
+.rc-app.is-playing .tr.play {
+  background: var(--ui-success);
+  color: var(--ui-bg);
+}
+
+.rc-app .tr.stop {
+  border-color: var(--ui-danger);
+  color: var(--ui-danger);
+}
+
+.hold {
+  position: absolute;
+  inset: 0 100% 0 0;
+  background: var(--ui-rule-strong);
+}
+
+.tr.stop .hold {
+  background: var(--ui-danger-soft);
+}
+
+.tr.holding .hold {
+  right: 0;
+  transition: right 0.45s linear;
+}
+
+/* ===== Lists of the other pages ===== */
+
+.group-title {
+  margin: 0;
+  padding: 20px var(--pad) 7px;
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.group {
+  border-top: 1px solid var(--ui-rule);
+}
+
+.item {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--ui-rule);
+  padding: 8px var(--pad);
+}
+
+.item.tap {
+  cursor: pointer;
+}
+
+.item.tap:hover {
+  background: var(--ui-surface);
+}
+
+.item.current {
+  box-shadow: inset 3px 0 0 var(--ui-accent);
+}
+
+.item-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.item-title {
+  overflow: hidden;
+  color: var(--ui-text);
+  font-size: var(--t-m);
+  font-weight: 600;
+  line-height: 1.36;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-title.wrap {
+  white-space: normal;
+}
+
+.item-sub {
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+}
+
+.item-sub.down {
+  color: var(--ui-danger-ink);
+}
+
+.item-sub.here {
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+.item-value {
+  flex: 0 0 auto;
+  color: var(--ui-text);
+  font-size: var(--t-m);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.item-value.muted {
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-weight: 500;
+}
+
+.item .icon-btn {
+  margin-right: calc(-1 * var(--pad));
+  justify-items: end;
+  padding-right: 9px;
+}
+
+.item > svg {
+  margin-right: -7px;
+  color: var(--ui-text-3);
+}
+
+.rc-app .btn {
+  display: inline-flex;
+  min-width: 0;
+  height: var(--hit);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--ctl);
+  background: var(--ui-surface-raised);
+  padding: 0 14px;
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rc-app .btn:hover {
+  border-color: var(--ui-text-2);
+}
+
+.rc-app .btn.primary {
+  border-color: var(--ui-text);
+  background: var(--ui-text);
+  color: var(--ui-bg);
+  font-weight: 700;
+}
+
+.rc-app .btn.danger {
+  border-color: var(--ui-danger);
+  color: var(--ui-danger-ink);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+  padding: var(--pad);
+}
+
+.note {
+  margin: 0;
+  padding: 10px var(--pad) 0;
+  color: var(--ui-text-2);
+}
+
+/* A choice among two or three: the chosen one is the inverted block. */
+.seg {
+  display: grid;
+  flex: 0 0 auto;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border: 1px solid var(--ctl);
+}
+
+.rc-app .seg button {
+  height: var(--hit);
+  min-width: 44px;
+  overflow: hidden;
+  padding: 0 6px;
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-app .seg button + button {
+  border-left: 1px solid var(--ctl);
+}
+
+.rc-app .seg button[aria-pressed='true'] {
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+  font-weight: 700;
+}
+
+.rc-app .seg:not(.wide) button {
+  padding: 0 12px;
+}
+
+.seg.wide {
+  margin: 0 var(--pad);
+}
+
+/* Songs or lyrics, under the name of the open setlist. */
+.set-view {
+  margin-bottom: 4px;
+}
+
+/* A switch, as on a phone. */
+.rc-app .switch {
+  position: relative;
+  width: 52px;
+  height: var(--hit);
+  flex: 0 0 auto;
+}
+
+.switch::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 13px);
+  right: 0;
+  left: 0;
+  height: 26px;
+  border: 1px solid var(--ctl);
+  background: var(--ui-surface-raised);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 9px);
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  background: var(--ui-text-2);
+  transition: left 0.12s ease;
+}
+
+.switch[aria-checked='true']::before {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+}
+
+.switch[aria-checked='true']::after {
+  left: 30px;
+  background: var(--ui-bg);
+}
+
+.rc-app .field {
+  width: 100%;
+  min-width: 0;
+  height: var(--hit);
+  border: 1px solid var(--ctl);
+  border-radius: 0;
+  background: var(--ui-bg);
+  padding: 0 10px;
+  color: var(--ui-text);
+  font-size: var(--t-m);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.rc-app textarea.field {
+  height: 120px;
+  padding: 10px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.rc-app .field::placeholder {
+  color: var(--ui-text-3);
+}
+
+.inline-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: var(--pad);
+}
+
+/* ===== Settings: the QR code ===== */
+
+.qr-block {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 14px var(--pad) 4px;
+}
+
+.qr {
+  display: grid;
+  width: 216px;
+  height: 216px;
+  place-items: center;
+  background: #ffffff;
+}
+
+.qr img,
+.qr canvas {
+  display: block;
+  width: 192px;
+  height: 192px;
+}
+
+.qr-url {
+  max-width: 100%;
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  overflow-wrap: anywhere;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.steps {
+  margin: 0;
+  padding: 4px var(--pad) 14px calc(var(--pad) + 22px);
+  color: var(--ui-text);
+}
+
+.steps li {
+  padding: 3px 0;
+}
+
+.mock-box {
+  margin: 28px var(--pad) 0;
+  border: 1px dashed var(--ui-rule-strong);
+}
+
+.mock-box .group-title {
+  padding-top: 12px;
+}
+
+.mock-box .item:last-child {
+  border-bottom: 0;
+}
+
+/* ===== Setlist opened ===== */
+
+.crumb {
+  display: flex;
+  min-height: var(--row);
+  align-items: center;
+  border-bottom: 1px solid var(--ui-rule);
+}
+
+.rc-app .crumb-back {
+  display: flex;
+  height: var(--row);
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  padding: 0 10px 0 6px;
+  color: var(--ui-accent);
+  font-size: var(--t-s);
+  font-weight: 600;
+}
+
+.crumb-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--ui-text);
+  font-size: var(--t-m);
+  font-weight: 700;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grip {
+  display: grid;
+  width: 24px;
+  height: var(--hit);
+  flex: 0 0 auto;
+  place-items: center start;
+  color: var(--ui-text-3);
+  cursor: grab;
+}
+
+.grip svg {
+  width: 16px;
+  height: 16px;
+  margin-left: -5px;
+}
+
+.item.dragging {
+  opacity: 0.4;
+}
+
+.item.drop-before {
+  box-shadow: inset 0 3px 0 var(--ui-accent);
+}
+
+.item.drop-after {
+  box-shadow: inset 0 -3px 0 var(--ui-accent);
+}
+
+/* ===== Menu, sheet, toast ===== */
+
+.menu-layer,
+.sheet-layer {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+}
+
+.sheet-layer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.menu {
+  position: absolute;
+  min-width: 220px;
+  max-width: calc(100vw - 16px);
+  border: 1px solid var(--ctl);
+  background: var(--ui-surface-raised);
+}
+
+.rc-app .menu button {
+  display: flex;
+  width: 100%;
+  min-height: var(--hit);
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  font-weight: 500;
+  text-align: left;
+}
+
+.rc-app .menu button:hover {
+  background: var(--ui-surface-soft);
+}
+
+.rc-app .menu button.danger {
+  color: var(--ui-danger-ink);
+}
+
+.menu button svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ui-accent);
+}
+
+.menu button .gap {
+  width: 16px;
+  flex: 0 0 auto;
+}
+
+.st-row {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  white-space: nowrap;
+}
+
+.st-row .dot:not(.ok):not(.down):not(.warn) {
+  background: transparent;
+}
+
+.st-l {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.st-v {
+  padding-left: 14px;
+  color: var(--ui-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-app .menu button > span:first-child:not(.gap) {
+  flex: 1 1 auto;
+}
+
+.menu button > svg:last-child {
+  color: var(--ui-text-3);
+}
+
+.menu hr {
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--ui-rule);
+}
+
+.sheet {
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100% - 24px);
+  flex-direction: column;
+  border: 1px solid var(--ctl);
+  border-bottom: 0;
+  background: var(--ui-surface);
+}
+
+.sheet-head {
+  display: flex;
+  min-height: var(--row);
+  flex: 0 0 auto;
+  align-items: center;
+  border-bottom: 1px solid var(--ui-rule);
+  padding-left: var(--pad);
+}
+
+.sheet-head h2 {
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--t-m);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheet-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.sheet-foot {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 1px solid var(--ui-rule);
+  padding: var(--pad);
+}
+
+.form-row {
+  display: grid;
+  gap: 6px;
+  padding: 12px var(--pad) 0;
+}
+
+.form-row:last-child {
+  padding-bottom: 14px;
+}
+
+.form-row > label,
+.form-row > .label {
+  color: var(--ui-text-2);
+  font-size: var(--t-s);
+  font-weight: 500;
+}
+
+.form-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+/* The Jump to select carries a whole section name, so it gets the room. */
+.form-pair-jump {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+/* Fourteen hues along the spectrum, light above, vivid below. */
+/* Two rows of fourteen, the order of the palette kept: the block of colour
+   has to leave the sheet room for the fields that matter, so the swatches
+   are short bars, not squares. */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.rc-app .swatch {
+  height: 30px;
+  background: var(--c);
+}
+
+.rc-app .swatch:hover {
+  box-shadow: inset 0 0 0 2px var(--ui-bg);
+}
+
+.rc-app .swatch[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 2px var(--ui-bg),
+    0 0 0 2px var(--ui-text);
+  position: relative;
+  z-index: 1;
+}
+
+/* The No colour button is not a colour: it sits at the end of the block,
+   small enough not to eat the room of the fields below it. */
+.rc-app .swatch-clear {
+  justify-self: start;
+  height: 30px;
+  padding: 0 10px;
+}
+
+.rc-app .swatch-clear[aria-pressed='true'] {
+  border-color: var(--ui-text);
+}
+
+.toast {
+  position: fixed;
+  z-index: 60;
+  right: var(--pad);
+  bottom: 150px;
+  left: var(--pad);
+  max-width: 420px;
+  margin: 0 auto;
+  border: 1px solid var(--ctl);
+  background: var(--ui-surface-soft);
+  padding: 12px 14px;
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ===== Wider windows ===== */
+
+@media (min-width: 560px) {
+  .rc-app {
+    --tab-pad: 14px;
+  }
+}
+
+@media (min-width: 620px) {
+  .now {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .now-clock b {
+    font-size: 22px;
+  }
+  .readouts {
+    grid-template-columns: auto auto;
+    border-top: 0;
+    border-left: 1px solid var(--ui-rule);
+  }
+  .ro {
+    height: 100%;
+    padding: 0 24px;
+  }
+  .ro b {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 760px) {
+  .rc-app {
+    --pad: 16px;
+  }
+  .sheet-layer {
+    align-items: center;
+  }
+  .sheet {
+    border-bottom: 1px solid var(--ui-rule-strong);
+  }
+}
+
+/* The live app has no mockup switches. */
+body.rc-live .mock-box {
+  display: none;
+}
+
+/* The help: short parts, each with its title. */
+.help {
+  padding: 0 var(--pad) 16px;
+  color: var(--ui-text);
+}
+
+.help-h {
+  margin: 16px 0 6px;
+  color: var(--ui-text);
+  font-size: var(--t-s);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.help p {
+  margin: 0 0 8px;
+  color: var(--ui-text-2);
+  line-height: 1.5;
+}
+
+.help code {
+  color: var(--ui-text);
+  white-space: nowrap;
+}
+
+/* The logs: the last lines, newest at the bottom. */
+.log-box {
+  max-height: 46vh;
+  margin: 0 var(--pad);
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid var(--ui-rule);
+  color: var(--ui-text-2);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.note.warn {
+  color: var(--ui-accent);
+}
+
+/* The first steps, until Live answers. */
+.steps-empty {
+  max-width: 360px;
+  text-align: left;
+}
+
+.steps-empty h2 {
+  text-align: center;
+}
+
+.first-steps {
+  margin: 16px 0;
+  padding-left: 22px;
+  color: var(--ui-text);
+}
+
+.first-steps li {
+  padding: 8px 0;
+}
+
+.first-steps b {
+  display: block;
+}
+
+.first-steps span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ui-text-2);
+}
+
+.first-steps .btn {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.steps-empty > p {
+  text-align: center;
+}
+
+/* The setup of the first run. */
+.setup {
+  padding: 0 var(--pad);
+  color: var(--ui-text);
+}
+
+.setup p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.setup-status {
+  color: var(--ui-text-2);
+}
+
+.setup-status.ok {
+  color: var(--ui-success);
+}
+
+.setup-status.warn {
+  color: var(--ui-accent);
+}
+
+/* The licence gate: the app waits behind it until a key is active. */
+.license-gate[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--pad);
+  background: var(--ui-bg);
+  overflow: auto;
+}
+
+.license-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.license-card .note:empty {
+  display: none;
+}
+
+.license-card h2 {
+  margin: 0 0 12px;
+  padding: 0 var(--pad);
+  color: var(--ui-text);
+  font-size: var(--t-m);
+}
+
+/* In the narrowest window the tabs take the narrow letters of the font, so
+   the four of them and the icons fit in English as in Portuguese. */
+@media (max-width: 479px) {
+  .rc-app {
+    --tab-pad: 6px;
+  }
+  .rc-app .tab {
+    font-variation-settings: var(--narrow);
+  }
+}
+
+/* The setup takes the whole window: it is the first thing the app asks. */
+.sheet-layer.full {
+  align-items: stretch;
+  background: var(--ui-bg);
+}
+
+.sheet-layer.full .sheet {
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  border: 0;
+  background: var(--ui-bg);
+}
+
+.sheet-layer.full .sheet-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  overflow: auto;
+}
+
+.sheet-layer.full .setup {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.sheet-layer.full .btn-row {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}

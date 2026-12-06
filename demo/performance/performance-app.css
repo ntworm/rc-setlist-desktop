@@ -1,0 +1,997 @@
+/*
+ * Copyright (c) 2026 Gabriel Worm
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
+/*
+ * The stage page in the language of the app window: black ground, one rule
+ * between things, no boxes with round corners, upper-case mono labels, amber
+ * only for "here", and the colour of a song kept for its own stripe. It is
+ * loaded after performance.css and changes how the page looks, not what it
+ * shows or what it sends: the ids and the data are the same.
+ */
+
+body.performance-page {
+  --pad: 12px;
+  --ui-text-2: #b8b8b8;
+  --ui-text-3: #858585;
+  --ctl: #5a5a5a;
+  --ui-border: var(--ui-rule);
+  --ui-muted: var(--ui-text-2);
+  --ui-accent-strong: var(--ui-accent);
+  background: var(--ui-bg);
+  font-variation-settings: 'wdth' 87.5;
+}
+
+body.performance-page .stage-shell {
+  gap: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+/* ===== Top bar: as the bar of the app ===== */
+body.performance-page .stage-topbar {
+  flex: 0 0 48px;
+  min-height: 48px;
+  align-items: stretch;
+  gap: 8px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-rule);
+  background: var(--ui-bg);
+  padding: 0 var(--pad);
+}
+
+body.performance-page .stage-brand,
+body.performance-page .stage-brand-copy {
+  align-items: center;
+}
+
+body.performance-page .stage-brand-mark {
+  display: none;
+}
+
+body.performance-page .stage-brand-copy {
+  display: flex;
+  gap: 8px;
+}
+
+body.performance-page .stage-brand-copy strong {
+  color: var(--ui-text);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+body.performance-page .stage-brand-copy small {
+  color: var(--ui-text-2);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+body.performance-page .stage-tools {
+  align-items: stretch;
+  gap: 4px;
+}
+
+body.performance-page .stage-status {
+  min-height: 0;
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  color: var(--ui-text-2);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+body.performance-page .status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+body.performance-page .language-select,
+body.performance-page .fullscreen-button {
+  min-height: 0;
+  height: 44px;
+  align-self: center;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ui-text-2);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+body.performance-page .fullscreen-button[aria-pressed='true'] {
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+}
+
+/* ===== The two blocks: song and section ===== */
+body.performance-page .stage-grid {
+  gap: 0;
+}
+
+body.performance-page .left-stage-column {
+  gap: 0;
+}
+
+body.performance-page .display-card,
+body.performance-page .telemetry-card {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+body.performance-page .now-playing {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0;
+}
+
+body.performance-page .display-card {
+  padding: 12px var(--pad);
+}
+
+body.performance-page .active-song,
+body.performance-page .active-section {
+  border-bottom: 1px solid var(--ui-rule);
+  border-left: 3px solid var(--ui-text-3);
+}
+
+body.performance-page .active-section {
+  border-left-color: var(--ui-accent);
+}
+
+body.performance-page .card-main {
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+}
+
+body.performance-page .card-label {
+  color: var(--ui-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+body.performance-page .card-value {
+  margin-top: 6px;
+  color: var(--ui-text);
+  font-size: clamp(30px, 11vw, 52px);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.12;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+body.performance-page .active-section .card-value {
+  color: var(--ui-accent);
+}
+
+body.performance-page .card-notes {
+  text-align: left;
+}
+
+body.performance-page .perf-badges {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+body.performance-page .perf-badge {
+  border-width: 1px;
+  border-radius: 0;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body.performance-page .loop-badge {
+  border-color: var(--ui-loop);
+  color: var(--ui-loop-ink);
+}
+body.performance-page .stop-badge {
+  border-color: var(--ui-danger);
+  color: var(--ui-danger-ink);
+}
+body.performance-page .next-badge {
+  border-color: var(--ui-info);
+  color: var(--ui-info-ink);
+}
+body.performance-page .bpm-badge {
+  border-color: var(--ui-success);
+  color: var(--ui-success-ink);
+}
+
+body.performance-page .loop-iteration {
+  border-radius: 0;
+  border-color: var(--ui-accent);
+  color: var(--ui-accent-ink);
+}
+
+body.performance-page .card-footer {
+  margin-top: 10px;
+  border-top: 0;
+  padding-top: 0;
+  color: var(--ui-text-2);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+body.performance-page .card-footer strong {
+  color: var(--ui-text);
+  font-weight: 700;
+}
+
+/* ===== Telemetry: the strip of the app, three cells split by a rule ===== */
+body.performance-page .performance-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  height: auto;
+  border-bottom: 1px solid var(--ui-rule);
+}
+
+body.performance-page .telemetry-card {
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px var(--pad);
+  text-align: left;
+}
+
+body.performance-page .telemetry-card + .telemetry-card {
+  border-left: 1px solid var(--ui-rule);
+}
+
+body.performance-page .telemetry-card .card-label {
+  font-size: 12px;
+}
+
+body.performance-page .timecode-display,
+body.performance-page .bpm-display {
+  color: var(--ui-text);
+  --readout-size: clamp(20px, 6.4vw, 30px);
+  font-size: min(var(--readout-size), calc(100cqi / (var(--glyphs) * 0.66)));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+body.performance-page .bar-card .timecode-display {
+  color: var(--ui-accent);
+}
+
+body.performance-page .song-timecode {
+  color: var(--ui-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.performance-page .click-state {
+  color: var(--ui-success-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ===== Lyrics: sung text on the ground, with no box ===== */
+body.performance-page .lyrics-card {
+  padding: 8px var(--pad) 0;
+}
+
+body.performance-page .lyrics-card .card-label {
+  text-align: left;
+}
+
+body.performance-page .lyric-line {
+  color: var(--ui-text-3);
+}
+
+body.performance-page .lyric-line.active {
+  color: var(--ui-accent-ink);
+}
+
+/* ===== Phone in portrait, or any narrow window: one column ===== */
+@media (max-width: 759px) {
+  body.performance-page.has-lyrics .stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  body.performance-page .left-stage-column {
+    grid-template-rows: auto auto;
+  }
+
+  body.performance-page .performance-footer {
+    min-height: 136px;
+  }
+
+  body.performance-page .timecode-display {
+    font-size: min(
+      var(--readout-size),
+      calc(100cqi / (var(--glyphs-stacked, var(--glyphs)) * 0.66))
+    );
+  }
+
+  body.performance-page .now-playing {
+    grid-auto-rows: auto;
+  }
+
+  body.performance-page .card-value {
+    -webkit-line-clamp: 2;
+  }
+
+  body.performance-page.has-lyrics .lyrics-card {
+    border-top: 0;
+  }
+}
+
+/* ===== Wide: song and section side by side, lyrics beside them ===== */
+@media (min-width: 760px) {
+  body.performance-page .now-playing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.performance-page.has-lyrics .stage-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  body.performance-page.has-lyrics .lyrics-card {
+    border-left: 1px solid var(--ui-rule);
+  }
+}
+
+/* Things performance.css leaves for its own boxes. */
+body.performance-page .stats-card,
+body.performance-page #clickCard,
+body.performance-page #clickCard.click-on {
+  background: none;
+  box-shadow: none;
+}
+
+body.performance-page .stage-brand-copy small {
+  display: none;
+}
+
+body.performance-page .stage-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.performance-page .stage-tools {
+  flex: 0 0 auto;
+}
+
+body.performance-page .stage-brand-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* As in the app: on a narrow screen the dot says it alone. */
+@media (max-width: 559px) {
+  body.performance-page #statusText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+body.performance-page .card-value {
+  font-size: clamp(26px, 8.6vw, 42px);
+}
+
+@media (min-width: 760px) {
+  body.performance-page .card-value {
+    font-size: clamp(36px, 5vw, 64px);
+  }
+}
+
+/* ===== Readouts centred in their cells, on any width ===== */
+body.performance-page .telemetry-card {
+  align-items: center;
+  text-align: center;
+}
+
+body.performance-page .telemetry-card .card-label,
+body.performance-page .timecode-display,
+body.performance-page .bpm-display {
+  text-align: center;
+}
+
+body.performance-page .timecode-card > div {
+  justify-content: center;
+}
+
+/* ===== The performer reads the lyrics: they get the stage ===== */
+/* Wide window with lyrics: a thin band for song and section, the lyrics as
+   large as the window allows, the readouts in a strip below. The song is the
+   large name; the section is the small one. */
+@media (min-width: 760px) and (min-height: 501px) {
+  body.performance-page.has-lyrics .stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  body.performance-page.has-lyrics .left-stage-column {
+    display: contents;
+  }
+
+  body.performance-page.has-lyrics .now-playing {
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-auto-rows: auto;
+    border-bottom: 1px solid var(--ui-rule);
+  }
+
+  body.performance-page.has-lyrics .now-playing .display-card {
+    padding: 8px var(--pad);
+    border-bottom: 0;
+  }
+
+  body.performance-page.has-lyrics .now-playing .card-value {
+    margin-top: 2px;
+    font-size: clamp(30px, min(7vh, 4.4vw), 68px);
+    line-height: 1.05;
+  }
+
+  body.performance-page.has-lyrics .active-section .card-value {
+    font-size: clamp(20px, min(4vh, 2.4vw), 38px);
+  }
+
+  body.performance-page.has-lyrics .now-playing .card-footer {
+    margin-top: 2px;
+  }
+
+  body.performance-page.has-lyrics .lyrics-card {
+    grid-row: 2;
+    border-left: 0;
+    padding: 6px var(--pad) 0;
+    --t-stage-lyric: clamp(38px, min(8.4vh, 5.4vw), 128px);
+  }
+
+  body.performance-page.has-lyrics .lyric-line {
+    text-align: center;
+    font-size: clamp(30px, min(6.6vh, 4.3vw), 100px);
+    line-height: 1.12;
+  }
+
+  body.performance-page.has-lyrics .lyric-line.active {
+    font-size: var(--t-stage-lyric);
+  }
+
+  body.performance-page.has-lyrics .performance-footer {
+    grid-row: 3;
+    border-top: 1px solid var(--ui-rule);
+    border-bottom: 0;
+    height: auto;
+    --readout-size: clamp(20px, 2.5vw, 34px);
+  }
+
+  body.performance-page.has-lyrics .telemetry-card {
+    padding: 6px var(--pad);
+  }
+
+  body.performance-page.has-lyrics .lyrics-container {
+    padding-block: 10%;
+  }
+
+  body.performance-page.has-lyrics .timecode-display {
+    white-space: nowrap;
+  }
+}
+
+/* The cell label sits in the flow, above its readout, not in the corner. */
+body.performance-page .telemetry-card .card-label {
+  position: static;
+}
+
+body.performance-page .telemetry-card {
+  justify-content: center;
+  gap: 2px;
+}
+
+body.performance-page.has-lyrics .now-playing .card-footer {
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 12px;
+}
+
+body.performance-page.has-lyrics .now-playing .card-footer strong {
+  text-align: left;
+}
+
+/* With lyrics the title of the card says nothing the text does not. */
+body.performance-page.has-lyrics .lyrics-card > .card-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* offsetTop of a line is measured from the nearest positioned ancestor; the
+   scroll that centres the active line reads it, so the container must be it. */
+body.performance-page .lyrics-container {
+  position: relative;
+}
+
+/* ===== Phone, second pass (05/12) =====
+   On a phone the stage page exists for one thing: the singer reads the line
+   being sung now. The lyrics take the screen, centred, the line of now large;
+   song and section shrink to one centred line each above them; the clock is
+   one quiet strip at the foot; full screen is an icon. */
+
+@media (max-width: 759px), (max-height: 500px) {
+  html body.performance-page .fullscreen-button {
+    display: grid;
+    width: 44px;
+    padding: 0;
+    place-items: center;
+    font-size: 0;
+    color: var(--ui-text-2);
+  }
+
+  html body.performance-page .fullscreen-button::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='square'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='square'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  html body.performance-page .fullscreen-button[aria-pressed='true'] {
+    background: none;
+    color: var(--ui-accent);
+  }
+
+  html body.performance-page .fullscreen-button[aria-pressed='true']::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='square'%3E%3Cpath d='M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='square'%3E%3Cpath d='M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'/%3E%3C/svg%3E");
+  }
+
+  html body.performance-page .stage-topbar {
+    flex-basis: 44px;
+    min-height: 44px;
+  }
+
+  html body.performance-page .stage-brand-copy strong {
+    font-size: 13px;
+  }
+
+  /* Song and section: two centred lines, no boxes, no labels. */
+  html body.performance-page .display-card.active-song,
+  html body.performance-page .display-card.active-section {
+    border: 0;
+    padding: 0 var(--pad);
+  }
+
+  html body.performance-page .active-song {
+    padding-top: 10px !important;
+  }
+
+  html body.performance-page .active-section {
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid var(--ui-rule) !important;
+  }
+
+  html body.performance-page .now-playing .card-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  html body.performance-page .now-playing .card-main {
+    align-items: center;
+    text-align: center;
+    padding: 0;
+  }
+
+  html body.performance-page .now-playing .card-value {
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-size: 22px;
+    line-height: 1.3;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-line-clamp: unset;
+  }
+
+  html body.performance-page .active-section .card-value {
+    font-size: 18px;
+  }
+
+  html body.performance-page .now-playing .perf-badges {
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  html body.performance-page .now-playing .perf-badges:empty,
+  html body.performance-page .card-notes:empty {
+    display: none;
+  }
+
+  html body.performance-page .now-playing .card-footer {
+    display: none;
+  }
+
+  html body.performance-page .loop-iteration {
+    margin: 4px auto 0;
+  }
+
+  /* Lyrics: the screen. */
+  html body.performance-page .lyrics-card {
+    padding: 0 var(--pad);
+  }
+
+  html body.performance-page .lyrics-card > .card-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  html body.performance-page .lyrics-container {
+    margin-top: 0;
+    padding-block: 45%;
+    text-align: center;
+    mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+  }
+
+  html body.performance-page .lyric-line {
+    padding: 8px 0;
+    color: #7a7a7a;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  html body.performance-page .lyric-line.active {
+    color: var(--ui-accent-ink);
+    font-size: clamp(32px, 9.5vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  /* The clock: one quiet strip at the foot. */
+  html body.performance-page .performance-footer {
+    border-top: 1px solid var(--ui-rule);
+    border-bottom: 0;
+  }
+
+  html body.performance-page .telemetry-card {
+    align-items: center;
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  html body.performance-page .telemetry-card .card-label {
+    text-align: center;
+  }
+
+  html body.performance-page .timecode-display,
+  html body.performance-page .bpm-display {
+    text-align: center;
+  }
+}
+
+/* Phone upright: one column, lyrics between song and clock. */
+@media (max-width: 759px) {
+  html body.performance-page .stage-grid,
+  html body.performance-page.has-lyrics .stage-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html body.performance-page .left-stage-column {
+    display: contents;
+  }
+
+  html body.performance-page .now-playing {
+    order: 1;
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  html body.performance-page .lyrics-card {
+    order: 2;
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  html body.performance-page .performance-footer {
+    order: 3;
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* Without lyrics, song and section take the room the lyrics leave. */
+  html body.performance-page:not(.has-lyrics) .now-playing {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  html body.performance-page:not(.has-lyrics) .now-playing .card-value {
+    font-size: clamp(28px, 9vw, 40px);
+    white-space: normal;
+  }
+
+  html body.performance-page:not(.has-lyrics) .active-section .card-value {
+    font-size: clamp(24px, 7.5vw, 34px);
+  }
+}
+
+/* Phone on its side: song and clock on the left, lyrics on the right. */
+@media (min-width: 560px) and (max-height: 500px) {
+  html body.performance-page.has-lyrics .stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  html body.performance-page .left-stage-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  html body.performance-page .now-playing {
+    display: block;
+  }
+
+  html body.performance-page .lyrics-container {
+    padding-block: 35%;
+  }
+
+  html body.performance-page .lyric-line {
+    font-size: 18px;
+  }
+
+  html body.performance-page .lyric-line.active {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 759px), (max-height: 500px) {
+  /* The singer needs the words; tempo and the next cue live in the strip
+     below and in the operator's screen. Loop and stop stay: they change what
+     happens next on stage. */
+  html body.performance-page .now-playing .bpm-badge,
+  html body.performance-page .now-playing .next-badge {
+    display: none;
+  }
+
+  /* The song outranks the clock (THEME_CONTRACT section 4). The readouts
+     set their own size, so the cap goes on them, not on the strip. */
+  html body.performance-page .performance-footer,
+  html body.performance-page .timecode-display,
+  html body.performance-page .bpm-display {
+    --readout-size: 20px;
+  }
+}
+
+@media (min-width: 560px) and (max-height: 500px) {
+  html body.performance-page .now-playing .card-value {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 24px;
+  }
+
+  html body.performance-page .active-section .card-value {
+    font-size: 20px;
+  }
+
+  html body.performance-page .lyric-line {
+    font-size: 20px;
+  }
+
+  html body.performance-page .lyric-line.active {
+    font-size: 34px;
+  }
+
+  /* The left column is narrow: the cells give their side padding to the
+     clock so it stays above the stage floor. */
+  html body.performance-page .telemetry-card {
+    padding-inline: 2px;
+  }
+
+  /* A long show's "63:40 / 1:18:41" does not fit one line of a third of the
+     column: elapsed and total stack, as on the phone upright. */
+  html body.performance-page .timecode-display {
+    white-space: normal;
+    line-height: 1.15;
+    font-size: min(
+      var(--readout-size),
+      calc(100cqi / (var(--glyphs-stacked, var(--glyphs)) * 0.66))
+    );
+  }
+
+  html body.performance-page .timecode-display > span {
+    display: block;
+    white-space: nowrap;
+  }
+}
+/* ===== Phone, third pass (05/12): balance =====
+   The lyrics were given too much; the clock at the foot was cramped and the
+   left of the phone on its side sat empty. Song and section grow a step, the
+   clock strip gets real cells, and on its side the left column fills. */
+
+@media (max-width: 759px), (max-height: 500px) {
+  html body.performance-page .stage-topbar {
+    flex-basis: 48px;
+    min-height: 48px;
+  }
+
+  html body.performance-page .stage-brand-copy strong,
+  html body.performance-page .language-select,
+  html body.performance-page .stage-status {
+    font-size: 15px;
+  }
+
+  html body.performance-page .fullscreen-button::before {
+    width: 24px;
+    height: 24px;
+  }
+
+  html body.performance-page .now-playing .card-value {
+    font-size: 26px;
+  }
+
+  html body.performance-page .active-section .card-value {
+    font-size: 21px;
+  }
+
+  html body.performance-page .performance-footer {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  html body.performance-page .telemetry-card {
+    gap: 4px;
+    padding: 12px 8px;
+  }
+
+  html body.performance-page .telemetry-card .card-label {
+    font-size: 13px;
+  }
+
+  html body.performance-page .performance-footer .timecode-display {
+    font-size: min(24px, calc(100cqi / (var(--glyphs-stacked, var(--glyphs)) * 0.66)));
+  }
+
+  html body.performance-page .performance-footer .bar-card .timecode-display,
+  html body.performance-page .performance-footer .bpm-display {
+    font-size: min(32px, calc(100cqi / (var(--glyphs) * 0.66)));
+  }
+
+  html body.performance-page .song-timecode,
+  html body.performance-page .click-state {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 759px) {
+  html body.performance-page .performance-footer {
+    min-height: 168px;
+  }
+
+  html body.performance-page .lyric-line {
+    font-size: 20px;
+  }
+
+  html body.performance-page .lyric-line.active {
+    font-size: clamp(28px, 8.4vw, 36px);
+  }
+
+  html body.performance-page .lyrics-container {
+    padding-block: 30%;
+  }
+}
+
+@media (min-width: 560px) and (max-height: 500px) {
+  html body.performance-page.has-lyrics .stage-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  html body.performance-page .left-stage-column {
+    justify-content: stretch;
+  }
+
+  html body.performance-page .now-playing {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--ui-rule);
+  }
+
+  html body.performance-page .active-section {
+    border-bottom: 0 !important;
+  }
+
+  html body.performance-page .now-playing .card-value {
+    font-size: 32px;
+  }
+
+  html body.performance-page .active-section .card-value {
+    font-size: 26px;
+  }
+
+  html body.performance-page .performance-footer {
+    flex: 0 0 auto;
+    min-height: 44%;
+    border-top: 0;
+  }
+
+  html body.performance-page .performance-footer .timecode-display {
+    font-size: min(28px, calc(100cqi / (var(--glyphs-stacked, var(--glyphs)) * 0.66)));
+  }
+
+  html body.performance-page .performance-footer .bar-card .timecode-display,
+  html body.performance-page .performance-footer .bpm-display {
+    font-size: min(36px, calc(100cqi / (var(--glyphs) * 0.66)));
+  }
+}
+
+/* Phone without lyrics, upright or on its side: song and section take the
+   whole stage above the clock strip, in one column. */
+@media (max-width: 759px), (max-height: 500px) {
+  html body.performance-page:not(.has-lyrics) .stage-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html body.performance-page:not(.has-lyrics) .left-stage-column {
+    display: contents;
+  }
+
+  html body.performance-page:not(.has-lyrics) .now-playing {
+    order: 1;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  html body.performance-page:not(.has-lyrics) .performance-footer {
+    order: 3;
+    flex: 0 0 auto;
+  }
+}

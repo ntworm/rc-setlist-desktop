@@ -1,0 +1,1592 @@
+/* RC Setlist landing. The page takes its look from the app: black ground,
+   Martian Mono, structure from rules, orange only on what is current, and the
+   colours of the songs as the only other colour. No cards, no shadows. */
+
+@font-face {
+  font-family: 'Martian Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+  src: url('../demo/fonts/MartianMono-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../demo/fonts/BarlowSemiCondensed-500-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../demo/fonts/BarlowSemiCondensed-700-latin.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --surface: #141414;
+  --raised: #1a1a1a;
+  --rule: #333333;
+  --rule-soft: #222222;
+  --text: #f2f2f2;
+  --display: #e4e4e4;
+  --text-2: #a0a0a0;
+  --text-3: #636363;
+  --accent: #ffa133;
+  --accent-ink: #ffb35c;
+  --ok: #30d158;
+  --song: #fcae92;
+  /* The page is a column of 1320px at most: the rest is room at the sides. */
+  --edge: max(clamp(20px, 4vw, 64px), calc((100vw - 1320px) / 2));
+  --bar: 56px;
+  --mono: 'Martian Mono', ui-monospace, monospace;
+  --lyric: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.65 var(--mono);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+img,
+svg,
+iframe {
+  display: block;
+}
+iframe {
+  border: 0;
+  background: var(--bg);
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+code {
+  font: inherit;
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 50;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 8px 12px;
+}
+
+/* ===== The bar: the page's own Show header ===== */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--bar);
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0 var(--edge);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+.top > * {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  padding-right: 28px;
+  text-decoration: none;
+}
+.brand img {
+  height: 26px;
+  width: auto;
+}
+
+.set-nav {
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+}
+.set-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 14px;
+  color: var(--text-2);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  font-stretch: 87.5%;
+  transition: color 180ms;
+}
+.set-nav a i,
+.row-head i {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 10px;
+  line-height: 1;
+  padding: 4px 4px 3px;
+  color: var(--bg);
+  background: var(--c);
+}
+.set-nav a:hover {
+  color: var(--text);
+}
+.set-nav a[aria-current='true'] {
+  color: var(--text);
+}
+.set-nav a[aria-current='true']::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.now {
+  gap: 12px;
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  background: none;
+  color: var(--text);
+  font: 600 12px/1 var(--mono);
+  font-stretch: 87.5%;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.now:hover {
+  background: var(--surface);
+}
+.now-icon {
+  width: 12px;
+  height: 12px;
+  background: var(--ok);
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+.now.playing .now-icon {
+  background: #ff375f;
+  clip-path: none;
+}
+.now-section {
+  color: var(--accent-ink);
+}
+.now-section::before {
+  content: '›';
+  color: var(--text-3);
+  margin-right: 12px;
+}
+.now-bar {
+  min-width: 4.5ch;
+  text-align: right;
+  font-stretch: 112.5%;
+  font-size: 13px;
+}
+.now-beats {
+  display: flex;
+  gap: 3px;
+}
+.now-beats b {
+  width: 9px;
+  height: 14px;
+  background: var(--rule);
+}
+.now-beats b.on {
+  background: var(--display);
+}
+.now-beats b.on:first-child {
+  background: var(--ok);
+}
+
+.lang {
+  padding: 0 16px;
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lang:hover {
+  color: var(--text);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 24px;
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 14px;
+  font-stretch: 100%;
+  transition: background 180ms;
+}
+.cta svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+.cta:hover {
+  background: #ffb95e;
+}
+.cta.small {
+  align-self: center;
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+/* ===== Hero ===== */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--hd, 442) * 1px * var(--hz, 1));
+  column-gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(24px, 4vh, 56px) var(--edge) 0;
+  overflow: hidden;
+}
+/* The wash the app puts behind the current song, at the size of a room. */
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -10%;
+  top: -20%;
+  width: 70%;
+  height: 120%;
+  background: radial-gradient(closest-side, var(--song), transparent 70%);
+  opacity: 0.085;
+  pointer-events: none;
+  transition: background 600ms;
+}
+.hero > * {
+  position: relative;
+}
+
+.kicker {
+  color: var(--text-2);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  font-stretch: 87.5%;
+}
+.kicker span {
+  color: var(--text-3);
+  margin: 0 6px;
+}
+h1 {
+  margin: 14px 0 22px -0.04em;
+  color: var(--display);
+  text-transform: uppercase;
+  font-weight: 800;
+  font-stretch: 112.5%;
+  /* As large as the room the app window leaves beside it. */
+  font-size: clamp(56px, calc((min(100vw, 1448px) - 178px - var(--hd, 442) * 1px * var(--hz, 1)) / 5.8), 152px);
+  white-space: nowrap;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.lead {
+  max-width: 27ch;
+  color: var(--text);
+  font-size: clamp(18px, 1.7vw, 26px);
+  line-height: 1.25;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+}
+.sub {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: var(--text-2);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-top: 32px;
+}
+.fine {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--text);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: 87.5%;
+  white-space: nowrap;
+}
+.tag span {
+  color: var(--text-2);
+  text-transform: none;
+  font-weight: 400;
+  margin-left: 6px;
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--ok);
+}
+
+.window {
+  width: 442px;
+  max-width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+.window iframe {
+  width: 440px;
+}
+/* On a narrow screen the window shrinks whole, as a picture of itself would. */
+.window {
+  zoom: var(--fit, 1);
+}
+/* Beside the title the app is shown a little smaller than life, in a window
+   taller than wide, so the whole set fits: the page script works out its
+   width (--hd), its scale and its height. */
+.hero-app .window {
+  width: calc(var(--hd, 442) * 1px);
+  zoom: var(--hz, 1);
+}
+.hero-app .window iframe {
+  width: calc(var(--hd, 442) * 1px - 2px);
+}
+#frameApp {
+  height: var(--hh, 560px);
+}
+.mark .window {
+  zoom: var(--mz, 1);
+}
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 0 0 10px;
+  background: #1b1b1b;
+  border-bottom: 1px solid var(--rule);
+  color: var(--text);
+  font: 400 12px/1 'Segoe UI', system-ui, sans-serif;
+}
+.window-keys {
+  display: flex;
+  margin-left: auto;
+  height: 100%;
+}
+.window-keys i {
+  position: relative;
+  width: 44px;
+}
+.window-keys i::before,
+.window-keys i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-color: #cfcfcf;
+}
+.window-keys i:nth-child(1)::before {
+  width: 10px;
+  margin-left: -5px;
+  border-top: 1px solid #cfcfcf;
+}
+.window-keys i:nth-child(2)::before {
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 -5px;
+  border: 1px solid #cfcfcf;
+}
+.window-keys i:nth-child(3)::before,
+.window-keys i:nth-child(3)::after {
+  width: 13px;
+  margin-left: -6.5px;
+  border-top: 1px solid #cfcfcf;
+  transform: rotate(45deg);
+}
+.window-keys i:nth-child(3)::after {
+  transform: rotate(-45deg);
+}
+
+/* ===== The ribbon: the Arrangement, as the app reads it ===== */
+
+.ribbon-wrap {
+  grid-column: 1 / -1;
+  margin: clamp(24px, 4vh, 48px) calc(var(--edge) * -1) 0;
+  padding: 0 var(--edge);
+  border-top: 1px solid var(--rule);
+}
+.ribbon-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  color: var(--text-2);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  font-stretch: 87.5%;
+}
+.ribbon-head svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 2.5;
+}
+.ribbon-head span:nth-of-type(2) {
+  color: var(--text);
+}
+.ribbon-head em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--accent-ink);
+}
+.ribbon {
+  position: relative;
+  display: flex;
+  height: 76px;
+  margin-bottom: -1px;
+  border-left: 1px solid var(--rule);
+}
+.ribbon .song {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--rule);
+  border-top: 3px solid var(--c);
+}
+.ribbon .song-name {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  overflow: hidden;
+  color: var(--text-2);
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 600;
+  font-stretch: 75%;
+}
+/* A name that does not fit its song ends in an ellipsis. */
+.ribbon .song-name span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ribbon .song-name i {
+  flex: none;
+  font-style: normal;
+  font-weight: 800;
+  padding: 3px 3px 2px;
+  line-height: 1;
+  color: var(--bg);
+  background: var(--c);
+}
+.ribbon .song.current .song-name {
+  color: var(--text);
+}
+.ribbon .sections {
+  display: flex;
+  flex: 1;
+  border-top: 1px solid var(--rule-soft);
+}
+.ribbon .sections button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--rule-soft);
+  background: none;
+  cursor: pointer;
+}
+.ribbon .sections button:first-child {
+  border-left: 0;
+}
+/* The locator flag. */
+.ribbon .sections button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 4px solid transparent;
+  border-left-color: var(--text-3);
+  border-top-color: var(--text-3);
+}
+.ribbon .sections button:hover {
+  background: var(--raised);
+}
+.ribbon .sections button.past {
+  background: #171717;
+}
+.ribbon .sections button.here {
+  background: rgba(255, 161, 51, 0.16);
+}
+.ribbon .sections button.here::before {
+  border-left-color: var(--accent);
+  border-top-color: var(--accent);
+}
+.ribbon .head {
+  position: absolute;
+  top: -3px;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ===== Parts of the page, headed like songs in the set ===== */
+
+.part {
+  padding: 0 var(--edge) clamp(56px, 9vh, 112px);
+  border-top: 1px solid var(--rule);
+}
+.row-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  margin: 0 calc(var(--edge) * -1) clamp(36px, 6vh, 72px);
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--rule-soft);
+  text-transform: uppercase;
+}
+.row-head i {
+  font-size: 13px;
+  padding: 6px 6px 5px;
+}
+.row-head h2 {
+  font-size: 18px;
+  font-weight: 800;
+  font-stretch: 100%;
+  color: var(--display);
+}
+.row-head span {
+  margin-left: auto;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-stretch: 87.5%;
+}
+.body {
+  max-width: 44ch;
+  color: var(--text-2);
+}
+.part h3 {
+  color: var(--display);
+  text-transform: uppercase;
+  font-weight: 800;
+  font-stretch: 112.5%;
+  font-size: clamp(26px, 3.2vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  word-spacing: -0.34em;
+}
+
+/* ===== Stage ===== */
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+/* Written the way the Display writes a song: the line being sung is lit. */
+.verse {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+  margin-bottom: 36px;
+  font-family: var(--lyric);
+  font-weight: 500;
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.12;
+  color: #6d6d6d;
+}
+.verse .lit {
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 1.42em;
+  line-height: 1.05;
+  margin-top: 0.08em;
+}
+.hint {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 44ch;
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 12px;
+}
+.hint svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.phone figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 12px;
+  color: var(--text-2);
+  font-size: 11px;
+  font-stretch: 87.5%;
+}
+.phone figcaption b {
+  color: var(--text);
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 12px;
+}
+/* An object, not a control: the one place a corner is round. */
+.device {
+  --scale: 0.74;
+  width: calc(390px * var(--scale) + 18px);
+  height: calc(800px * var(--scale) + 18px);
+  padding: 8px;
+  border: 1px solid #4a4a4a;
+  border-radius: 30px;
+  background: #050505;
+  overflow: hidden;
+}
+.device iframe {
+  width: 390px;
+  height: 800px;
+  transform: scale(var(--scale));
+  transform-origin: 0 0;
+  border-radius: 28px;
+}
+
+/* ===== Markers ===== */
+
+.mark {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(442px * var(--mz, 1));
+  column-gap: clamp(32px, 7vw, 120px);
+  align-items: center;
+}
+.mark-copy h3 {
+  max-width: 18ch;
+  margin-bottom: 20px;
+}
+
+/* ===== Network: three computers, one show ===== */
+
+/* The master on the left and the two slaves stacked on its right, all three
+   in one look. The row may be wider than the page column, and stops growing
+   where the two slaves would no longer fit the height of the browser window.
+   The master is half as wide again as a slave; what the section has to say
+   goes under it, beside the second slave. */
+.rigs {
+  --row: min(calc(100vw - 96px), 2060px, calc((100vh - 263px) * 2.222 + 32px));
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: start;
+  width: var(--row);
+  margin-inline: calc((100% - var(--row)) / 2);
+}
+.rigs-main,
+.rigs-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rigs-side {
+  row-gap: 20px;
+}
+/* What each screen is drawn at: the master is a 2K monitor, the slaves are
+   smaller screens, where the same windows take more of the glass. --dw is
+   the width of the desktop, --lane the height of a track in Live. */
+.rig {
+  --dw: 1000;
+  --lane: 41px;
+  min-width: 0;
+}
+.rig.master {
+  --dw: 1326;
+  --lane: 59px;
+}
+/* A narrower window has no room for that: the master goes on top. */
+@media (max-width: 1400px) {
+  .rigs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 32px;
+    width: min(100%, max(760px, calc((100vh - 170px) * 16 / 9)));
+    margin-inline: auto;
+  }
+  .rigs-main,
+  .rigs-side {
+    display: contents;
+  }
+  .rig.master,
+  .net-copy {
+    grid-column: 1 / -1;
+  }
+  .net-copy {
+    order: 1;
+  }
+}
+.rig figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-stretch: 87.5%;
+  white-space: nowrap;
+}
+.rig figcaption b {
+  padding: 5px 8px 4px;
+  border: 1px solid var(--rule);
+  color: var(--text);
+  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 1;
+}
+.rig.master figcaption b {
+  background: var(--display);
+  border-color: var(--display);
+  color: var(--bg);
+}
+.rig figcaption span {
+  color: var(--text);
+  font-weight: 600;
+}
+.rig figcaption em {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-style: normal;
+  overflow: hidden;
+}
+.rig figcaption em i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--ok);
+}
+.rig figcaption em span {
+  color: var(--ok);
+  font-weight: 600;
+}
+/* A monitor on its stand. What it shows is drawn 1326px wide and scaled
+   whole to the monitor: Live on two thirds of the screen, the app on the
+   other third at its full height, as the app is meant to sit on a stage. */
+.screen {
+  display: flex;
+  justify-content: flex-end;
+  aspect-ratio: 16 / 9;
+  padding: 6px;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  background: #060606;
+  overflow: hidden;
+}
+.rig::after {
+  content: '';
+  display: block;
+  width: 24%;
+  height: 18px;
+  margin: 0 auto;
+  background:
+    linear-gradient(#4a4a4a, #4a4a4a) bottom / 100% 3px no-repeat,
+    linear-gradient(#262626, #181818) top / 26% 100% no-repeat;
+}
+.desk {
+  position: relative;
+  flex: none;
+  width: calc(var(--dw) * 1px);
+  height: calc(var(--dw) * 9px / 16);
+  background: #15181c;
+  zoom: var(--s, 0.5);
+}
+/* The app window takes the right third of the screen, at its full height.
+   On the slaves it is the app's narrow window, 442px wide. On the master,
+   a larger monitor, it is 580px wide, so it reads a little smaller there. */
+.appwin {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 442px;
+  height: 746px;
+  border-left: 1px solid #000;
+  background: var(--bg);
+  zoom: 0.7541;
+}
+.appwin iframe {
+  width: 441px;
+  height: 714px;
+}
+.master .appwin {
+  width: 580px;
+  height: 979px;
+  zoom: 0.7621;
+}
+.master .appwin iframe {
+  width: 579px;
+  height: 947px;
+}
+/* Live beside the app: a drawing of its Arrangement with the set in it. The
+   greys and the type here are Live's, not the page's. */
+.live {
+  --l-bg: #1f1f1f;
+  --l-surface: #2e2e2e;
+  --l-field: #171717;
+  --l-line: #111;
+  --l-edge: #505050;
+  --l-text: #c4c4c4;
+  --l-on: #e2ad45;
+  --l-play: #56cf5e;
+  position: absolute;
+  inset: 0 33.333% 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--l-surface);
+  color: var(--l-text);
+  font: 500 9px/1 'Segoe UI', system-ui, Arial, sans-serif;
+  letter-spacing: 0;
+  user-select: none;
+}
+/* Live's title bar at the scale of the app's beside it. */
+.live .window-bar {
+  flex: none;
+  zoom: 0.7541;
+}
+.master .live .window-bar {
+  zoom: 0.7621;
+}
+.live .window-bar span:first-of-type {
+  white-space: nowrap;
+  overflow: hidden;
+}
+.l-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: #cfcfcf;
+}
+.l-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--l-line);
+  white-space: nowrap;
+}
+.l-box,
+.l-field {
+  padding: 4px 6px;
+  border: 1px solid var(--l-edge);
+  background: #3a3a3a;
+}
+.l-field {
+  border-color: var(--l-field);
+  background: var(--l-field);
+  color: #dedede;
+  font-variant-numeric: tabular-nums;
+}
+.l-pos {
+  min-width: 50px;
+  text-align: center;
+}
+.l-gap {
+  flex: 1;
+}
+.l-key {
+  position: relative;
+  width: 20px;
+  height: 17px;
+  border: 1px solid var(--l-edge);
+  background: #3a3a3a;
+}
+.l-key::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--l-text);
+}
+.l-key.l-play::before {
+  width: 0;
+  height: 0;
+  margin: -4px 0 0 -3px;
+  border: solid transparent;
+  border-width: 4px 0 4px 7px;
+  border-left-color: var(--l-text);
+  background: none;
+}
+.l-key.l-rec::before {
+  border-radius: 50%;
+}
+.live.rolling .l-play {
+  border-color: var(--l-play);
+  background: var(--l-play);
+}
+.live.rolling .l-play::before {
+  border-left-color: #111;
+}
+/* The whole set in one line, and the stretch of it the view shows. */
+.l-over {
+  position: relative;
+  flex: none;
+  height: 12px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--l-line);
+  background: var(--l-field);
+}
+.l-over-set {
+  display: flex;
+  gap: 1px;
+  height: 100%;
+}
+.l-over-set b {
+  background: color-mix(in srgb, var(--c) 60%, #171717);
+}
+.l-over > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 1px solid #e4e4e4;
+}
+.l-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.l-view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--l-bg);
+}
+.l-roll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 112px),
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 28px);
+  will-change: transform;
+}
+.l-ruler,
+.l-locs {
+  position: relative;
+  flex: none;
+  height: 16px;
+  border-bottom: 1px solid var(--l-line);
+  background: #2a2a2a;
+  font-size: 8px;
+}
+.l-ruler span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 4px 0 0 3px;
+  border-left: 1px solid #6a6a6a;
+  color: #9c9c9c;
+}
+.l-locs {
+  background: #252525;
+}
+.l-locs span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 4px 2px 0 10px;
+  overflow: hidden;
+  color: #cdcdcd;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.l-locs span.song {
+  color: #fff;
+  font-weight: 700;
+}
+.l-locs span::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 4px;
+  border: solid transparent;
+  border-width: 3.5px 0 3.5px 6px;
+  border-left-color: currentColor;
+}
+.l-lane {
+  position: relative;
+  flex: none;
+  height: var(--lane);
+  border-bottom: 1px solid var(--l-line);
+}
+.l-fill {
+  flex: 1;
+  border-bottom: 1px solid var(--l-line);
+}
+.l-lane.l-main,
+.l-th.l-main {
+  flex: none;
+  height: 22px;
+}
+.l-clip {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c) 58%, #1f1f1f);
+}
+.l-clip span {
+  flex: none;
+  height: 11px;
+  padding: 2px 0 0 3px;
+  overflow: hidden;
+  background: var(--c);
+  color: #141414;
+  font-size: 7.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.l-clip i {
+  flex: 1;
+  margin: 2px 0;
+  background: rgba(0, 0, 0, 0.66);
+  -webkit-mask: var(--w) 0 0 / 112px 100% repeat-x;
+  mask: var(--w) 0 0 / 112px 100% repeat-x;
+}
+.l-head {
+  position: absolute;
+  left: 220px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #f4f4f4;
+}
+/* Live keeps the track names on the right of the Arrangement. */
+.l-heads {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 118px;
+  border-left: 1px solid var(--l-line);
+}
+.l-set {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--l-line);
+}
+.l-set b {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 4px 6px 4px 0;
+  border-right-color: var(--l-text);
+}
+.l-set b:last-child {
+  border-width: 4px 0 4px 6px;
+  border-left-color: var(--l-text);
+}
+.l-th {
+  position: relative;
+  display: flex;
+  flex: none;
+  height: var(--lane);
+  align-items: flex-start;
+  gap: 3px;
+  padding: 3px 14px 0 0;
+  border-bottom: 1px solid var(--l-line);
+  background: #363636;
+}
+.l-th span {
+  flex: 1;
+  height: 14px;
+  padding: 3px 5px 0;
+  overflow: hidden;
+  background: #969ca1;
+  color: #111;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.l-th b,
+.l-th em {
+  flex: none;
+  width: 16px;
+  height: 14px;
+  background: var(--l-on);
+  color: #111;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+}
+.l-th em {
+  width: 14px;
+  background: var(--l-field);
+  color: #a8a8a8;
+}
+.l-th.l-main em {
+  width: auto;
+  padding: 0 4px;
+}
+/* A level meter on each track: it only moves while the set plays. */
+.l-th u {
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  bottom: 4px;
+  width: 5px;
+  overflow: hidden;
+  background: var(--l-field);
+}
+.l-th u::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--l-play);
+  transform: scaleY(0);
+  transform-origin: 0 100%;
+}
+.live.rolling .l-th u::after {
+  animation: l-meter 0.52s steps(5) infinite alternate;
+}
+.live.rolling .l-th:nth-child(odd) u::after {
+  animation-duration: 0.37s;
+}
+.live.rolling .l-th:nth-child(3n) u::after {
+  animation-duration: 0.71s;
+  animation-delay: -0.2s;
+}
+@keyframes l-meter {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(0.88);
+  }
+}
+.l-foot {
+  flex: none;
+  height: 24px;
+  border-top: 1px solid var(--l-line);
+  background: #292929;
+}
+
+.net-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  margin-top: clamp(40px, 7vh, 72px);
+}
+.net-copy h3 {
+  margin-bottom: 18px;
+}
+.facts {
+  border-top: 1px solid var(--rule);
+}
+.facts li {
+  display: grid;
+  grid-template-columns: 16ch 1fr;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--text);
+  font-size: 14px;
+}
+.facts b {
+  color: var(--display);
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.mark .facts {
+  max-width: 560px;
+  margin-top: 32px;
+}
+
+/* ===== Sheet ===== */
+
+.sheet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(32px, 6vw, 96px);
+}
+.sheet dl {
+  border-bottom: 1px solid var(--rule);
+}
+.sheet h3 {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(22px, 2.4vw, 32px);
+}
+.sheet dl > div {
+  display: grid;
+  grid-template-columns: 11ch 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.sheet dl > div:last-child {
+  border-bottom: 0;
+}
+.sheet dt {
+  color: var(--display);
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 800;
+  font-stretch: 100%;
+}
+.sheet dd {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ===== Trial ===== */
+
+.trial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.trial-lead h3 {
+  margin-bottom: 32px;
+  font-size: clamp(36px, 5.4vw, 84px);
+  line-height: 0.95;
+}
+.trial-lead .fine {
+  display: block;
+  margin-top: 14px;
+}
+.steps {
+  border-top: 1px solid var(--rule);
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 5ch 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--text-2);
+}
+.steps b {
+  color: var(--text);
+  font-weight: 800;
+  font-stretch: 112.5%;
+}
+
+.faq {
+  margin-top: clamp(48px, 8vh, 96px);
+  border-top: 1px solid var(--rule);
+  columns: 2;
+  column-gap: clamp(32px, 6vw, 96px);
+}
+.faq details {
+  break-inside: avoid;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '+';
+  color: var(--text-2);
+  font-weight: 400;
+}
+.faq details[open] summary::after {
+  content: '−';
+  color: var(--accent);
+}
+.faq details p {
+  max-width: 56ch;
+  padding: 0 0 18px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* ===== Foot ===== */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 28px var(--edge) 40px;
+  border-top: 1px solid var(--rule);
+  color: var(--text-2);
+  font-size: 12px;
+}
+.foot img {
+  height: 22px;
+  width: auto;
+  margin-right: 12px;
+}
+.foot a {
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rule);
+}
+.foot a:hover {
+  color: var(--text);
+}
+.foot small {
+  flex-basis: 100%;
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+/* ===== Narrower windows ===== */
+
+/* The bar at the top runs out of room for the song name before the rest. */
+@media (max-width: 1320px) {
+  .now-song {
+    display: none;
+  }
+  .now-section::before {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .set-nav a {
+    padding: 0 10px;
+  }
+  .set-nav a i {
+    display: none;
+  }
+  .now-song {
+    display: none;
+  }
+  .now-section::before {
+    display: none;
+  }
+  .stage {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    row-gap: 48px;
+  }
+  .stage-copy {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 960px) {
+  .set-nav {
+    visibility: hidden;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+  .hero-app {
+    justify-self: center;
+    max-width: 100%;
+  }
+  h1 {
+    font-size: clamp(52px, 15vw, 132px);
+  }
+  .hero::before {
+    width: 140%;
+    right: -20%;
+    top: 30%;
+    height: 70%;
+  }
+  .tag span {
+    display: none;
+  }
+  .net-copy,
+  .rigs,
+  .mark,
+  .sheet,
+  .trial-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+  .mark .window {
+    justify-self: center;
+  }
+  .rigs {
+    row-gap: 32px;
+    width: 100%;
+  }
+  .rig.master,
+  .net-copy {
+    grid-column: auto;
+  }
+  .faq {
+    columns: 1;
+  }
+  .ribbon .song-name {
+    font-size: 0;
+    gap: 0;
+  }
+  .ribbon .song-name i {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* A phone shows the right side of each monitor, where the app is. */
+  .screen {
+    aspect-ratio: 1 / 1;
+  }
+  :root {
+    --bar: 52px;
+  }
+  .now {
+    flex: 1;
+    justify-content: center;
+    border-left: 0;
+  }
+  .set-nav,
+  .lang {
+    display: none;
+  }
+  .brand {
+    padding-right: 14px;
+  }
+  .brand img {
+    height: 22px;
+  }
+  .cta.small {
+    flex: none;
+    margin-left: 12px;
+    white-space: nowrap;
+  }
+  .now {
+    min-width: 0;
+    padding: 0 10px;
+  }
+  .now-section {
+    display: none;
+  }
+  h1 {
+    font-size: clamp(52px, 17vw, 96px);
+  }
+  .cta:not(.small) {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .row-head span {
+    display: none;
+  }
+  .sheet dl > div,
+  .facts li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .ribbon {
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wire b {
+    animation: none;
+  }
+  .live.rolling .l-th u::after {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}

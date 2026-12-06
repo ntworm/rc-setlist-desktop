@@ -1,0 +1,1240 @@
+:root {
+  --accent: var(--ui-accent);
+  --accent-glow: var(--ui-accent-soft);
+  --success: var(--ui-success);
+  --success-glow: var(--ui-success-soft);
+  --danger: var(--ui-danger);
+  --text: var(--ui-text);
+  --text-muted: var(--ui-muted);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.performance-page {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(255, 154, 47, 0.08), transparent 32rem),
+    linear-gradient(145deg, #08090b 0%, #0b0c10 62%, #09090c 100%);
+}
+
+.stage-shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.55rem, 1.2vw, 1rem);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  padding: max(0.65rem, env(safe-area-inset-top)) max(0.65rem, env(safe-area-inset-right))
+    max(0.65rem, env(safe-area-inset-bottom)) max(0.65rem, env(safe-area-inset-left));
+}
+
+.stage-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 44px;
+  gap: 0.75rem;
+}
+
+.stage-brand,
+.stage-tools,
+.stage-status {
+  display: flex;
+  align-items: center;
+}
+
+.stage-brand {
+  min-width: 0;
+  gap: 0.65rem;
+}
+
+.stage-brand-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 154, 47, 0.5);
+  border-radius: 0;
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-strong);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.stage-brand-copy {
+  display: grid;
+  min-width: 0;
+}
+
+.stage-brand-copy strong {
+  overflow: hidden;
+  color: var(--ui-text);
+  font-size: 0.82rem;
+  line-height: var(--ui-line-accent-safe);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage-brand-copy small {
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.stage-tools {
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 0.55rem;
+}
+
+.stage-status {
+  min-height: 44px;
+  gap: 0.45rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0;
+  background: rgba(17, 18, 22, 0.88);
+  color: var(--ui-muted);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 850;
+  letter-spacing: 0;
+}
+
+.status-dot {
+  width: 0.52rem;
+  height: 0.52rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ui-danger);
+}
+
+.status-dot.connected {
+  background: var(--ui-success);
+  box-shadow: none;
+}
+
+.status-dot.warning {
+  background: var(--ui-accent);
+  box-shadow: none;
+}
+
+.status-dot.error {
+  background: var(--ui-danger);
+  box-shadow: none;
+}
+
+.fullscreen-button {
+  min-height: 44px;
+  padding-block: 0.42rem;
+  font-size: 0.75rem;
+}
+
+.stage-grid {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  gap: clamp(0.65rem, 1.25vw, 1.1rem);
+  overflow: hidden;
+}
+
+.connection-stale .stage-grid {
+  opacity: 0.82;
+  filter: saturate(0.72);
+}
+
+.performance-page.has-lyrics .stage-grid {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.left-stage-column {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) clamp(7.25rem, 19vh, 9.5rem);
+  min-width: 0;
+  min-height: 0;
+  gap: clamp(0.65rem, 1.25vw, 1.1rem);
+}
+
+.now-playing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  min-height: 0;
+  gap: clamp(0.65rem, 1.25vw, 1.1rem);
+}
+
+.display-card,
+.telemetry-card {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: linear-gradient(145deg, rgba(24, 25, 30, 0.96), rgba(14, 15, 18, 0.98));
+  box-shadow: none;
+}
+
+.display-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(0.85rem, 1.8vw, 1.45rem);
+}
+
+.active-song {
+  border-top-color: rgba(66, 216, 137, 0.68);
+}
+
+.active-section,
+.lyrics-card {
+  border-top-color: rgba(255, 154, 47, 0.72);
+}
+
+.card-main {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card-label {
+  display: block;
+  color: var(--ui-muted);
+  font-size: clamp(0.75rem, 0.9vw, 0.76rem);
+  font-weight: 850;
+  letter-spacing: 0.05em;
+  line-height: var(--ui-line-accent-safe);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.card-value {
+  display: -webkit-box;
+  max-width: 100%;
+  margin-top: clamp(0.4rem, 1vh, 0.72rem);
+  overflow: hidden;
+  color: var(--ui-text);
+  font-size: clamp(2rem, 4vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: var(--ui-line-accent-safe);
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.active-section .card-value {
+  color: #ffd4a1;
+}
+
+.card-footer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  margin-top: auto;
+  border-top: 1px solid var(--ui-border);
+  padding-top: clamp(0.5rem, 1.2vh, 0.75rem);
+  color: var(--ui-muted);
+  font-size: clamp(0.75rem, 1vw, 0.82rem);
+  font-weight: 750;
+}
+
+.card-footer strong {
+  overflow: hidden;
+  color: var(--ui-text-soft);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Stage information, so it wraps instead of trailing off: up to three lines. */
+.card-notes {
+  display: -webkit-box;
+  min-width: 0;
+  margin-top: clamp(0.4rem, 1vh, 0.75rem);
+  overflow: hidden;
+  color: var(--ui-muted);
+  font-size: clamp(0.95rem, 1.6vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.perf-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-top: clamp(0.45rem, 1vh, 0.72rem);
+  gap: 0.4rem;
+  overflow: hidden;
+}
+
+.perf-badge {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: 0;
+  padding: 0.24rem 0.42rem;
+  font-size: clamp(0.75rem, 0.85vw, 0.68rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: var(--ui-line-accent-safe);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.loop-badge {
+  border-color: rgba(189, 145, 255, 0.35);
+  background: var(--ui-loop-soft);
+  color: var(--ui-loop);
+}
+
+.stop-badge {
+  border-color: rgba(255, 93, 108, 0.35);
+  background: var(--ui-danger-soft);
+  color: #ff929c;
+}
+
+.next-badge {
+  border-color: rgba(115, 169, 255, 0.35);
+  background: var(--ui-info-soft);
+  color: #a7c7ff;
+}
+
+.bpm-badge {
+  border-color: rgba(66, 216, 137, 0.35);
+  background: var(--ui-success-soft);
+  color: #82eab0;
+}
+
+.loop-iteration {
+  display: none;
+  width: fit-content;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(255, 154, 47, 0.5);
+  border-radius: 0;
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-strong);
+  padding: 0.3rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.performance-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 0.8fr);
+  min-width: 0;
+  min-height: 0;
+  gap: clamp(0.55rem, 1vw, 0.85rem);
+}
+
+.telemetry-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.75rem;
+}
+
+.telemetry-card .card-label {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.75rem;
+}
+
+.timecode-display,
+.bpm-display {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--ui-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: var(--ui-line-accent-safe);
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.timecode-display {
+  /* Below the song title at every width: the song outranks the clock. */
+  --readout-size: clamp(1.6rem, 3.2vw, 3.4rem);
+  --glyphs: 13;
+}
+
+.bar-card .timecode-display {
+  color: var(--ui-accent-strong);
+  --readout-size: clamp(1.6rem, 3.4vw, 3.5rem);
+  --glyphs: 7;
+}
+
+.bpm-display {
+  --readout-size: clamp(1.55rem, 3.2vw, 3.2rem);
+  --glyphs: 5;
+}
+
+/* The wrapper carries the EST. badge beside the timecode. Left at its content
+   width it grew past the card, so the readout's own max-width never bit. */
+.timecode-card > div {
+  max-width: 100%;
+  justify-content: center;
+}
+
+.song-timecode {
+  display: none;
+  margin-top: 0.22rem;
+  color: var(--ui-accent-strong);
+  font-family: var(--ui-mono);
+  font-size: clamp(0.75rem, 0.9vw, 0.72rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.click-state {
+  margin-top: 0.22rem;
+  color: var(--ui-muted);
+  font-size: var(--t-stage-micro);
+  font-weight: 900;
+  font-variation-settings: 'wdth' var(--ui-wdth-dense);
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.lyrics-card {
+  display: none;
+  overflow: hidden;
+}
+
+.lyrics-container {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.45rem;
+  overflow: hidden auto;
+  padding-block: 22%;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+}
+
+.lyrics-container::-webkit-scrollbar {
+  display: none;
+}
+
+.lyric-line {
+  padding: clamp(0.3rem, 0.75vh, 0.55rem) 0;
+  color: #8a8d95;
+  /* Sung text, not interface: proportional face, no forced width axis. */
+  font-family: var(--ui-font-lyric);
+  font-variation-settings: normal;
+  font-size: clamp(0.96rem, 1.8vw, 1.45rem);
+  font-weight: 500;
+  line-height: var(--ui-line-accent-safe);
+  overflow-wrap: anywhere;
+  /* font-size was in this transition and forced a reflow every frame during a
+     programmatic scroll with a composited mask. Colour alone is enough. */
+  transition: color 160ms ease;
+}
+
+.lyric-line.active {
+  color: var(--ui-accent-strong);
+  /* The active line is the one thing read while singing. */
+  font-size: var(--t-stage-lyric);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.lyrics-empty {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--ui-muted);
+  padding: 1rem;
+  text-align: center;
+}
+
+.network-overlay {
+  position: fixed;
+  z-index: 70;
+  inset: auto 1rem 1rem auto;
+  width: min(26rem, calc(100vw - 2rem));
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.network-overlay.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.network-alert-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.75rem;
+  border: 1px solid rgba(255, 154, 47, 0.38);
+  border-radius: var(--ui-radius);
+  background: rgba(29, 23, 16, 0.96);
+  box-shadow: none;
+  padding: 0.85rem 1rem;
+}
+
+.network-icon {
+  grid-row: 1 / 3;
+  align-self: center;
+  color: var(--ui-accent);
+  font-size: 1.6rem;
+}
+
+.network-alert-box h2,
+.network-alert-box p {
+  margin: 0;
+}
+
+.network-alert-box h2 {
+  font-size: 0.86rem;
+}
+
+.network-alert-box p {
+  color: var(--ui-text-soft);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 901px) and (max-width: 1400px) {
+  .performance-page.has-lyrics .stage-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .left-stage-column,
+  .now-playing,
+  .performance-footer,
+  .stage-grid {
+    gap: 0.7rem;
+  }
+
+  .display-card {
+    padding: 0.95rem;
+  }
+
+  .card-value {
+    font-size: clamp(1.45rem, 3.1vw, 2.7rem);
+  }
+
+  .timecode-display {
+    --readout-size: clamp(1.3rem, 2.6vw, 2.4rem);
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .stage-shell {
+    gap: 0.45rem;
+    padding: max(0.45rem, env(safe-area-inset-top)) max(0.45rem, env(safe-area-inset-right))
+      max(0.45rem, env(safe-area-inset-bottom)) max(0.45rem, env(safe-area-inset-left));
+  }
+
+  .stage-brand-copy {
+    font-size: 0;
+  }
+
+  .fullscreen-button {
+    font-size: 0.75rem;
+  }
+
+  .language-select {
+    min-height: 44px;
+    max-width: 4.8rem;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .stage-status {
+    min-height: 44px;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .stage-grid,
+  .performance-page.has-lyrics .stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(7.5rem, 20vh) minmax(0, 1fr) clamp(8.5rem, 26vh, 11rem);
+    gap: 0.45rem;
+  }
+
+  .performance-page:not(.has-lyrics) .stage-grid {
+    grid-template-rows: minmax(0, 1.25fr) clamp(8.5rem, 26vh, 11rem);
+    gap: 0.5rem;
+  }
+
+  .left-stage-column {
+    display: contents;
+  }
+
+  .now-playing {
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .performance-page:not(.has-lyrics) .now-playing {
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.2fr) minmax(0, 0.85fr);
+    gap: 0.45rem;
+  }
+
+  .lyrics-card {
+    grid-row: 2;
+  }
+
+  .performance-footer {
+    grid-row: 3;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr) minmax(0, 0.95fr);
+    gap: 0.45rem;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .performance-page:not(.has-lyrics) .performance-footer {
+    grid-row: 2;
+  }
+
+  .display-card {
+    border-radius: var(--ui-radius);
+    padding: 0.6rem 0.75rem;
+  }
+
+  .card-main {
+    padding: 0.2rem 0;
+  }
+
+  .card-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .card-value {
+    margin-top: 0.18rem;
+    font-size: clamp(1.5rem, 5.2vw, 2.2rem);
+    line-height: var(--ui-line-accent-safe);
+    -webkit-line-clamp: 2;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .active-section .card-value {
+    font-size: clamp(1.3rem, 4.4vw, 1.8rem);
+  }
+
+  .card-footer {
+    gap: 0.3rem;
+    padding-top: 0.25rem;
+    font-size: 0.72rem;
+  }
+
+  .perf-badges {
+    margin-top: 0.3rem;
+    gap: 0.2rem;
+  }
+
+  .perf-badge {
+    padding: 0.18rem 0.28rem;
+    font-size: 0.75rem;
+  }
+
+  .loop-iteration {
+    margin-top: 0.25rem;
+    padding: 0.18rem 0.28rem;
+    font-size: 0.75rem;
+  }
+
+  .lyrics-card {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .lyrics-container {
+    padding-block: 18%;
+  }
+
+  .lyric-line {
+    font-size: clamp(0.9rem, 4.2vw, 1.1rem);
+  }
+
+  .lyric-line.active {
+    font-size: clamp(1.2rem, 6vw, 1.55rem);
+  }
+
+  .telemetry-card {
+    border-radius: var(--ui-radius);
+    padding: 0.65rem 0.35rem 0.55rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .telemetry-card .card-label {
+    position: static;
+    top: auto;
+    left: auto;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: var(--t-stage-micro);
+    font-weight: 850;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+    text-align: center;
+    line-height: 1.1;
+    white-space: normal;
+  }
+
+  .timecode-card > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Elapsed on one line, "/ total" on the next: the card is tall and narrow
+     here, and two short lines read larger than one long one. */
+  .timecode-display {
+    --readout-size: clamp(1.15rem, 4.8vw, 1.9rem);
+    line-height: 1.15;
+    margin: 0.15rem 0;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .timecode-display > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .bar-card .timecode-display {
+    --readout-size: clamp(1.35rem, 5.8vw, 1.95rem);
+    line-height: 1.15;
+    margin: 0.15rem 0;
+    color: var(--ui-accent-strong);
+    text-align: center;
+  }
+
+  .bpm-display {
+    --readout-size: clamp(1.35rem, 5.8vw, 1.95rem);
+    line-height: 1.15;
+    margin: 0.15rem 0;
+    text-align: center;
+  }
+
+  .song-timecode {
+    display: block;
+    margin: 0;
+    font-size: var(--t-stage-micro);
+    font-weight: 800;
+    font-variation-settings: 'wdth' var(--ui-wdth-dense);
+    line-height: 1.1;
+    color: var(--ui-accent-strong);
+    text-align: center;
+  }
+
+  .click-state {
+    display: block;
+    margin: 0;
+    font-size: var(--t-stage-micro);
+    font-weight: 850;
+    line-height: 1.1;
+    color: var(--ui-muted);
+    letter-spacing: 0;
+    text-transform: uppercase;
+    text-align: center;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .stage-shell {
+    gap: 0.35rem;
+    padding: max(0.35rem, env(safe-area-inset-top)) max(0.35rem, env(safe-area-inset-right))
+      max(0.35rem, env(safe-area-inset-bottom)) max(0.35rem, env(safe-area-inset-left));
+  }
+
+  .stage-topbar {
+    min-height: 44px;
+  }
+
+  .stage-brand-mark {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .stage-brand-copy small {
+    display: none;
+  }
+
+  .stage-status {
+    min-height: 44px;
+    padding-block: 0.25rem;
+  }
+
+  .fullscreen-button {
+    min-height: 44px;
+  }
+
+  .language-select {
+    max-width: 5rem;
+    padding-inline: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .stage-grid,
+  .performance-page.has-lyrics .stage-grid {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    grid-template-rows: minmax(0, 1fr) 3.8rem;
+    gap: 0.4rem;
+  }
+
+  .left-stage-column {
+    display: contents;
+  }
+
+  .now-playing {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .lyrics-card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .performance-footer {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.8fr));
+    gap: 0.4rem;
+  }
+
+  .performance-page:not(.has-lyrics) .stage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .performance-page:not(.has-lyrics) .now-playing {
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .performance-page:not(.has-lyrics) .performance-footer {
+    grid-column: 1;
+  }
+
+  .display-card {
+    border-radius: 0;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .card-main {
+    padding: 0.15rem 0;
+  }
+
+  .card-label {
+    font-size: 0.68rem;
+  }
+
+  .card-value {
+    margin-top: 0.15rem;
+    font-size: clamp(1.2rem, 5.5vh, 1.9rem);
+    line-height: 1.15;
+    -webkit-line-clamp: 2;
+  }
+
+  .card-notes {
+    font-size: clamp(0.75rem, 3.2vh, 0.95rem);
+    margin-top: 0.15rem;
+    -webkit-line-clamp: 1;
+  }
+
+  .card-footer {
+    padding-top: 0.22rem;
+    font-size: 0.75rem;
+  }
+
+  .perf-badges {
+    margin-top: 0.2rem;
+  }
+
+  .perf-badge {
+    padding: 0.14rem 0.24rem;
+    font-size: 0.75rem;
+  }
+
+  .lyrics-container {
+    margin-top: 0.2rem;
+    padding-block: 12%;
+  }
+
+  .lyric-line {
+    padding: 0.2rem 0;
+    font-size: clamp(0.76rem, 1.8vw, 1rem);
+  }
+
+  .lyric-line.active {
+    font-size: clamp(1rem, 2.7vw, 1.42rem);
+  }
+
+  .telemetry-card {
+    border-radius: 0;
+    padding: 0.2rem 0.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .telemetry-card .card-label {
+    position: static;
+    top: auto;
+    left: auto;
+    display: block;
+    width: 100%;
+    margin: 0 0 0.08rem 0;
+    padding: 0;
+    font-size: var(--t-stage-micro);
+    font-weight: 850;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+    text-align: center;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .timecode-card > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .timecode-display {
+    --readout-size: clamp(0.85rem, 3.8vh, 1.2rem);
+    line-height: 1.1;
+    margin: 0;
+    text-align: center;
+  }
+
+  .bar-card .timecode-display {
+    --readout-size: clamp(1rem, 4.5vh, 1.45rem);
+    line-height: 1.1;
+    margin: 0;
+    color: var(--ui-accent-strong);
+    text-align: center;
+  }
+
+  .bpm-display {
+    --readout-size: clamp(1rem, 4.5vh, 1.45rem);
+    line-height: 1.1;
+    margin: 0;
+    text-align: center;
+  }
+
+  .song-timecode {
+    display: block;
+    margin: 0.08rem 0 0 0;
+    font-size: var(--t-stage-micro);
+    font-variation-settings: 'wdth' var(--ui-wdth-dense);
+    line-height: 1;
+    color: var(--ui-accent-strong);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .click-state {
+    display: block;
+    margin: 0.08rem 0 0 0;
+    font-size: var(--t-stage-micro);
+    line-height: 1;
+    color: var(--ui-muted);
+    letter-spacing: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-align: center;
+  }
+}
+
+/* Martian Mono runs wider than the system sans it replaced. Micro labels use
+   the narrow end of the width axis instead of dropping below the 12px stage
+   floor, and the telemetry label stops sharing a box with its own value. */
+.card-label,
+.language-control > span {
+  font-weight: var(--ui-wght-strong);
+  font-variation-settings: 'wdth' 75;
+  letter-spacing: 0;
+}
+
+@media (max-width: 900px) {
+  .telemetry-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-1);
+  }
+
+  /* A long label ("COMPASSO / TEMPO") wraps onto a second line rather than
+     running past a narrow card. */
+  .telemetry-card .card-label {
+    position: static;
+    top: auto;
+    left: auto;
+    white-space: normal;
+  }
+}
+
+/* The brand box was being squeezed by the tools row while its text stayed
+   visible, so the wordmark bled under the language select. On stage the brand
+   is not what the player reads: clip it, and drop the wordmark on narrow
+   screens so the mark alone identifies the page. */
+.stage-brand {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stage-brand-copy {
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .stage-brand-copy {
+    display: none;
+  }
+}
+
+/* Readouts are sized by their card, not by the viewport. A value set in vw
+   outgrew its card at every desktop width and the card clipped both ends of the
+   timecode. Each readout keeps its design size unless that many glyphs
+   (--glyphs; performance.js sets it for the timecode from the show total, so it
+   stays fixed for the whole show) would not fit the card's content box. 0.66em
+   is one Martian Mono glyph at wdth 100 with the -0.06em tracking (0.64em
+   measured) plus slack for rounding. */
+.telemetry-card {
+  container-type: inline-size;
+}
+
+.timecode-display,
+.bpm-display {
+  font-size: min(var(--readout-size), calc(100cqi / (var(--glyphs) * 0.66)));
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .timecode-display {
+    font-size: min(
+      var(--readout-size),
+      calc(100cqi / (var(--glyphs-stacked, var(--glyphs)) * 0.66))
+    );
+  }
+}
+
+/* ===== Peer health & R2-11 alarm ===== */
+
+.peer-health-bar[hidden],
+.peer-alarm-overlay[hidden] {
+  display: none !important;
+}
+
+.peer-health-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  border: 1px solid var(--ui-rule);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  padding: 0.45rem 0.75rem;
+}
+
+.peer-health-bar.is-warning {
+  border-color: var(--ui-accent);
+}
+
+.peer-health-bar.is-error {
+  border-color: var(--ui-danger);
+}
+
+.peer-health-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  min-width: 0;
+  font-size: var(--t-stage-micro);
+  line-height: var(--ui-line-accent-safe);
+}
+
+.peer-health-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.45rem;
+  border: 1px solid var(--ui-rule);
+  border-radius: var(--ui-radius);
+  font-size: var(--t-stage-micro);
+  font-weight: 850;
+  line-height: var(--ui-line-accent-safe);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.peer-health-pill.is-ok {
+  border-color: var(--ui-success);
+  background: var(--ui-success-soft);
+  color: var(--ui-success-ink);
+}
+
+.peer-health-pill.is-warning {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-ink);
+}
+
+.peer-health-pill.is-error {
+  border-color: var(--ui-danger);
+  background: var(--ui-danger-soft);
+  color: var(--ui-danger-ink);
+}
+
+.peer-health-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.45rem;
+  border: 1px solid var(--ui-rule);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text);
+  font-weight: 850;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.peer-health-host {
+  color: var(--ui-text);
+  font-family: var(--ui-mono);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.peer-health-reason {
+  color: var(--ui-text);
+  font-weight: 650;
+}
+
+.peer-health-metrics {
+  color: var(--ui-text-2);
+  font-family: var(--ui-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.peer-alarm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  border: 6px solid var(--ui-danger);
+  background: rgba(14, 6, 8, 0.94);
+}
+
+.peer-alarm-box {
+  width: min(38rem, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  border: 3px solid var(--ui-danger);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  padding: 1.75rem;
+  text-align: center;
+}
+
+.peer-alarm-box h2 {
+  margin: 0;
+  color: var(--ui-danger-ink);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: var(--ui-line-accent-safe);
+  text-transform: uppercase;
+}
+
+.peer-alarm-reason {
+  margin: 0;
+  color: var(--ui-text);
+  font-size: var(--t-stage-list);
+  font-weight: 800;
+  line-height: var(--ui-line-accent-safe);
+}
+
+.peer-alarm-box p:not(.peer-alarm-reason) {
+  margin: 0;
+  color: var(--ui-text-2);
+  font-size: var(--t-stage-body);
+  line-height: 1.45;
+}
+
+.peer-alarm-dismiss {
+  min-width: 12rem;
+  min-height: 48px;
+  border: 2px solid var(--ui-danger);
+  background: var(--ui-danger-soft);
+  color: var(--ui-text);
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.peer-alarm-dismiss:hover {
+  border-color: var(--ui-danger-ink);
+  background: var(--ui-danger);
+  color: var(--ui-bg);
+}
