@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/brand/rc-setlist-icon.svg" type="image/svg+xml" />
     <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
-    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/site.css?v=20261207c" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -47,13 +47,13 @@
 
       <button class="now" id="now" type="button" aria-label="Play or stop the demo show" title="Play or stop the demo show">
         <span class="now-icon" id="nowIcon" aria-hidden="true"></span>
-        <span class="now-song" id="nowSong">GLASS FERRY</span>
-        <span class="now-section" id="nowSection">VERSE</span>
+        <span class="now-song" id="nowSong">DERRETE</span>
+        <span class="now-section" id="nowSection">VERSO</span>
         <span class="now-bar" id="nowBar">1.1</span>
         <span class="now-beats" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
       </button>
 
-      <a class="lang" href="pt-br/" lang="pt-BR" hreflang="pt-BR" title="Página em português">PT</a>
+      <a class="lang" href="pt-br/" lang="pt-BR" hreflang="pt-BR" title="Página em português" aria-label="Português (Brasil)">PT</a>
       <a class="cta small" href="https://gabworm.gumroad.com/l/rc-setlist-trial">Free trial</a>
     </header>
 
@@ -75,10 +75,11 @@
             </a>
             <span class="fine">Key from Gumroad. One trial per computer.</span>
           </div>
+          <p class="demo-note">The demo plays the live show of <a href="https://www.google.com/search?q=Sopr%C3%BC+banda+Palmas" target="_blank" rel="noopener"><b>Soprü</b></a>, a band from Palmas, Brazil. Their new album <a href="https://open.spotify.com/album/4Y1dpm2SZfbdFIdrh4KDBL" target="_blank" rel="noopener"><b>Cidade do Suor</b></a> is out now. RC Setlist supports the band.</p>
         </div>
 
         <div class="hero-app">
-          <p class="tag"><b class="live-dot"></b>Live demo <span>The real app with a demo show. Click a section or press play.</span></p>
+          <p class="tag"><b class="live-dot"></b>Live demo <span>The real app, playing <a class="band" href="https://open.spotify.com/album/4Y1dpm2SZfbdFIdrh4KDBL" target="_blank" rel="noopener">Soprü</a>'s live set. Click a section or press play.</span></p>
           <div class="window" id="window">
             <div class="window-bar">
               <img src="assets/brand/rc-setlist-icon.svg" alt="" width="16" height="16" />
@@ -102,7 +103,7 @@
             <span>the set</span>
             <em id="ribbonRead"></em>
           </div>
-          <div class="ribbon" id="ribbon" role="group" aria-label="The demo set. Click a section to go there."></div>
+          <div class="ribbon-frame" id="ribbonFrame"><div class="ribbon-scroll" id="ribbonScroll"><div class="ribbon" id="ribbon" role="group" aria-label="The demo set. Click a section to go there."></div></div><i class="edge edge-l" aria-hidden="true">‹</i><i class="edge edge-r" aria-hidden="true">›</i></div>
         </div>
       </section>
 
@@ -123,7 +124,7 @@
             </p>
             <p class="body">
               Scan the QR code in the app to open the Display page (synced lyrics) or the Control page
-              (transport and setlist) on a phone. Everything runs on your local network, with no account
+              (transport and setlist) on any phone. Everything runs on your local network, with no account
               and no cloud.
             </p>
             <p class="hint">
@@ -173,7 +174,7 @@
 
         <div class="mark">
           <div class="mark-copy">
-            <h3>Set how each section plays.</h3>
+            <h3>Settings per song and section.</h3>
             <p class="body">
               Double-click a song or a section in Edit mode. The editor on the right is the real
               one, open on the section that is playing. Save a change and the whole page follows.
@@ -184,7 +185,7 @@
               <li><b>Jump to</b>any other section of the song</li>
               <li><b>Click</b>metronome on or off for one section</li>
               <li><b>Tempo</b>each song at its own tempo</li>
-              <li><b>Colour</b>fourteen hues, light and vivid</li>
+              <li><b>Color</b>14 colors</li>
             </ul>
           </div>
 
@@ -236,7 +237,7 @@
 
             <div class="net-copy">
               <div>
-                <h3>Backup computers in sync.</h3>
+                <h3>Control several computers from one.</h3>
                 <p class="body">
                   Pair other computers over the local network. The slaves copy what the master does,
                   in one of the modes below. Press play on the big screen to see it.
@@ -252,7 +253,7 @@
           </div>
           <div class="rigs-side">
           <figure class="rig">
-            <figcaption><b>Slave</b><span>Keys rig</span><em><i></i>follows all <span data-ms="3">4 ms</span></em></figcaption>
+            <figcaption><b>Slave</b><span>Keys rig</span><em><i></i>follows all <span data-ms="3">4 ms</span><small>demo</small></em></figcaption>
             <div class="screen">
               <div class="desk">
               <div class="live" aria-hidden="true"></div>
@@ -268,7 +269,7 @@
             </div>
           </figure>
           <figure class="rig">
-            <figcaption><b>Slave</b><span>Stage PC</span><em><i></i>follows all <span data-ms="6">7 ms</span></em></figcaption>
+            <figcaption><b>Slave</b><span>Stage PC</span><em><i></i>follows all <span data-ms="6">7 ms</span><small>demo</small></em></figcaption>
             <div class="screen">
               <div class="desk">
               <div class="live" aria-hidden="true"></div>
@@ -310,7 +311,7 @@
             <div><dt>Computer</dt><dd>Windows 10 or 11, 64-bit. A Mac build ships in the download, not tested yet.</dd></div>
             <div><dt>Live</dt><dd>Ableton Live with Remote Scripts. The app installs RC Bridge for you.</dd></div>
             <div><dt>Phones</dt><dd>Any phone with a browser, on the same network, over HTTPS.</dd></div>
-            <div><dt>Licence</dt><dd>One computer per key. Works offline for up to 14 days at a time.</dd></div>
+            <div><dt>License</dt><dd>One computer per key. Works offline for up to 14 days at a time.</dd></div>
             <div><dt>Internet</dt><dd>Only for activation and updates. Not for the show.</dd></div>
             <div><dt>Support</dt><dd><a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a></dd></div>
           </dl>
@@ -327,7 +328,7 @@
 
         <div class="trial-grid">
           <div class="trial-lead">
-            <h3>Test it in your own set.</h3>
+            <h3>Free trial, every feature.</h3>
             <a class="cta" href="https://gabworm.gumroad.com/l/rc-setlist-trial">
               Start the 10-day trial
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
@@ -344,11 +345,11 @@
         <div class="faq">
           <details>
             <summary>What happens when the trial ends?</summary>
-            <p>The licence screen opens and the phone pages stop answering. Your setlists and lyrics stay on the computer. A paid key picks up where you left off.</p>
+            <p>The license screen opens and the phone pages stop answering. Your setlists and lyrics stay on the computer. A paid key picks up where you left off.</p>
           </details>
           <details>
             <summary>Does it need the internet on stage?</summary>
-            <p>No. After activation a paid licence works offline for up to 14 days and renews itself in the background when the computer is online.</p>
+            <p>No. After activation a paid license works offline for up to 14 days and renews itself in the background when the computer is online.</p>
           </details>
           <details>
             <summary>What gets installed in Live?</summary>
@@ -356,7 +357,7 @@
           </details>
           <details>
             <summary>How does a phone connect?</summary>
-            <p>Your computer serves the pages over HTTPS on the local network. Trust the certificate once per phone, then scan the QR code in Network.</p>
+            <p>Your computer serves the pages over HTTPS on the local network. Trust the certificate once per phone, then scan the QR code in the app.</p>
           </details>
           <details>
             <summary>Can I use it on a Mac?</summary>
@@ -378,6 +379,6 @@
       <small>Ableton and Live are trademarks of Ableton AG. RC Setlist is not affiliated with Ableton.</small>
     </footer>
 
-    <script src="assets/site.js"></script>
+    <script src="assets/site.js?v=20261207c"></script>
   </body>
 </html>

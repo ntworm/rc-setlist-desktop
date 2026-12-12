@@ -27,7 +27,7 @@
     <link rel="icon" href="../assets/brand/rc-setlist-icon.svg" type="image/svg+xml" />
     <link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/site.css?v=20261207c" />
   </head>
   <body>
     <a class="skip" href="#content">Ir para o conteúdo</a>
@@ -47,8 +47,8 @@
 
       <button class="now" id="now" type="button" aria-label="Tocar ou parar o show de demonstração" title="Tocar ou parar o show de demonstração">
         <span class="now-icon" id="nowIcon" aria-hidden="true"></span>
-        <span class="now-song" id="nowSong">GLASS FERRY</span>
-        <span class="now-section" id="nowSection">VERSE</span>
+        <span class="now-song" id="nowSong">DERRETE</span>
+        <span class="now-section" id="nowSection">VERSO</span>
         <span class="now-bar" id="nowBar">1.1</span>
         <span class="now-beats" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
       </button>
@@ -65,7 +65,7 @@
           <h1>RC<br />Setlist</h1>
           <p class="lead">Um app de setlist para o Ableton Live no Windows.</p>
           <p class="sub">
-            Clique numa música e o Live pula pra ela. Músicas e seções são lidas dos locators do seu Arranjo, sem configurar nada a mais.
+            Clique numa música e o Live pula pra ela. Músicas e seções são lidas dos locators do seu Arranjo, sem configuração extra.
           </p>
           <div class="hero-actions">
             <a class="cta" href="https://gabworm.gumroad.com/l/rc-setlist-trial">
@@ -74,10 +74,11 @@
             </a>
             <span class="fine">Chave pelo Gumroad. Um teste por computador.</span>
           </div>
+          <p class="demo-note">O demo toca o show da <a href="https://www.google.com/search?q=Sopr%C3%BC+banda+Palmas" target="_blank" rel="noopener"><b>Soprü</b></a>, banda de Palmas (TO). O álbum novo deles, <a href="https://open.spotify.com/album/4Y1dpm2SZfbdFIdrh4KDBL" target="_blank" rel="noopener"><b>Cidade do Suor</b></a>, já está nas plataformas. O RC Setlist apoia a banda.</p>
         </div>
 
         <div class="hero-app">
-          <p class="tag"><b class="live-dot"></b>Demo ao vivo <span>O app de verdade com um show de demonstração. Clique numa seção ou aperte play.</span></p>
+          <p class="tag"><b class="live-dot"></b>Demo ao vivo <span>O app de verdade, tocando o show da <a class="band" href="https://open.spotify.com/album/4Y1dpm2SZfbdFIdrh4KDBL" target="_blank" rel="noopener">Soprü</a>. Clique numa seção ou aperte play.</span></p>
           <div class="window" id="window">
             <div class="window-bar">
               <img src="../assets/brand/rc-setlist-icon.svg" alt="" width="16" height="16" />
@@ -101,7 +102,7 @@
             <span>o show</span>
             <em id="ribbonRead"></em>
           </div>
-          <div class="ribbon" id="ribbon" role="group" aria-label="O show de demonstração. Clique numa seção para ir até ela."></div>
+          <div class="ribbon-frame" id="ribbonFrame"><div class="ribbon-scroll" id="ribbonScroll"><div class="ribbon" id="ribbon" role="group" aria-label="O show de demonstração. Clique numa seção para ir até ela."></div></div><i class="edge edge-l" aria-hidden="true">‹</i><i class="edge edge-r" aria-hidden="true">›</i></div>
         </div>
       </section>
 
@@ -121,7 +122,7 @@
               <span class="lit">em qualquer celular.</span>
             </p>
             <p class="body">
-              Leia o QR code do app para abrir no celular a página Display (letra sincronizada) ou a página Controle (transporte e setlist). Tudo roda na sua rede local, sem conta e sem nuvem.
+              Escaneie o QR code do app para abrir no celular a página Display (letra sincronizada) ou a página Controle (transporte e setlist). Tudo roda na sua rede local, sem conta e sem nuvem.
             </p>
             <p class="hint">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
@@ -170,7 +171,7 @@
 
         <div class="mark">
           <div class="mark-copy">
-            <h3>Defina como cada seção toca.</h3>
+            <h3>Ajustes por música e seção.</h3>
             <p class="body">
               Dê dois cliques numa música ou seção no modo Edição. O editor à direita é o de verdade, aberto na seção que está tocando. Salve uma mudança e a página inteira acompanha.
             </p>
@@ -180,7 +181,7 @@
               <li><b>Pular para</b>qualquer outra seção da música</li>
               <li><b>Click</b>metrônomo ligado ou desligado numa seção</li>
               <li><b>Andamento</b>cada música no seu andamento</li>
-              <li><b>Cor</b>catorze tons, claros e vivos</li>
+              <li><b>Cor</b>14 cores</li>
             </ul>
           </div>
 
@@ -232,7 +233,7 @@
 
             <div class="net-copy">
               <div>
-                <h3>Computadores de backup sincronizados.</h3>
+                <h3>Controle vários computadores a partir de um.</h3>
                 <p class="body">
                   Pareie outros computadores pela rede local. Os slaves repetem o que o master faz, num dos modos abaixo. Aperte play na tela grande pra ver.
                 </p>
@@ -247,7 +248,7 @@
           </div>
           <div class="rigs-side">
           <figure class="rig">
-            <figcaption><b>Slave</b><span>Keys rig</span><em><i></i>segue tudo <span data-ms="3">4 ms</span></em></figcaption>
+            <figcaption><b>Slave</b><span>Keys rig</span><em><i></i>segue tudo <span data-ms="3">4 ms</span><small>demo</small></em></figcaption>
             <div class="screen">
               <div class="desk">
               <div class="live" aria-hidden="true"></div>
@@ -263,7 +264,7 @@
             </div>
           </figure>
           <figure class="rig">
-            <figcaption><b>Slave</b><span>Stage PC</span><em><i></i>segue tudo <span data-ms="6">7 ms</span></em></figcaption>
+            <figcaption><b>Slave</b><span>Stage PC</span><em><i></i>segue tudo <span data-ms="6">7 ms</span><small>demo</small></em></figcaption>
             <div class="screen">
               <div class="desk">
               <div class="live" aria-hidden="true"></div>
@@ -322,7 +323,7 @@
 
         <div class="trial-grid">
           <div class="trial-lead">
-            <h3>Teste no seu próprio set.</h3>
+            <h3>Teste grátis, todos os recursos.</h3>
             <a class="cta" href="https://gabworm.gumroad.com/l/rc-setlist-trial">
               Começar o teste de 10 dias
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
@@ -332,7 +333,7 @@
           <ol class="steps">
             <li><b>01</b><span>Pegue uma chave de teste no Gumroad e execute <code>RC-Setlist-Setup-1.0.0.exe</code>.</span></li>
             <li><b>02</b><span>Cole a chave. Deixe o app instalar o RC Bridge no Live.</span></li>
-            <li><b>03</b><span>No Live, escolha RCBridge em Control Surface. Seus locators aparecem como o show.</span></li>
+            <li><b>03</b><span>No Live, escolha RCBridge em Control Surface. Seus locators aparecem como o setlist.</span></li>
           </ol>
         </div>
 
@@ -351,7 +352,7 @@
           </details>
           <details>
             <summary>Como o celular conecta?</summary>
-            <p>Seu computador serve as páginas por HTTPS na rede local. Marque o certificado como confiável uma vez por celular e depois leia o QR code em Rede.</p>
+            <p>Seu computador serve as páginas por HTTPS na rede local. Marque o certificado como confiável uma vez por celular e depois escaneie o QR code no app.</p>
           </details>
           <details>
             <summary>Posso usar no Mac?</summary>
@@ -373,6 +374,6 @@
       <small>Ableton e Live são marcas da Ableton AG. O RC Setlist não tem vínculo com a Ableton.</small>
     </footer>
 
-    <script src="../assets/site.js"></script>
+    <script src="../assets/site.js?v=20261207c"></script>
   </body>
 </html>

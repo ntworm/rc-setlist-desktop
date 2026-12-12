@@ -22,6 +22,7 @@
   const nowBar = $('nowBar');
   const beatBlocks = [...now.querySelectorAll('.now-beats b')];
   const ribbon = $('ribbon');
+  const ribbonScroll = $('ribbonScroll');
   const ribbonRead = $('ribbonRead');
   const liveWindows = [...document.querySelectorAll('.live')];
 
@@ -52,7 +53,8 @@
       const block = document.createElement('div');
       block.className = 'song';
       block.style.setProperty('--c', song.color);
-      block.style.flex = `${song.beats} 1 0`;
+      // Wide enough to read the name; long songs get more.
+      block.style.width = `${Math.max(song.beats * 1.1, 200)}px`;
       const name = document.createElement('div');
       name.className = 'song-name';
       name.innerHTML = `<i>${String(songIndex + 1).padStart(2, '0')}</i>`;
@@ -85,6 +87,66 @@
     head.className = 'head';
     ribbon.append(head);
   }
+
+  // The playhead sits inside the song it is in; songs are not drawn to scale.
+  let userScrollAt = 0;
+  function moveHead(beat) {
+    const index = Math.max(0, songs.findIndex((s) => beat < s.start + s.beats));
+    const song = songs[index === -1 ? songs.length - 1 : index];
+    const block = ribbon.children[songs.indexOf(song)];
+    if (!block || !head) return;
+    const at = block.offsetLeft + Math.min(1, Math.max(0, (beat - song.start) / song.beats)) * block.offsetWidth;
+    head.style.transform = `translateX(${at}px)`;
+    // Follow the playhead, unless the visitor scrolled the strip a moment ago.
+    if (performance.now() - userScrollAt > 5000) {
+      const want = at - ribbonScroll.clientWidth * 0.3;
+      if (Math.abs(ribbonScroll.scrollLeft - want) > ribbonScroll.clientWidth * 0.25 || at < ribbonScroll.scrollLeft)
+        ribbonScroll.scrollTo({ left: Math.max(0, want), behavior: 'smooth' });
+    }
+  }
+  const ribbonFrame = $('ribbonFrame');
+  const edges = () => {
+    const max = ribbonScroll.scrollWidth - ribbonScroll.clientWidth;
+    ribbonFrame.classList.toggle('at-start', ribbonScroll.scrollLeft < 4);
+    ribbonFrame.classList.toggle('at-end', ribbonScroll.scrollLeft > max - 4);
+  };
+  ribbonScroll.addEventListener('scroll', edges, { passive: true });
+  window.addEventListener('resize', edges);
+  setTimeout(edges, 300);
+  const markUserScroll = () => { userScrollAt = performance.now(); };
+  ribbonScroll.addEventListener('wheel', (event) => {
+    markUserScroll();
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    const max = ribbonScroll.scrollWidth - ribbonScroll.clientWidth;
+    const next = ribbonScroll.scrollLeft + event.deltaY;
+    if (next < 0 || next > max) return; // at the end: let the page scroll
+    event.preventDefault();
+    ribbonScroll.scrollLeft = next;
+  }, { passive: false });
+  ribbonScroll.addEventListener('touchstart', markUserScroll, { passive: true });
+  // Drag with the mouse; a drag is not a click on a section.
+  let drag = null;
+  ribbonScroll.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { x: event.clientX, left: ribbonScroll.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    drag.moved = true;
+    markUserScroll();
+    ribbonScroll.classList.add('dragging');
+    ribbonScroll.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (drag && drag.moved) {
+      const stop = (e) => { e.stopPropagation(); e.preventDefault(); };
+      ribbonScroll.addEventListener('click', stop, { capture: true, once: true });
+    }
+    drag = null;
+    ribbonScroll.classList.remove('dragging');
+  });
 
   // ===== Live on each screen of the Network part =====
 
@@ -284,7 +346,7 @@
     nowBar.textContent = `${Math.floor(data.beat / 4) + 1}.${beatInBar + 1}`;
     beatBlocks.forEach((block, index) => block.classList.toggle('on', index <= beatInBar));
     now.classList.toggle('playing', data.playing || data.counting);
-    head.style.transform = `translateX(${(data.beat / total) * ribbon.clientWidth}px)`;
+    moveHead(data.beat);
     rollLives(data);
 
     // Every mirror gets the same show, with the songs as they are now.

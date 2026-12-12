@@ -49,8 +49,16 @@
   function lyricsOf(song) {
     const words = (globalThis.RcDemoLyrics || {})[song.name] || {};
     const lines = [];
+    // Timed words: seconds from the first section of the song.
+    if (words.lrc) {
+      for (const [time, text] of words.lrc) lines.push({ time, text });
+      return { type: 'lyrics', song: song.name, format: 'lrc', lines };
+    }
+    const seen = {};
     for (const section of song.sections) {
-      const text = words[section.name];
+      // "NAME#n" is the nth section of that name; plain NAME is any of them.
+      const nth = (seen[section.name] = (seen[section.name] ?? -1) + 1);
+      const text = words[`${section.name}#${nth}`] || words[section.name];
       if (!text) continue;
       text.forEach((line, index) => {
         if (line) lines.push({ time: seconds(section.start - song.start + index * 4, song.tempo), text: line });
