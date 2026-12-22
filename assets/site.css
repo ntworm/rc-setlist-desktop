@@ -35,7 +35,7 @@
   --text: #f2f2f2;
   --display: #e4e4e4;
   --text-2: #a0a0a0;
-  --text-3: #636363;
+  --text-3: #7c7c7c;
   --accent: #ffa133;
   --accent-ink: #ffb35c;
   --ok: #30d158;
@@ -1678,4 +1678,67 @@ h1 {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* ===== Design pass (22/12/2026) =====
+   The price and the way to buy a key, links that read as links inside the
+   sheet and the answers, and the language switch on a phone. */
+.buy {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 6px 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.buy:hover {
+  color: var(--accent-ink);
+}
+.sheet dd a,
+.faq p a {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .lang {
+    display: flex;
+    padding: 0 8px;
+  }
+  .brand {
+    padding-right: 8px;
+  }
+  .now {
+    gap: 8px;
+    padding: 0 4px;
+    border-right: 0;
+  }
+  .now-bar {
+    min-width: 0;
+  }
+  .now-beats b {
+    width: 6px;
+  }
+  .cta.small {
+    margin-left: 2px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+/* A phone keeps the beat lights and drops the bar number, and the line over
+   the name stays in one row. */
+@media (max-width: 480px) {
+  .now-bar {
+    display: none;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  .kicker span {
+    margin: 0 3px;
+  }
 }
