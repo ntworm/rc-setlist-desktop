@@ -128,9 +128,9 @@ To take the setlists to another computer:
 
 ![The sheet of a song](img/ficha.png)
 
-In the sheet you change the name, the colour, the tempo, the click and the notes. Under **When it ends**, **Stop** stops Live when it reaches this marker, and **Skip this** jumps to the next one. The sheet of a section also has the **Loop**. **Lyrics** opens the lyrics window.
+In the sheet of a song you change the name, the colour, the tempo, the click and the notes, and **Lyrics** opens the lyrics window. The sheet of a section has the name, the tempo, the click, the **Loop** and **Jump to**. In both, under **When it ends**, **Stop** stops Live when it reaches this marker, and **Skip this** jumps to the next one.
 
-The name cannot have brackets or the `>` sign, because the app uses them in the marks. In Session View, change the scene names in Live itself.
+The name cannot have brackets or the `>` sign, because the app uses them in the marks. In Session View, change the scene names and tags in Live itself: the sheet only keeps the colour and the notes.
 
 ## Use the phone on stage {#celular}
 
@@ -140,7 +140,7 @@ The phone can drive the show or only show what is playing. It connects to the co
 
 1. Connect the phone to the same network as the computer.
 2. Open **Network**, on the Wi-Fi icon. Under **Phone**, choose **Control** or **Display**.
-3. Read the QR code with the phone camera.
+3. Scan the QR code with the phone camera.
 
 **Control** shows the setlist and the transport. **Display** is the stage screen: it shows the song and the next one, the current section and the next one, the tempo, the bar, the click and the lyrics, with the line being sung marked. The address is also written under the QR code. Do not publish that address: anyone on the same network with it can drive the show.
 
@@ -153,7 +153,7 @@ The phone can drive the show or only show what is playing. It connects to the co
 The first time, the browser warns that the page is not secure. To make the warning go away, install the computer certificate, once on each device.
 
 1. Under **Network > Address and certificate**, tap **Install on the phone**.
-2. Read the certificate QR code with the camera.
+2. Scan the certificate QR code with the camera.
 3. Download `RC-Setlist-CA.crt` and install it.
 
 On Android, install it from the device Settings: search for "CA certificate" and choose Install a certificate > CA certificate. Tap Install anyway and choose the file in Downloads.
@@ -162,9 +162,9 @@ On iPhone, allow the profile download, open Settings > Downloaded Profile and ta
 
 ## Write and mark the lyrics {#letras}
 
-The lyrics open in a window of their own, so the play button stays at hand. In **Setlists**, open the setlist in use, tap **Lyrics** and choose the song. The **Lyrics** button in the song sheet leads to the same place.
+The lyrics open in a window of their own, so the play button stays at hand. Live must be connected. In **Setlists**, open the setlist in use, tap **Lyrics** and choose the song. The **Lyrics** button in the song sheet leads to the same place.
 
-1. Click **Edit text**, paste the lyrics, one line per verse, and click **Done**.
+1. Paste the lyrics, one line per verse, and click **Done**. If the song already has lyrics, click **Edit text** first.
 2. Time the first line and a few others, as explained below.
 3. Click **Fill the gaps** to spread the time over the lines that are missing it.
 4. Check them and click **Save**. While any line has no time, the lyrics stay as a **Draft** on this computer.
@@ -173,11 +173,9 @@ The lyrics open in a window of their own, so the play button stays at hand. In *
 
 ### Mark the lines {#marcar-as-linhas}
 
-Live must be connected.
-
 In **Listening** mode, with the song playing, press **Space** the moment the line comes in. **Backspace** clears the time of the line above and goes back to it, and the arrow keys choose the line. **Play from the top** starts the song again.
 
-In **Without listening** mode, open a section and click the bar where the line comes in. For a beat inside the bar, type it in the **Bar of the line** box: `17.3` is the third beat of bar 17, counted from the start of the song.
+In **Without listening** mode, open a section and click the bar where the line comes in. For a beat inside the bar, type it in the box beside the line: `17.3` is the third beat of bar 17, counted from the start of the song.
 
 ## Two computers at the show {#computadores}
 
@@ -187,7 +185,7 @@ The second computer can follow the first, with the same Set open on both. The on
 2. On the first, which stays as **Master**, find the other one under **Ready to pair** and click **Make slave**.
 3. If it does not appear, look at the address under **This computer** on the slave. On the master, type that address in **Slave address** and click **Pair**.
 
-In **Follows**, on the slave, choose what it follows: **All**, only the **Transport**, or **Independent**, to navigate on its own. In **All** and **Transport**, the buttons of the slave are locked.
+In **Follows**, on the slave, choose what it follows: **All**, only the **Transport**, or **Independent**, to navigate on its own. In **All** and **Transport**, the transport and the jumps of the slave are locked.
 
 ![The Network tab, with the computers of the show](img/rede.png)
 
@@ -246,7 +244,7 @@ Until Live answers, the **Show** tab shows **No connection to Live**.
 
 1. Check **Network > Server**: the state is **Running** or **Stopped**. If it is stopped, click **Start**.
 2. Connect the phone to the same network as the computer and use, in **Network**, an address the phone can reach.
-3. Read the QR code again.
+3. Scan the QR code again.
 
 ### The browser warns about the certificate {#o-navegador-avisa-do-certificado}
 

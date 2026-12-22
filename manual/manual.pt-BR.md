@@ -128,9 +128,9 @@ Para levar os setlists a outro computador:
 
 ![A ficha de uma música](img/ficha.png)
 
-Na ficha você muda o nome, a cor, o andamento, o click e as notas. Em **Ao terminar**, **Parar** para o Live quando ele chega neste marcador, e **Pular esta** salta para o próximo. Na ficha de uma seção há também o **Loop**. **Letra** abre a janela de letras.
+Na ficha de uma música você muda o nome, a cor, o andamento, o click e as notas, e **Letra** abre a janela de letras. A ficha de uma seção tem o nome, o andamento, o click, o **Loop** e **Pular para**. Nas duas, em **Ao terminar**, **Parar** para o Live quando ele chega neste marcador, e **Pular esta** salta para o próximo.
 
-O nome não pode ter colchetes nem o sinal `>`, porque o app usa esses sinais nas marcas. Na Session View, mude o nome das cenas no próprio Live.
+O nome não pode ter colchetes nem o sinal `>`, porque o app usa esses sinais nas marcas. Na Session View, mude o nome e as tags das cenas no próprio Live: a ficha só guarda a cor e as notas.
 
 ## Usar o celular no palco {#celular}
 
@@ -162,9 +162,9 @@ No iPhone, permita o download do perfil, abra Ajustes > Perfil Baixado e toque e
 
 ## Escrever e marcar as letras {#letras}
 
-A letra abre numa janela à parte, para o botão de play continuar à mão. Em **Setlists**, abra o setlist em uso, toque em **Letras** e escolha a música. O botão **Letra**, na ficha da música, leva ao mesmo lugar.
+A letra abre numa janela à parte, para o botão de play continuar à mão. O Live precisa estar conectado. Em **Setlists**, abra o setlist em uso, toque em **Letras** e escolha a música. O botão **Letra**, na ficha da música, leva ao mesmo lugar.
 
-1. Clique em **Editar texto**, cole a letra, uma linha por verso, e clique em **Pronto**.
+1. Cole a letra, uma linha por verso, e clique em **Pronto**. Se a música já tiver letra, clique antes em **Editar texto**.
 2. Marque o tempo da primeira linha e de algumas outras, como explicado abaixo.
 3. Clique em **Preencher vazios** para repartir o tempo entre as linhas que faltam.
 4. Confira e clique em **Salvar**. Enquanto faltar tempo em alguma linha, a letra fica como **Rascunho** neste computador.
@@ -173,11 +173,9 @@ A letra abre numa janela à parte, para o botão de play continuar à mão. Em *
 
 ### Marcar as linhas {#marcar-as-linhas}
 
-O Live precisa estar conectado.
-
 No modo **Ouvindo**, com a música tocando, aperte **Espaço** no momento em que a linha entra. **Backspace** apaga o tempo da linha de cima e volta para ela, e as setas escolhem a linha. **Tocar do início** recomeça a música.
 
-No modo **Sem ouvir**, abra uma seção e clique no compasso onde a linha entra. Para um tempo no meio do compasso, digite na caixa **Compasso da linha**: `17.3` é o terceiro tempo do compasso 17, contado do começo da música.
+No modo **Sem ouvir**, abra uma seção e clique no compasso onde a linha entra. Para um tempo no meio do compasso, digite na caixa ao lado da linha: `17.3` é o terceiro tempo do compasso 17, contado do começo da música.
 
 ## Dois computadores no show {#computadores}
 
@@ -187,7 +185,7 @@ O segundo computador pode seguir o primeiro, com o mesmo Set aberto nos dois. O 
 2. No primeiro, que fica em **Master**, encontre o outro em **Prontos para parear** e clique em **Tornar slave**.
 3. Se ele não aparecer, veja no slave o endereço em **Este computador**. No master, digite esse endereço em **Endereço do slave** e clique em **Parear**.
 
-Em **Segue**, no slave, escolha o que ele acompanha: **Tudo**, só o **Transporte**, ou **Independente**, para ele navegar sozinho. Em **Tudo** e **Transporte**, os botões do slave ficam bloqueados.
+Em **Segue**, no slave, escolha o que ele acompanha: **Tudo**, só o **Transporte**, ou **Independente**, para ele navegar sozinho. Em **Tudo** e **Transporte**, o transporte e os pulos do slave ficam bloqueados.
 
 ![A aba Rede, com os computadores do show](img/rede.png)
 
