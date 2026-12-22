@@ -203,9 +203,9 @@ body { background: var(--bg); color: var(--text); font: 400 14px/1.65 var(--mono
 .m-text b { font-weight: 700; }
 .m-text ol > li::before { content: counter(passo, decimal-leading-zero); font-weight: 800; font-stretch: 87.5%; color: var(--c); }
 .m-text ul > li::before { background: var(--c); }
-.m-text code { font: inherit; color: var(--accent-ink); overflow-wrap: anywhere; }
+.m-text code { font: inherit; color: inherit; background: rgba(255, 255, 255, .07); padding: 1px 4px; overflow-wrap: anywhere; }
 .m-text pre { background: var(--surface); font-size: 13px; line-height: 1.6; color: var(--ink); }
-.m-text pre code { color: inherit; }
+.m-text pre code { background: none; padding: 0; color: inherit; }
 .tabela { font-size: 14px; line-height: 1.55; }
 .tabela th { text-transform: uppercase; font-size: 11px; font-weight: 600; font-stretch: 87.5%; color: var(--mute); }
 .tabela td:first-child { color: var(--ink); }

@@ -302,7 +302,7 @@ In the menu of a setlist, choose **Export setlist (package)**. The `.rcsetlist` 
 
 ### How do I undo an edit? {#duvida-desfazer}
 
-The app has no undo button for the setlists: before a big change, keep a copy with **Export setlist (package)**. A deleted setlist goes to **Deleted** and comes back with **Restore**. In the lyrics, **Backspace** undoes the last time mark.
+The app has no undo button for the setlists: before a big change, keep a copy with **Export setlist (package)**. A deleted setlist goes to **Deleted** and comes back with **Restore**. In the lyrics, while listening, **Backspace** clears the time of the line above the chosen one.
 
 ### Which Live edition does the app work with? {#duvida-edicao}
 

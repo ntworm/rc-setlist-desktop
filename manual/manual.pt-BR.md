@@ -302,7 +302,7 @@ No menu de um setlist, escolha **Exportar setlist (pacote)**. O arquivo `.rcsetl
 
 ### Como desfaço uma edição? {#duvida-desfazer}
 
-O app não tem um botão de desfazer para os setlists: antes de uma mudança grande, guarde uma cópia com **Exportar setlist (pacote)**. Um setlist apagado vai para **Apagados** e volta com **Restaurar**. Nas letras, **Backspace** desfaz a última marca de tempo.
+O app não tem um botão de desfazer para os setlists: antes de uma mudança grande, guarde uma cópia com **Exportar setlist (pacote)**. Um setlist apagado vai para **Apagados** e volta com **Restaurar**. Nas letras, ouvindo a música, **Backspace** apaga o tempo da linha acima da escolhida.
 
 ### Qual edição do Live o app usa? {#duvida-edicao}
 
