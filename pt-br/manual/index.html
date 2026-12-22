@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC Setlist: manual do usuário</title>
+<meta name="description" content="O RC Setlist é um app que controla o Ableton Live música por música: você vê o setlist, toca, pula entre seções e manda a tela de palco para o celular. Ele roda ao lado do Live, no mesmo computador.">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="canonical" href="https://ntworm.github.io/rc-setlist-desktop/pt-br/manual/">
+<link rel="alternate" hreflang="en" href="https://ntworm.github.io/rc-setlist-desktop/manual/">
+<link rel="alternate" hreflang="pt-BR" href="https://ntworm.github.io/rc-setlist-desktop/pt-br/manual/">
+<link rel="icon" href="../../assets/brand/rc-setlist-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/manual.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body class="m">
+<a class="skip" href="#m-text">Ir para o texto</a>
+
+<header class="m-top">
+<a class="m-brand" href="../"><img src="../../assets/brand/rc-setlist-logo-horizontal.svg" alt="RC Setlist" width="138" height="32"></a>
+<span class="m-what">Manual</span>
+<span class="m-lang" role="group" aria-label="Idioma"><a href="../../manual/" data-other="../../manual/" lang="en" hreflang="en" title="English" aria-label="English">EN</a><b aria-current="true" lang="pt-BR">PT</b></span>
+</header>
+<p class="m-print">RC Setlist: manual do usuário</p>
+<div class="m-wrap">
+<nav class="m-toc" aria-label="Conteúdo">
+<details id="m-toc" open>
+<summary><span class="m-toc-l">Conteúdo</span><span class="m-toc-now" aria-hidden="true"></span><span class="m-toc-x" aria-hidden="true"></span></summary>
+<div class="m-toc-b">
+<p class="m-filter" hidden><label for="m-q">Filtrar títulos</label><input id="m-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
+<ol class="m-list">
+<li style="--c:#fcae92"><a href="#instalar"><i>01</i><span>Instalar</span></a><ol><li><a href="#instalar-windows">No Windows</a></li><li><a href="#instalar-mac">No Mac</a></li></ol></li>
+<li style="--c:#eafc92"><a href="#ligar-no-live"><i>02</i><span>Ligar o app ao Live</span></a></li>
+<li style="--c:#92fcbe"><a href="#marcar"><i>03</i><span>Marcar as músicas no Live</span></a><ol><li><a href="#marcar-arrangement">No Arrangement</a></li><li><a href="#marcar-session">Na Session View</a></li></ol></li>
+<li style="--c:#92cafc"><a href="#tocar"><i>04</i><span>Tocar o show</span></a></li>
+<li style="--c:#ee92fc"><a href="#setlists"><i>05</i><span>Montar os setlists</span></a></li>
+<li style="--c:#fcae92"><a href="#editar"><i>06</i><span>Editar uma música</span></a></li>
+<li style="--c:#eafc92"><a href="#celular"><i>07</i><span>Usar o celular no palco</span></a><ol><li><a href="#celular-como-controle">Conectar</a></li><li><a href="#instalar-o-certificado">Instalar o certificado</a></li></ol></li>
+<li style="--c:#92fcbe"><a href="#letras"><i>08</i><span>Escrever e marcar as letras</span></a><ol><li><a href="#marcar-as-linhas">Marcar as linhas</a></li></ol></li>
+<li style="--c:#92cafc"><a href="#computadores"><i>09</i><span>Dois computadores no show</span></a></li>
+<li style="--c:#ee92fc"><a href="#atalhos"><i>10</i><span>Atalhos de MIDI e de teclado</span></a></li>
+<li style="--c:#fcae92"><a href="#ativar"><i>11</i><span>Ativar a licença</span></a><ol><li><a href="#ativar-uma-chave-paga">Ativar uma chave paga</a></li><li><a href="#usar-o-teste-gratis">Usar o teste grátis</a></li><li><a href="#trocar-de-computador">Trocar de computador</a></li><li><a href="#trabalhar-sem-internet">Trabalhar sem internet</a></li></ol></li>
+<li style="--c:#eafc92"><a href="#problemas"><i>12</i><span>Problemas</span></a><ol><li><a href="#live-nao-responde">O Live não responde</a></li><li><a href="#celular-nao-abre-a-pagina">O celular não abre a página</a></li><li><a href="#o-navegador-avisa-do-certificado">O navegador avisa do certificado</a></li><li><a href="#a-porta-ja-esta-em-uso">A porta já está em uso</a></li><li><a href="#a-janela-do-app-fica-preta">A janela do app fica preta</a></li><li><a href="#a-chave-esta-em-uso-em-outro-computador">A chave está em uso em outro computador</a></li><li><a href="#o-setlist-fica-vazio-depois-de-abrir-outro-set">Os setlists somem quando abro outro Set</a></li></ol></li>
+<li style="--c:#92fcbe"><a href="#duvidas"><i>13</i><span>Dúvidas</span></a><ol><li><a href="#duvida-computador">Posso trocar de computador?</a></li><li><a href="#duvida-teste">Como funciona o teste grátis?</a></li><li><a href="#duvida-internet">Preciso de internet no palco?</a></li><li><a href="#duvida-rede">E se a rede cair no meio do show?</a></li><li><a href="#duvida-set">O app mexe no meu set do Live?</a></li><li><a href="#duvida-dois">Posso usar dois computadores?</a></li><li><a href="#duvida-backup">Como faço backup dos setlists?</a></li><li><a href="#duvida-desfazer">Como desfaço uma edição?</a></li><li><a href="#duvida-edicao">Qual edição do Live o app usa?</a></li><li><a href="#duvida-privacidade">O que sai do meu computador?</a></li><li><a href="#duvida-mac">Funciona no Mac?</a></li></ol></li>
+<li style="--c:#92cafc"><a href="#atualizar"><i>14</i><span>Atualizar, desinstalar e onde ficam os dados</span></a><ol><li><a href="#atualizar-o-app">Atualizar o app</a></li><li><a href="#desinstalar-o-app">Desinstalar o app</a></li><li><a href="#onde-ficam-os-dados">Onde ficam os dados</a></li></ol></li>
+<li style="--c:#ee92fc"><a href="#ajuda"><i>15</i><span>Ajuda</span></a></li>
+</ol>
+<p class="m-none" hidden>Nenhum título tem essas letras.</p>
+</div>
+</details>
+</nav>
+<main class="m-text" id="m-text">
+<header class="m-head">
+<h1>RC Setlist: manual do usuário</h1>
+<p>O RC Setlist é um app que controla o Ableton Live música por música: você vê o setlist, toca, pula entre seções e manda a tela de palco para o celular. Ele roda ao lado do Live, no mesmo computador.</p>
+</header>
+<section class="m-sec" id="instalar" style="--c:#fcae92">
+<h2><i>01</i><span>Instalar</span></h2>
+<p>Você precisa do Ableton Live e de Windows ou macOS 13 ou mais novo.</p>
+<h3 id="instalar-windows">No Windows</h3>
+<ol><li><span>Baixe <code>RC-Setlist-Setup-&lt;versão&gt;.exe</code> e dê dois cliques.</span></li><li><span>Se aparecer o aviso do SmartScreen, clique em Mais informações e depois em Executar assim mesmo.</span></li><li><span>Aceite o contrato, escolha a pasta e clique em Instalar.</span></li><li><span>Na primeira abertura, o Windows pergunta sobre o firewall. Clique em Permitir. Até essa resposta, a janela do app fica preta.</span></li></ol>
+<h3 id="instalar-mac">No Mac</h3>
+<ol><li><span>Baixe <code>RC-Setlist-Mac-arm64.zip</code> se o Mac for Apple silicon, ou <code>RC-Setlist-Mac-x64.zip</code> se for Intel.</span></li><li><span>Descompacte e arraste o RC Setlist.app para Aplicativos.</span></li><li><span>Abra o app uma vez. O macOS bloqueia, porque o app não é notarizado pela Apple.</span></li><li><span>Vá em Ajustes do Sistema &gt; Privacidade e Segurança e clique em Abrir Mesmo Assim. O botão aparece por cerca de uma hora depois da tentativa, e o Mac pede a senha de login.</span></li></ol>
+<p>Se o macOS disser que o app está danificado, abra o Terminal, rode este comando e abra o app de novo:</p>
+<pre tabindex="0"><code>xattr -cr &quot;/Applications/RC Setlist.app&quot;</code></pre>
+<p>Nós ainda não testamos o app com o Live num Mac.</p>
+</section>
+<section class="m-sec" id="ligar-no-live" style="--c:#eafc92">
+<h2><i>02</i><span>Ligar o app ao Live</span></h2>
+<p>O app conversa com o Live por um script chamado RC Bridge, que vem junto. Se a tela de licença aparecer na primeira vez, ative a chave antes: veja <a href="#ativar">Ativar a licença</a>. Depois a configuração abre sozinha. Para voltar a ela, abra <b>Ajustes</b>, no ícone da chave inglesa, e toque em <b>Configurar o Live</b>.</p>
+<ol><li><span>Clique em <b>Configurar agora</b>.</span></li><li><span>No passo <b>Instalar o RC Bridge</b>, clique em <b>Instalar</b> e depois em <b>Próximo</b>.</span></li><li><span>Abra o Live, ou reinicie se ele já estava aberto.</span></li><li><span>No Live, vá em Configurações &gt; Link, Tempo &amp; MIDI. Em Control Surface, escolha RCBridge e deixe Input e Output em None.</span></li><li><span>Volte ao app, clique em <b>Testar a conexão agora</b> e depois em <b>Próximo</b>.</span></li><li><span>Se o computador perguntar, permita o acesso à rede privada, usado pelos celulares. Clique em <b>Pronto</b>.</span></li></ol>
+<figure class="alta"><img src="../../manual/img/pt-BR/configurar.png" width="872" height="1520" loading="lazy" alt="A configuração do Live, aberta pelo app"><figcaption>A configuração do Live, aberta pelo app</figcaption></figure>
+<p>O ponto no alto da janela, à direita, fica verde quando o Live responde. Clique nele para ver o estado do Live e dos outros computadores.</p>
+</section>
+<section class="m-sec" id="marcar" style="--c:#92fcbe">
+<h2><i>03</i><span>Marcar as músicas no Live</span></h2>
+<p>Você marca as músicas no próprio Live, e o app lê as marcas.</p>
+<h3 id="marcar-arrangement">No Arrangement</h3>
+<ol><li><span>Crie um locator no começo de cada música, com o nome dela.</span></li><li><span>Para marcar uma seção, crie um locator com o nome da música, o sinal <code>&gt;</code> e o nome da seção, como <code>Noite Clara &gt; Refrão</code>. Dentro da música, <code>&gt; Refrão</code> também funciona.</span></li><li><span>No app, abra <b>Show</b> e toque no botão de recarregar, à direita de <b>Contagem</b>.</span></li></ol>
+<p>Uma palavra entre colchetes no nome do locator diz ao app o que fazer quando o Live chega naquele ponto:</p>
+<div class="tabela"><table><thead><tr><th>No nome do locator</th><th>O que acontece</th></tr></thead><tbody><tr><td data-h="No nome do locator"><code>[loop]</code></td><td data-h="O que acontece">Repete a seção até você seguir.</td></tr><tr><td data-h="No nome do locator"><code>[loop 2x]</code></td><td data-h="O que acontece">Toca a seção duas vezes no total.</td></tr><tr><td data-h="No nome do locator"><code>[stop]</code></td><td data-h="O que acontece">Para o Live ali.</td></tr><tr><td data-h="No nome do locator"><code>[next]</code></td><td data-h="O que acontece">Vai para a próxima música do setlist.</td></tr><tr><td data-h="No nome do locator"><code>[skip]</code></td><td data-h="O que acontece">Pula para a próxima seção ou música.</td></tr><tr><td data-h="No nome do locator"><code>[click]</code> e <code>[click off]</code></td><td data-h="O que acontece">Liga e desliga o metrônomo.</td></tr><tr><td data-h="No nome do locator"><code>[bpm 120]</code></td><td data-h="O que acontece">Muda o andamento. Para mudar já na hora do pulo, ligue <b>Definir o tempo do Live ao pular</b>, em <b>Ajustes</b>.</td></tr></tbody></table></div>
+<p>Você também pode escolher quase tudo isso na ficha da música, sem escrever as tags. Veja <a href="#editar">Editar uma música</a>.</p>
+<h3 id="marcar-session">Na Session View</h3>
+<p>Na aba <b>Session</b>, ligue <b>Session View</b> e volte ao <b>Show</b>. Cada cena do Live vira uma música, com as mesmas regras de nome, e você não precisa de locators. Cenas sem nome ficam de fora. Pular para uma música dispara a cena.</p>
+<ul><li><span><code>[stop]</code> para todos os clips. <code>[stop 2b]</code> para depois de 2 tempos, e <code>[stop 3s]</code>, depois de 3 segundos.</span></li><li><span><code>[next]</code> dispara a cena da próxima música do setlist. <code>[next 1.5s]</code> espera um segundo e meio antes.</span></li><li><span><code>[loop]</code> não funciona na Session View.</span></li></ul>
+<figure class="alta"><img src="../../manual/img/pt-BR/session.png" width="872" height="1520" loading="lazy" alt="A aba Session, com as cenas do Live como setlist"><figcaption>A aba Session, com as cenas do Live como setlist</figcaption></figure>
+<p>Para voltar aos locators, desligue <b>Session View</b>.</p>
+</section>
+<section class="m-sec" id="tocar" style="--c:#92cafc">
+<h2><i>04</i><span>Tocar o show</span></h2>
+<p>A aba <b>Show</b> mostra a música, a seção que toca, a próxima, o andamento, o compasso e o tempo.</p>
+<ol><li><span>Toque numa música ou numa seção para pular até ela. Com o Live tocando, o pulo espera a quantização global.</span></li><li><span>Toque em play para começar.</span></li><li><span>Para parar ou mudar de música e de seção pelos botões de baixo, segure o botão por meio segundo. Um toque rápido não faz nada, para evitar acidentes, e o app mostra <b>Segure para confirmar</b>.</span></li></ol>
+<figure class="alta"><img src="../../manual/img/pt-BR/show.png" width="872" height="1520" loading="lazy" alt="A aba Show, com a música que toca e as seções dela"><figcaption>A aba Show, com a música que toca e as seções dela</figcaption></figure>
+<p>Acima dos botões de transporte ficam:</p>
+<ul><li><span><b>Guia</b>, que liga e desliga a faixa guia. Escolha a faixa em <b>Ajustes</b>, em <b>Faixa guia</b>.</span></li><li><span><b>Click</b>, que liga e desliga o metrônomo do Live.</span></li><li><span><b>Contagem</b>, que conta um compasso antes de tocar quando o Live está parado.</span></li><li><span>O botão de recarregar, que lê as marcas do Live de novo.</span></li></ul>
+<p>No alto da janela, o lápis troca entre <b>Show</b> e <b>Edição</b>. Em <b>Show</b>, a lista acompanha a música que toca. O cadeado trava o painel, para ninguém esbarrar.</p>
+</section>
+<section class="m-sec" id="setlists" style="--c:#ee92fc">
+<h2><i>05</i><span>Montar os setlists</span></h2>
+<p>Um setlist é uma ordem das músicas do Set aberto no Live. Você pode ter vários, um para cada show. Pare o Live antes de criar, escolher, renomear, apagar ou restaurar.</p>
+<ol><li><span>Na aba <b>Setlists</b>, toque em <b>Novo setlist</b> e dê um nome.</span></li><li><span>Abra o menu de três pontos do setlist e escolha <b>Usar no show</b>.</span></li><li><span>Abra o setlist e arraste as músicas pela alça para mudar a ordem.</span></li></ol>
+<figure class="alta"><img src="../../manual/img/pt-BR/setlists.png" width="872" height="1520" loading="lazy" alt="A aba Setlists"><figcaption>A aba Setlists</figcaption></figure>
+<p>A ordem vale para os botões de próxima e anterior do app. O Live sozinho continua tocando a linha do tempo dele: para ele seguir o setlist, ponha <code>[next]</code> num locator no fim de cada música.</p>
+<p>O mesmo menu tem <b>Renomear</b> e <b>Apagar</b>. O setlist em uso não pode ser apagado. Um setlist apagado vai para <b>Apagados</b> e volta com <b>Restaurar</b>. <b>Exportar CSV</b> e <b>Colorir em arco-íris</b> valem para o setlist em uso no show.</p>
+<p>Para levar os setlists a outro computador:</p>
+<ol><li><span>No menu do setlist, escolha <b>Exportar setlist (pacote)</b>. O arquivo <code>.rcsetlist</code> leva todos os setlists do Set, com cores, notas e letras.</span></li><li><span>Copie o arquivo e o Set do Live para o outro computador, e abra o Set lá.</span></li><li><span>Em <b>Setlists</b>, toque em <b>Importar</b> e em <b>Escolher arquivo…</b>.</span></li><li><span>No setlist importado, escolha <b>Usar no show</b>.</span></li></ol>
+</section>
+<section class="m-sec" id="editar" style="--c:#fcae92">
+<h2><i>06</i><span>Editar uma música</span></h2>
+<ol><li><span>Na aba <b>Show</b>, toque no lápis para entrar em <b>Edição</b>.</span></li><li><span>Dê dois cliques numa música ou numa seção. A ficha dela abre.</span></li><li><span>Mude o que quiser e toque em <b>Salvar</b>.</span></li><li><span>No Live, salve o Set: o nome e as tags ficam no locator.</span></li></ol>
+<figure class="alta"><img src="../../manual/img/pt-BR/ficha.png" width="872" height="1520" loading="lazy" alt="A ficha de uma música"><figcaption>A ficha de uma música</figcaption></figure>
+<p>Na ficha você muda o nome, a cor, o andamento, o click e as notas. Em <b>Ao terminar</b>, <b>Parar</b> para o Live quando ele chega neste marcador, e <b>Pular esta</b> salta para o próximo. Na ficha de uma seção há também o <b>Loop</b>. <b>Letra</b> abre a janela de letras.</p>
+<p>O nome não pode ter colchetes nem o sinal <code>&gt;</code>, porque o app usa esses sinais nas marcas. Na Session View, mude o nome das cenas no próprio Live.</p>
+</section>
+<section class="m-sec" id="celular" style="--c:#eafc92">
+<h2><i>07</i><span>Usar o celular no palco</span></h2>
+<p>O celular pode operar o show ou só mostrar o que está tocando. Ele se liga ao computador pela rede local, sem internet, e a página abre no navegador.</p>
+<h3 id="celular-como-controle">Conectar</h3>
+<ol><li><span>Conecte o celular na mesma rede do computador.</span></li><li><span>Abra <b>Rede</b>, no ícone de Wi-Fi. Em <b>Celular</b>, escolha <b>Controle</b> ou <b>Display</b>.</span></li><li><span>Leia o QR code com a câmera do celular.</span></li></ol>
+<p><b>Controle</b> mostra o setlist e o transporte. <b>Display</b> é a tela de palco: mostra a música e a próxima, a seção atual e a próxima, o andamento, o compasso, o click e a letra, com a linha que está cantando marcada. O endereço também está escrito embaixo do QR code. Não publique esse endereço: quem estiver na mesma rede com ele pode controlar o show.</p>
+<figure class="alta"><img src="../../manual/img/pt-BR/celular-controle.png" width="720" height="1400" loading="lazy" alt="O celular no controle do show, com o setlist e o transporte"><figcaption>O celular no controle do show, com o setlist e o transporte</figcaption></figure>
+<figure class="alta"><img src="../../manual/img/pt-BR/celular-display.png" width="720" height="1400" loading="lazy" alt="A tela de palco no celular, com a música, a seção e a letra"><figcaption>A tela de palco no celular, com a música, a seção e a letra</figcaption></figure>
+<h3 id="instalar-o-certificado">Instalar o certificado</h3>
+<p>Na primeira vez, o navegador avisa que a página não é segura. Para o aviso sumir, instale o certificado do computador, uma vez em cada aparelho.</p>
+<ol><li><span>Em <b>Rede &gt; Endereço e certificado</b>, toque em <b>Instalar no celular</b>.</span></li><li><span>Leia o QR code do certificado com a câmera.</span></li><li><span>Baixe <code>RC-Setlist-CA.crt</code> e instale.</span></li></ol>
+<p>No Android, instale pelas Configurações do aparelho: busque &quot;certificado de CA&quot; e escolha Instalar um certificado &gt; Certificado de CA. Toque em Instalar assim mesmo e escolha o arquivo em Downloads.</p>
+<p>No iPhone, permita o download do perfil, abra Ajustes &gt; Perfil Baixado e toque em Instalar. Depois, abra Ajustes &gt; Geral &gt; Sobre &gt; Configurações de Confiança de Certificados e ative RC Setlist local CA.</p>
+</section>
+<section class="m-sec" id="letras" style="--c:#92fcbe">
+<h2><i>08</i><span>Escrever e marcar as letras</span></h2>
+<p>A letra abre numa janela à parte, para o botão de play continuar à mão. Em <b>Setlists</b>, abra o setlist em uso, toque em <b>Letras</b> e escolha a música. O botão <b>Letra</b>, na ficha da música, leva ao mesmo lugar.</p>
+<ol><li><span>Clique em <b>Editar texto</b>, cole a letra, uma linha por verso, e clique em <b>Pronto</b>.</span></li><li><span>Marque o tempo da primeira linha e de algumas outras, como explicado abaixo.</span></li><li><span>Clique em <b>Preencher vazios</b> para repartir o tempo entre as linhas que faltam.</span></li><li><span>Confira e clique em <b>Salvar</b>. Enquanto faltar tempo em alguma linha, a letra fica como <b>Rascunho</b> neste computador.</span></li></ol>
+<figure class="alta"><img src="../../manual/img/pt-BR/letras.png" width="1120" height="1640" loading="lazy" alt="A janela de letras, com as linhas e os tempos"><figcaption>A janela de letras, com as linhas e os tempos</figcaption></figure>
+<h3 id="marcar-as-linhas">Marcar as linhas</h3>
+<p>O Live precisa estar conectado.</p>
+<p>No modo <b>Ouvindo</b>, com a música tocando, aperte <b>Espaço</b> no momento em que a linha entra. <b>Backspace</b> apaga o tempo da linha de cima e volta para ela, e as setas escolhem a linha. <b>Tocar do início</b> recomeça a música.</p>
+<p>No modo <b>Sem ouvir</b>, abra uma seção e clique no compasso onde a linha entra. Para um tempo no meio do compasso, digite na caixa <b>Compasso da linha</b>: <code>17.3</code> é o terceiro tempo do compasso 17, contado do começo da música.</p>
+</section>
+<section class="m-sec" id="computadores" style="--c:#92cafc">
+<h2><i>09</i><span>Dois computadores no show</span></h2>
+<p>O segundo computador pode seguir o primeiro, com o mesmo Set aberto nos dois. O que manda é o <b>Master</b>, e o que segue é o <b>Slave</b>. Os dois precisam estar na mesma rede, com o servidor ligado em <b>Rede &gt; Servidor</b>.</p>
+<ol><li><span>No segundo computador, abra <b>Rede &gt; Computadores</b> e escolha <b>Slave</b> ao lado de <b>Este computador</b>.</span></li><li><span>No primeiro, que fica em <b>Master</b>, encontre o outro em <b>Prontos para parear</b> e clique em <b>Tornar slave</b>.</span></li><li><span>Se ele não aparecer, veja no slave o endereço em <b>Este computador</b>. No master, digite esse endereço em <b>Endereço do slave</b> e clique em <b>Parear</b>.</span></li></ol>
+<p>Em <b>Segue</b>, no slave, escolha o que ele acompanha: <b>Tudo</b>, só o <b>Transporte</b>, ou <b>Independente</b>, para ele navegar sozinho. Em <b>Tudo</b> e <b>Transporte</b>, os botões do slave ficam bloqueados.</p>
+<figure class="alta"><img src="../../manual/img/pt-BR/rede.png" width="872" height="1520" loading="lazy" alt="A aba Rede, com os computadores do show"><figcaption>A aba Rede, com os computadores do show</figcaption></figure>
+</section>
+<section class="m-sec" id="atalhos" style="--c:#ee92fc">
+<h2><i>10</i><span>Atalhos de MIDI e de teclado</span></h2>
+<p>Em <b>Ajustes &gt; Atalhos</b>, <b>MIDI</b> e <b>Teclado</b> abrem os seis movimentos do show: play, stop, próxima seção, seção anterior, próxima música e música anterior.</p>
+<ol><li><span>Abra <b>Ajustes &gt; Atalhos &gt; Teclado</b> ou <b>MIDI</b>.</span></li><li><span>Aperte <b>Aprender</b> na linha do movimento. O botão passa a dizer <b>Ouvindo…</b>.</span></li><li><span>Aperte a tecla ou o controle.</span></li></ol>
+<p>Para apagar um atalho, aperte <b>Limpar</b> na linha. Em <b>MIDI</b>, a linha <b>Entrada MIDI</b> escolhe de qual aparelho o app ouve.</p>
+</section>
+<section class="m-sec" id="ativar" style="--c:#fcae92">
+<h2><i>11</i><span>Ativar a licença</span></h2>
+<p>O app custa US$ 19,90, em um pagamento só, e uma chave vale para um computador. A compra fica na <a href="https://gabworm.gumroad.com/l/rc-setlist">página do RC Setlist</a>, e o <a href="https://gabworm.gumroad.com/l/rc-setlist-trial">teste grátis</a> dura 10 dias.</p>
+<h3 id="ativar-uma-chave-paga">Ativar uma chave paga</h3>
+<ol><li><span>Pegue a chave no recibo da compra.</span></li><li><span>Abra <b>Ajustes &gt; Licença</b>.</span></li><li><span>Cole a chave no campo <b>Chave de licença</b>.</span></li><li><span>Clique em <b>Ativar</b>.</span></li></ol>
+<p>A ativação fala com o servidor de licença, então precisa de internet. A tela mostra o estado: <b>Ativada</b>, <b>Teste</b>, <b>Teste vencido</b> ou <b>Não ativada</b>.</p>
+<figure class="alta"><img src="../../manual/img/pt-BR/licenca.png" width="872" height="1520" loading="lazy" alt="A ficha de licença, com o estado da chave"><figcaption>A ficha de licença, com o estado da chave</figcaption></figure>
+<h3 id="usar-o-teste-gratis">Usar o teste grátis</h3>
+<p>Na ficha de licença, clique em <b>Testar grátis</b>. O app abre a página do teste no Gumroad, um produto à parte, com uma chave à parte. Pegue a chave do recibo e ative no mesmo computador.</p>
+<p>O teste dura 10 dias a partir da primeira ativação e vale em um computador só. A tela de licença mostra os dias que faltam. Se ele acabar no meio do show, a janela mostra a licença por cima de tudo e os celulares perdem a conexão, então confira a data antes. Seus setlists e letras ficam guardados.</p>
+<h3 id="trocar-de-computador">Trocar de computador</h3>
+<p>Cole a chave paga no computador novo e clique em <b>Ativar</b>. A licença passa para ele, e o computador antigo para de funcionar em até 14 dias. Isso pode ser feito uma vez a cada 30 dias. Se precisar antes, escreva para <a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a>. A chave de teste não muda de computador.</p>
+<h3 id="trabalhar-sem-internet">Trabalhar sem internet</h3>
+<p>Depois de ativar, você pode tocar sem internet. Quando há internet, o app renova a licença a cada sete dias. Uma falha de rede não tira a licença na hora, mas ela tem validade: antes de uma viagem longa sem internet, abra o app conectado uma vez.</p>
+</section>
+<section class="m-sec" id="problemas" style="--c:#eafc92">
+<h2><i>12</i><span>Problemas</span></h2>
+<h3 id="live-nao-responde">O Live não responde</h3>
+<ol><li><span>Em <b>Ajustes &gt; Live</b>, clique em <b>Testar</b>. A linha mostra <b>RC Bridge não responde</b> ou <b>conectado ao Live</b>.</span></li><li><span>Para copiar o script, clique em <b>Instalar</b> ou <b>Reinstalar</b>. O app avisa <b>RC Bridge instalado. Reinicie o Live.</b></span></li><li><span>Abra ou reinicie o Live. Em <b>Configurações &gt; Link, Tempo &amp; MIDI &gt; Control Surface</b>, escolha <b>RCBridge</b>. Deixe <b>Input</b> e <b>Output</b> em <b>None</b>.</span></li></ol>
+<p>Até o Live responder, a aba <b>Show</b> mostra <b>Sem conexão com o Live</b>.</p>
+<h3 id="celular-nao-abre-a-pagina">O celular não abre a página</h3>
+<ol><li><span>Confira <b>Rede &gt; Servidor</b>: o estado é <b>Rodando</b> ou <b>Parado</b>. Se estiver parado, clique em <b>Iniciar</b>.</span></li><li><span>Conecte o celular na mesma rede do computador e use, em <b>Rede</b>, um endereço que o celular consiga acessar.</span></li><li><span>Leia o QR code outra vez.</span></li></ol>
+<h3 id="o-navegador-avisa-do-certificado">O navegador avisa do certificado</h3>
+<p>Instale o certificado do computador no aparelho. Os passos estão em <a href="#instalar-o-certificado">Instalar o certificado</a>.</p>
+<h3 id="a-porta-ja-esta-em-uso">A porta já está em uso</h3>
+<p>A porta padrão do servidor é <code>4454</code> e a do certificado é <code>4455</code>. Feche o programa que está usando a porta mostrada na mensagem e abra o RC Setlist de novo.</p>
+<h3 id="a-janela-do-app-fica-preta">A janela do app fica preta</h3>
+<p>O Windows está esperando a sua resposta sobre o firewall. Procure o aviso atrás das outras janelas e clique em Permitir.</p>
+<h3 id="a-chave-esta-em-uso-em-outro-computador">A chave está em uso em outro computador</h3>
+<p>A chave trocou de computador há menos de 30 dias, ou é uma chave de teste, que não troca. Escreva para <a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a> e peça a liberação, sem mandar a chave.</p>
+<h3 id="o-setlist-fica-vazio-depois-de-abrir-outro-set">Os setlists somem quando abro outro Set</h3>
+<p>Cada Set do Live tem os seus setlists. Abra o Set desejado, deixe o Live parado e espere o app reconhecer o projeto. Para ver os antigos, abra o Set antigo.</p>
+<p>Ao salvar o Set com outro nome, os setlists vão junto se todas as músicas continuarem nele.</p>
+<p>No Mac, o app precisa da permissão de Acessibilidade para ler o título da janela do Live: abra Ajustes do Sistema &gt; Privacidade e Segurança &gt; Acessibilidade e permita o RC Setlist.</p>
+</section>
+<section class="m-sec" id="duvidas" style="--c:#92fcbe">
+<h2><i>13</i><span>Dúvidas</span></h2>
+<h3 id="duvida-computador">Posso trocar de computador?</h3>
+<p>Sim, uma vez a cada 30 dias. Cole a chave paga no computador novo e clique em <b>Ativar</b>. Veja <a href="#trocar-de-computador">Trocar de computador</a>.</p>
+<h3 id="duvida-teste">Como funciona o teste grátis?</h3>
+<p>São 10 dias desde a primeira ativação, em um computador só. A chave vem da <a href="https://gabworm.gumroad.com/l/rc-setlist-trial">página do teste</a>. Quando o teste acaba, o app mostra <b>Teste vencido</b> e bloqueia as páginas de palco, mas os seus dados ficam salvos.</p>
+<h3 id="duvida-internet">Preciso de internet no palco?</h3>
+<p>Não, se a licença estiver em dia. O celular e os computadores conversam pela rede local. A internet serve para ativar e renovar a licença, buscar versões novas e enviar relatos.</p>
+<h3 id="duvida-rede">E se a rede cair no meio do show?</h3>
+<p>A tela de palco avisa e tenta voltar sozinha. Se o Live parar de responder, o app mostra <b>Sem conexão com o Live</b> e reconecta quando o Live volta. Nada se perde: setlists, letras e opções estão no computador.</p>
+<h3 id="duvida-set">O app mexe no meu set do Live?</h3>
+<p>Só quando você edita. O nome, o loop, o click e o andamento que você muda na ficha de uma música são escritos no locator do Live, então salve o Set depois. Setlists, cores, notas e letras ficam nos dados do RC Setlist. Durante o show, o app toca, para, pula e liga o metrônomo e a faixa guia.</p>
+<h3 id="duvida-dois">Posso usar dois computadores?</h3>
+<p>Sim. Um é o master e o outro é o slave. Em <b>Rede &gt; Computadores</b>, escolha o papel de cada um e o que o slave segue: <b>Tudo</b>, <b>Transporte</b> ou <b>Independente</b>.</p>
+<h3 id="duvida-backup">Como faço backup dos setlists?</h3>
+<p>No menu de um setlist, escolha <b>Exportar setlist (pacote)</b>. O arquivo <code>.rcsetlist</code> leva todos os setlists do Set, com cores, notas e letras. Guarde-o junto com o Set do Live. Para recuperar, abra o Set e use <b>Setlists &gt; Importar</b>.</p>
+<h3 id="duvida-desfazer">Como desfaço uma edição?</h3>
+<p>O app não tem um botão de desfazer para os setlists: antes de uma mudança grande, guarde uma cópia com <b>Exportar setlist (pacote)</b>. Um setlist apagado vai para <b>Apagados</b> e volta com <b>Restaurar</b>. Nas letras, <b>Backspace</b> desfaz a última marca de tempo.</p>
+<h3 id="duvida-edicao">Qual edição do Live o app usa?</h3>
+<p>O app funciona com o Live que tenha a opção Control Surface nas configurações. A extensão RC Setlist para o Live é outro programa, grátis, e precisa do Live 12 Suite Beta.</p>
+<h3 id="duvida-privacidade">O que sai do meu computador?</h3>
+<p>A chave, para ativar e renovar a licença, a consulta de versão nova e os relatos que você enviar. Se você ligar <b>Enviar falhas automaticamente</b>, o app manda os erros e as últimas linhas do registro sem perguntar a cada vez. Seus setlists e letras só vão para os celulares e computadores da sua rede.</p>
+<h3 id="duvida-mac">Funciona no Mac?</h3>
+<p>O app tem versões para Apple silicon e para Intel e pede macOS 13 ou mais novo. Nós ainda não testamos com o Live num Mac, então use o teste grátis para conferir no seu. A instalação está em <a href="#instalar-mac">No Mac</a>.</p>
+</section>
+<section class="m-sec" id="atualizar" style="--c:#92cafc">
+<h2><i>14</i><span>Atualizar, desinstalar e onde ficam os dados</span></h2>
+<h3 id="atualizar-o-app">Atualizar o app</h3>
+<p>Quando há uma versão nova, a linha <b>Versão nova disponível</b> aparece em <b>Ajustes &gt; Ajuda e informações</b>.</p>
+<ol><li><span>Clique nela e depois em <b>Atualizar agora</b>.</span></li><li><span>Se, no Mac, o app abrir uma pasta com a versão nova, feche o RC Setlist e troque o app na pasta Aplicativos.</span></li></ol>
+<p>Setlists, letras, opções e licença continuam.</p>
+<h3 id="desinstalar-o-app">Desinstalar o app</h3>
+<p>No Windows, abra a lista de programas instalados nas Configurações do Windows e desinstale <b>RC Setlist</b>. No Mac, arraste o RC Setlist.app da pasta Aplicativos para o Lixo.</p>
+<p>Seus setlists, letras e a licença continuam na pasta de dados, para uma nova instalação. Para apagar tudo, apague também essa pasta. O RC Bridge fica na User Library do Live, em Remote Scripts, na pasta <code>RCBridge</code>.</p>
+<h3 id="onde-ficam-os-dados">Onde ficam os dados</h3>
+<p>O app guarda tudo numa pasta só:</p>
+<ul><li><span>No Windows: <code>%APPDATA%\RC Setlist</code>.</span></li><li><span>No macOS: <code>~/Library/Application Support/RC Setlist</code>.</span></li></ul>
+<p>Os setlists exportados ficam na pasta <code>packages</code>, dentro dela. O caminho aparece em <b>Ajustes &gt; Sobre</b>, em <b>Pasta de dados</b>.</p>
+</section>
+<section class="m-sec" id="ajuda" style="--c:#ee92fc">
+<h2><i>15</i><span>Ajuda</span></h2>
+<ol><li><span>Abra <b>Ajustes &gt; Ajuda e informações &gt; Relatar um problema</b>.</span></li><li><span>Descreva o que aconteceu e confira os dados na tela.</span></li><li><span>Clique em <b>Enviar</b> para mandar o relatório ao suporte, ou em <b>Copiar</b> para colá-lo num e-mail para <a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a>.</span></li></ol>
+<p>O relatório não leva a sua chave nem os seus e-mails. Para dúvidas de licença, escreva para o mesmo endereço e não mande a chave.</p>
+<p><b>Enviar falhas automaticamente</b>, em <b>Ajustes &gt; Opções</b>, só fica ligado se você permitir.</p>
+</section>
+</main>
+</div>
+<footer class="m-foot">
+<img src="../../assets/brand/rc-setlist-logo-horizontal.svg" alt="RC Setlist" width="104" height="24">
+<a href="mailto:gabwormtrad@gmail.com">Suporte: gabwormtrad@gmail.com</a>
+<a href="https://ntworm.github.io/">Gabriel Worm</a>
+<small>Ableton e Live são marcas da Ableton AG. O RC Setlist não tem vínculo com a Ableton.</small>
+</footer>
+
+<dialog class="m-zoom" aria-label="Figura em tamanho real"><img alt=""><form method="dialog"><button>Fechar</button></form></dialog>
+<script>
+(function () {
+  var d = document, toc = d.getElementById('m-toc'), nav = toc.parentNode, box = toc.querySelector('.m-toc-b');
+  var wide = matchMedia('(min-width: 960px)'), now = toc.querySelector('.m-toc-now');
+  var links = [].slice.call(box.querySelectorAll('.m-list a'));
+  var marks = links.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); });
+  var cur = -1, pin = -1, wait = 0;
+  function each(list, fn) { [].forEach.call(list, fn); }
+
+  // Contents: always open beside the text, an opener above it on a narrow screen.
+  function fit() { toc.open = wide.matches; }
+  fit();
+  wide.addEventListener('change', fit);
+  toc.addEventListener('toggle', function () { if (wide.matches && !toc.open) toc.open = true; });
+  box.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    pin = links.indexOf(a);
+    if (!wide.matches) toc.open = false;
+  });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wide.matches && toc.open) { toc.open = false; toc.firstElementChild.focus(); } });
+  d.addEventListener('click', function (e) { if (!wide.matches && toc.open && !nav.contains(e.target)) toc.open = false; });
+  each(['wheel', 'touchmove', 'keydown'], function (n) { addEventListener(n, function () { pin = -1; }, { passive: true }); });
+
+  // Which title is being read.
+  function spy() {
+    wait = 0;
+    var line = parseFloat(getComputedStyle(d.documentElement).scrollPaddingTop) + 12 || 80, k = -1, i;
+    for (i = 0; i < marks.length; i++) if (marks[i].getBoundingClientRect().top <= line) k = i;
+    if (pin >= 0 && innerHeight + scrollY >= d.documentElement.scrollHeight - 4) k = pin;
+    if (k === cur) return;
+    if (cur >= 0) links[cur].removeAttribute('aria-current');
+    each(box.querySelectorAll('.in'), function (a) { a.classList.remove('in'); });
+    cur = k;
+    var name = '';
+    if (k >= 0) {
+      var a = links[k], top = a.closest('.m-list > li').firstElementChild;
+      a.setAttribute('aria-current', 'true');
+      if (top !== a) top.classList.add('in');
+      name = [].map.call(top.children, function (c) { return c.textContent; }).join(' ');
+      if (wide.matches) {
+        var r = a.getBoundingClientRect(), b = nav.getBoundingClientRect();
+        if (r.top < b.top + 48 || r.bottom > b.bottom - 16) nav.scrollTop += r.top - b.top - b.height / 3;
+      }
+    }
+    now.textContent = name;
+  }
+  function soon() { if (!wait) wait = requestAnimationFrame(spy); }
+  addEventListener('scroll', soon, { passive: true });
+  addEventListener('resize', soon);
+  addEventListener('hashchange', soon);
+  spy();
+
+  // The other language opens at the section being read.
+  each(d.querySelectorAll('a[data-other]'), function (a) {
+    a.addEventListener('click', function () {
+      var id = cur >= 0 ? marks[cur].id : location.hash.slice(1);
+      a.href = a.getAttribute('data-other') + (id ? '#' + id : '');
+    });
+  });
+
+  // Filter over the titles of the contents list. It does not search the text.
+  var q = d.getElementById('m-q'), none = box.querySelector('.m-none');
+  function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  q.parentNode.hidden = false;
+  q.addEventListener('input', function () {
+    var v = plain(q.value.trim()), any = false;
+    each(box.querySelectorAll('.m-list > li'), function (li) {
+      var own = plain(li.firstElementChild.textContent).indexOf(v) >= 0, hit = own;
+      each(li.querySelectorAll('li'), function (s) {
+        var ok = own || plain(s.textContent).indexOf(v) >= 0;
+        s.hidden = !ok;
+        if (ok) hit = true;
+      });
+      li.hidden = !hit;
+      if (hit) any = true;
+    });
+    none.hidden = any;
+  });
+  q.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var first = links.filter(function (a) { return a.offsetParent; })[0];
+    if (first) { e.preventDefault(); first.click(); }
+  });
+
+  // A picture drawn smaller than it is opens at full size.
+  var dlg = d.querySelector('.m-zoom');
+  if (dlg.showModal) {
+    var pics = d.querySelectorAll('.m-text figure img');
+    function mark() { each(pics, function (im) { im.classList.toggle('m-big', im.clientWidth > 0 && +im.getAttribute('width') > im.clientWidth + 8); }); }
+    each(pics, function (im) {
+      im.addEventListener('load', mark);
+      im.addEventListener('click', function () {
+        if (!im.classList.contains('m-big')) return;
+        var big = dlg.querySelector('img');
+        big.src = im.currentSrc || im.src;
+        big.alt = im.alt;
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', function () { dlg.close(); });
+    addEventListener('resize', mark);
+    mark();
+  }
+
+  addEventListener('beforeprint', function () { toc.open = true; });
+})();
+</script>
+</body>
+</html>
