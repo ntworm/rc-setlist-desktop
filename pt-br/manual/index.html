@@ -72,13 +72,13 @@
 <p>O app conversa com o Live por um script chamado RC Bridge, que vem junto. Se a tela de licença aparecer na primeira vez, ative a chave antes: veja <a href="#ativar">Ativar a licença</a>. Depois a configuração abre sozinha. Para voltar a ela, abra <b>Ajustes</b>, no ícone da chave inglesa, e toque em <b>Configurar o Live</b>.</p>
 <ol><li><span>Clique em <b>Configurar agora</b>.</span></li><li><span>No passo <b>Instalar o RC Bridge</b>, clique em <b>Instalar</b> e depois em <b>Próximo</b>.</span></li><li><span>Abra o Live, ou reinicie se ele já estava aberto.</span></li><li><span>No Live, vá em Configurações &gt; Link, Tempo &amp; MIDI. Em Control Surface, escolha RCBridge e deixe Input e Output em None.</span></li><li><span>Volte ao app, clique em <b>Testar a conexão agora</b> e depois em <b>Próximo</b>.</span></li><li><span>Se o computador perguntar, permita o acesso à rede privada, usado pelos celulares. Clique em <b>Pronto</b>.</span></li></ol>
 <figure class="alta"><img src="../../manual/img/pt-BR/configurar.png" width="872" height="1520" loading="lazy" alt="A configuração do Live, aberta pelo app"><figcaption>A configuração do Live, aberta pelo app</figcaption></figure>
-<p>O ponto no alto da janela, à direita, fica verde quando o Live responde. Clique nele para ver o estado do Live e dos outros computadores.</p>
+<p>O ponto no alto da janela, à direita, fica verde quando o Live responde. Com dois computadores, ele fica laranja se o outro cair. Clique nele para ver o estado do Live e dos outros computadores.</p>
 </section>
 <section class="m-sec" id="marcar" style="--c:#92fcbe">
 <h2><i>03</i><span>Marcar as músicas no Live</span></h2>
 <p>Você marca as músicas no próprio Live, e o app lê as marcas.</p>
 <h3 id="marcar-arrangement">No Arrangement</h3>
-<ol><li><span>Crie um locator no começo de cada música, com o nome dela.</span></li><li><span>Para marcar uma seção, crie um locator com o nome da música, o sinal <code>&gt;</code> e o nome da seção, como <code>Noite Clara &gt; Refrão</code>. Dentro da música, <code>&gt; Refrão</code> também funciona.</span></li><li><span>No app, abra <b>Show</b> e toque no botão de recarregar, à direita de <b>Contagem</b>.</span></li></ol>
+<ol><li><span>Crie um locator no começo de cada música, com o nome dela.</span></li><li><span>Para marcar uma seção, crie um locator com o nome da música, o sinal <code>&gt;</code> e o nome da seção, como <code>Noite Clara &gt; Refrão</code>. Dentro da música, <code>&gt; Refrão</code> também funciona.</span></li><li><span>No app, abra <b>Show</b> e toque no botão de recarregar, à direita de <b>Contagem</b>. Se aparecer <b>Nenhuma música no set</b>, confira os nomes dos locators no Live e recarregue.</span></li></ol>
 <p>Uma palavra entre colchetes no nome do locator diz ao app o que fazer quando o Live chega naquele ponto:</p>
 <div class="tabela"><table><thead><tr><th>No nome do locator</th><th>O que acontece</th></tr></thead><tbody><tr><td data-h="No nome do locator"><code>[loop]</code></td><td data-h="O que acontece">Repete a seção até você seguir.</td></tr><tr><td data-h="No nome do locator"><code>[loop 2x]</code></td><td data-h="O que acontece">Toca a seção duas vezes no total.</td></tr><tr><td data-h="No nome do locator"><code>[stop]</code></td><td data-h="O que acontece">Para o Live ali.</td></tr><tr><td data-h="No nome do locator"><code>[next]</code></td><td data-h="O que acontece">Vai para a próxima música do setlist.</td></tr><tr><td data-h="No nome do locator"><code>[skip]</code></td><td data-h="O que acontece">Pula para a próxima seção ou música.</td></tr><tr><td data-h="No nome do locator"><code>[click]</code> e <code>[click off]</code></td><td data-h="O que acontece">Liga e desliga o metrônomo.</td></tr><tr><td data-h="No nome do locator"><code>[bpm 120]</code></td><td data-h="O que acontece">Muda o andamento. Para mudar já na hora do pulo, ligue <b>Definir o tempo do Live ao pular</b>, em <b>Ajustes</b>.</td></tr></tbody></table></div>
 <p>Você também pode escolher quase tudo isso na ficha da música, sem escrever as tags. Veja <a href="#editar">Editar uma música</a>.</p>
@@ -94,7 +94,7 @@
 <ol><li><span>Toque numa música ou numa seção para pular até ela. Com o Live tocando, o pulo espera a quantização global.</span></li><li><span>Toque em play para começar.</span></li><li><span>Para parar ou mudar de música e de seção pelos botões de baixo, segure o botão por meio segundo. Um toque rápido não faz nada, para evitar acidentes, e o app mostra <b>Segure para confirmar</b>.</span></li></ol>
 <figure class="alta"><img src="../../manual/img/pt-BR/show.png" width="872" height="1520" loading="lazy" alt="A aba Show, com a música que toca e as seções dela"><figcaption>A aba Show, com a música que toca e as seções dela</figcaption></figure>
 <p>Acima dos botões de transporte ficam:</p>
-<ul><li><span><b>Guia</b>, que liga e desliga a faixa guia. Escolha a faixa em <b>Ajustes</b>, em <b>Faixa guia</b>.</span></li><li><span><b>Click</b>, que liga e desliga o metrônomo do Live.</span></li><li><span><b>Contagem</b>, que conta um compasso antes de tocar quando o Live está parado.</span></li><li><span>O botão de recarregar, que lê as marcas do Live de novo.</span></li></ul>
+<ul><li><span><b>Guia</b>, que liga e desliga a faixa guia. Escolha a faixa em <b>Ajustes</b>, em <b>Faixa guia</b>.</span></li><li><span><b>Click</b>, que liga e desliga o metrônomo do Live.</span></li><li><span><b>Contagem</b>, que, ligada, conta um compasso antes de tocar quando o Live está parado. Ela começa desligada.</span></li><li><span>O botão de recarregar, que lê as marcas do Live de novo.</span></li></ul>
 <p>No alto da janela, o lápis troca entre <b>Show</b> e <b>Edição</b>. Em <b>Show</b>, a lista acompanha a música que toca. O cadeado trava o painel, para ninguém esbarrar.</p>
 </section>
 <section class="m-sec" id="setlists" style="--c:#ee92fc">
@@ -149,6 +149,7 @@
 <h2><i>10</i><span>Atalhos de MIDI e de teclado</span></h2>
 <p>Em <b>Ajustes &gt; Atalhos</b>, <b>MIDI</b> e <b>Teclado</b> abrem os seis movimentos do show: play, stop, próxima seção, seção anterior, próxima música e música anterior.</p>
 <ol><li><span>Abra <b>Ajustes &gt; Atalhos &gt; Teclado</b> ou <b>MIDI</b>.</span></li><li><span>Aperte <b>Aprender</b> na linha do movimento. O botão passa a dizer <b>Ouvindo…</b>.</span></li><li><span>Aperte a tecla ou o controle.</span></li></ol>
+<p>Para desistir, clique em <b>Ouvindo…</b> de novo. Os atalhos de teclado só funcionam com a janela do app em foco e nenhuma ficha aberta.</p>
 <p>Para apagar um atalho, aperte <b>Limpar</b> na linha. Em <b>MIDI</b>, a linha <b>Entrada MIDI</b> escolhe de qual aparelho o app ouve.</p>
 </section>
 <section class="m-sec" id="ativar" style="--c:#fcae92">
@@ -164,7 +165,7 @@
 <h3 id="trocar-de-computador">Trocar de computador</h3>
 <p>Cole a chave paga no computador novo e clique em <b>Ativar</b>. A licença passa para ele, e o computador antigo para de funcionar em até 14 dias. Isso pode ser feito uma vez a cada 30 dias. Se precisar antes, escreva para <a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a>. A chave de teste não muda de computador.</p>
 <h3 id="trabalhar-sem-internet">Trabalhar sem internet</h3>
-<p>Depois de ativar, você pode tocar sem internet. Quando há internet, o app renova a licença a cada sete dias. Uma falha de rede não tira a licença na hora, mas ela tem validade: antes de uma viagem longa sem internet, abra o app conectado uma vez.</p>
+<p>Depois de ativar, você pode tocar sem internet. Quando há internet, o app renova a licença a cada sete dias. Uma falha de rede não tira a licença na hora, mas ela tem validade: se ela vencer, o app trava e os celulares perdem a conexão até ele falar com o servidor. Antes de uma viagem longa sem internet, abra o app conectado uma vez.</p>
 </section>
 <section class="m-sec" id="problemas" style="--c:#eafc92">
 <h2><i>12</i><span>Problemas</span></h2>
@@ -184,20 +185,20 @@
 <h3 id="o-setlist-fica-vazio-depois-de-abrir-outro-set">Os setlists somem quando abro outro Set</h3>
 <p>Cada Set do Live tem os seus setlists. Abra o Set desejado, deixe o Live parado e espere o app reconhecer o projeto. Para ver os antigos, abra o Set antigo.</p>
 <p>Ao salvar o Set com outro nome, os setlists vão junto se todas as músicas continuarem nele.</p>
-<p>No Mac, o app precisa da permissão de Acessibilidade para ler o título da janela do Live: abra Ajustes do Sistema &gt; Privacidade e Segurança &gt; Acessibilidade e permita o RC Setlist.</p>
+<p>No Mac, o app precisa da permissão de Acessibilidade para ler o título da janela do Live: abra Ajustes do Sistema &gt; Privacidade e Segurança &gt; Acessibilidade e permita o RC Setlist. Se o Mac pedir permissão para controlar o System Events, permita também.</p>
 </section>
 <section class="m-sec" id="duvidas" style="--c:#92fcbe">
 <h2><i>13</i><span>Dúvidas</span></h2>
 <h3 id="duvida-computador">Posso trocar de computador?</h3>
 <p>Sim, uma vez a cada 30 dias. Cole a chave paga no computador novo e clique em <b>Ativar</b>. Veja <a href="#trocar-de-computador">Trocar de computador</a>.</p>
 <h3 id="duvida-teste">Como funciona o teste grátis?</h3>
-<p>São 10 dias desde a primeira ativação, em um computador só. A chave vem da <a href="https://gabworm.gumroad.com/l/rc-setlist-trial">página do teste</a>. Quando o teste acaba, o app mostra <b>Teste vencido</b> e bloqueia as páginas de palco, mas os seus dados ficam salvos.</p>
+<p>São 10 dias desde a primeira ativação, em um computador só. A chave vem da <a href="https://gabworm.gumroad.com/l/rc-setlist-trial">página do teste</a>. Quando o teste acaba, o app mostra <b>Teste vencido</b>, a tela de licença cobre a janela e os celulares perdem a conexão. Os seus dados ficam salvos.</p>
 <h3 id="duvida-internet">Preciso de internet no palco?</h3>
 <p>Não, se a licença estiver em dia. O celular e os computadores conversam pela rede local. A internet serve para ativar e renovar a licença, buscar versões novas e enviar relatos.</p>
 <h3 id="duvida-rede">E se a rede cair no meio do show?</h3>
 <p>A tela de palco avisa e tenta voltar sozinha. Se o Live parar de responder, o app mostra <b>Sem conexão com o Live</b> e reconecta quando o Live volta. Nada se perde: setlists, letras e opções estão no computador.</p>
 <h3 id="duvida-set">O app mexe no meu set do Live?</h3>
-<p>Só quando você edita. O nome, o loop, o click e o andamento que você muda na ficha de uma música são escritos no locator do Live, então salve o Set depois. Setlists, cores, notas e letras ficam nos dados do RC Setlist. Durante o show, o app toca, para, pula e liga o metrônomo e a faixa guia.</p>
+<p>Quando você edita, sim. O nome, o loop, o click e o andamento que você muda na ficha de uma música são escritos no locator do Live, então salve o Set depois. Setlists, cores, notas e letras ficam nos dados do RC Setlist. Durante o show, o app toca, para, pula, liga o metrônomo e muta ou abre a faixa guia. Com <b>Definir o tempo do Live ao pular</b> ligado, cada pulo também muda o andamento do Live.</p>
 <h3 id="duvida-dois">Posso usar dois computadores?</h3>
 <p>Sim. Um é o master e o outro é o slave. Em <b>Rede &gt; Computadores</b>, escolha o papel de cada um e o que o slave segue: <b>Tudo</b>, <b>Transporte</b> ou <b>Independente</b>.</p>
 <h3 id="duvida-backup">Como faço backup dos setlists?</h3>
@@ -228,7 +229,7 @@
 <section class="m-sec" id="ajuda" style="--c:#ee92fc">
 <h2><i>15</i><span>Ajuda</span></h2>
 <ol><li><span>Abra <b>Ajustes &gt; Ajuda e informações &gt; Relatar um problema</b>.</span></li><li><span>Descreva o que aconteceu e confira os dados na tela.</span></li><li><span>Clique em <b>Enviar</b> para mandar o relatório ao suporte, ou em <b>Copiar</b> para colá-lo num e-mail para <a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a>.</span></li></ol>
-<p>O relatório não leva a sua chave nem os seus e-mails. Para dúvidas de licença, escreva para o mesmo endereço e não mande a chave.</p>
+<p>O relatório não leva a sua chave nem os seus e-mails, mas pode trazer o nome de uma música. Tudo aparece na tela antes de você enviar. Para dúvidas de licença, escreva para o mesmo endereço e não mande a chave.</p>
 <p><b>Enviar falhas automaticamente</b>, em <b>Ajustes &gt; Opções</b>, só fica ligado se você permitir.</p>
 </section>
 </main>

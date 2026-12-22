@@ -41,7 +41,7 @@ O app conversa com o Live por um script chamado RC Bridge, que vem junto. Se a t
 
 ![A configuração do Live, aberta pelo app](img/configurar.png)
 
-O ponto no alto da janela, à direita, fica verde quando o Live responde. Clique nele para ver o estado do Live e dos outros computadores.
+O ponto no alto da janela, à direita, fica verde quando o Live responde. Com dois computadores, ele fica laranja se o outro cair. Clique nele para ver o estado do Live e dos outros computadores.
 
 ## Marcar as músicas no Live {#marcar}
 
@@ -51,7 +51,7 @@ Você marca as músicas no próprio Live, e o app lê as marcas.
 
 1. Crie um locator no começo de cada música, com o nome dela.
 2. Para marcar uma seção, crie um locator com o nome da música, o sinal `>` e o nome da seção, como `Noite Clara > Refrão`. Dentro da música, `> Refrão` também funciona.
-3. No app, abra **Show** e toque no botão de recarregar, à direita de **Contagem**.
+3. No app, abra **Show** e toque no botão de recarregar, à direita de **Contagem**. Se aparecer **Nenhuma música no set**, confira os nomes dos locators no Live e recarregue.
 
 Uma palavra entre colchetes no nome do locator diz ao app o que fazer quando o Live chega naquele ponto:
 
@@ -93,7 +93,7 @@ Acima dos botões de transporte ficam:
 
 - **Guia**, que liga e desliga a faixa guia. Escolha a faixa em **Ajustes**, em **Faixa guia**.
 - **Click**, que liga e desliga o metrônomo do Live.
-- **Contagem**, que conta um compasso antes de tocar quando o Live está parado.
+- **Contagem**, que, ligada, conta um compasso antes de tocar quando o Live está parado. Ela começa desligada.
 - O botão de recarregar, que lê as marcas do Live de novo.
 
 No alto da janela, o lápis troca entre **Show** e **Edição**. Em **Show**, a lista acompanha a música que toca. O cadeado trava o painel, para ninguém esbarrar.
@@ -199,6 +199,8 @@ Em **Ajustes > Atalhos**, **MIDI** e **Teclado** abrem os seis movimentos do sho
 2. Aperte **Aprender** na linha do movimento. O botão passa a dizer **Ouvindo…**.
 3. Aperte a tecla ou o controle.
 
+Para desistir, clique em **Ouvindo…** de novo. Os atalhos de teclado só funcionam com a janela do app em foco e nenhuma ficha aberta.
+
 Para apagar um atalho, aperte **Limpar** na linha. Em **MIDI**, a linha **Entrada MIDI** escolhe de qual aparelho o app ouve.
 
 ## Ativar a licença {#ativar}
@@ -228,7 +230,7 @@ Cole a chave paga no computador novo e clique em **Ativar**. A licença passa pa
 
 ### Trabalhar sem internet {#trabalhar-sem-internet}
 
-Depois de ativar, você pode tocar sem internet. Quando há internet, o app renova a licença a cada sete dias. Uma falha de rede não tira a licença na hora, mas ela tem validade: antes de uma viagem longa sem internet, abra o app conectado uma vez.
+Depois de ativar, você pode tocar sem internet. Quando há internet, o app renova a licença a cada sete dias. Uma falha de rede não tira a licença na hora, mas ela tem validade: se ela vencer, o app trava e os celulares perdem a conexão até ele falar com o servidor. Antes de uma viagem longa sem internet, abra o app conectado uma vez.
 
 ## Problemas {#problemas}
 
@@ -268,7 +270,7 @@ Cada Set do Live tem os seus setlists. Abra o Set desejado, deixe o Live parado 
 
 Ao salvar o Set com outro nome, os setlists vão junto se todas as músicas continuarem nele.
 
-No Mac, o app precisa da permissão de Acessibilidade para ler o título da janela do Live: abra Ajustes do Sistema > Privacidade e Segurança > Acessibilidade e permita o RC Setlist.
+No Mac, o app precisa da permissão de Acessibilidade para ler o título da janela do Live: abra Ajustes do Sistema > Privacidade e Segurança > Acessibilidade e permita o RC Setlist. Se o Mac pedir permissão para controlar o System Events, permita também.
 
 ## Dúvidas {#duvidas}
 
@@ -278,7 +280,7 @@ Sim, uma vez a cada 30 dias. Cole a chave paga no computador novo e clique em **
 
 ### Como funciona o teste grátis? {#duvida-teste}
 
-São 10 dias desde a primeira ativação, em um computador só. A chave vem da [página do teste](https://gabworm.gumroad.com/l/rc-setlist-trial). Quando o teste acaba, o app mostra **Teste vencido** e bloqueia as páginas de palco, mas os seus dados ficam salvos.
+São 10 dias desde a primeira ativação, em um computador só. A chave vem da [página do teste](https://gabworm.gumroad.com/l/rc-setlist-trial). Quando o teste acaba, o app mostra **Teste vencido**, a tela de licença cobre a janela e os celulares perdem a conexão. Os seus dados ficam salvos.
 
 ### Preciso de internet no palco? {#duvida-internet}
 
@@ -290,7 +292,7 @@ A tela de palco avisa e tenta voltar sozinha. Se o Live parar de responder, o ap
 
 ### O app mexe no meu set do Live? {#duvida-set}
 
-Só quando você edita. O nome, o loop, o click e o andamento que você muda na ficha de uma música são escritos no locator do Live, então salve o Set depois. Setlists, cores, notas e letras ficam nos dados do RC Setlist. Durante o show, o app toca, para, pula e liga o metrônomo e a faixa guia.
+Quando você edita, sim. O nome, o loop, o click e o andamento que você muda na ficha de uma música são escritos no locator do Live, então salve o Set depois. Setlists, cores, notas e letras ficam nos dados do RC Setlist. Durante o show, o app toca, para, pula, liga o metrônomo e muta ou abre a faixa guia. Com **Definir o tempo do Live ao pular** ligado, cada pulo também muda o andamento do Live.
 
 ### Posso usar dois computadores? {#duvida-dois}
 
@@ -348,6 +350,6 @@ Os setlists exportados ficam na pasta `packages`, dentro dela. O caminho aparece
 2. Descreva o que aconteceu e confira os dados na tela.
 3. Clique em **Enviar** para mandar o relatório ao suporte, ou em **Copiar** para colá-lo num e-mail para gabwormtrad@gmail.com.
 
-O relatório não leva a sua chave nem os seus e-mails. Para dúvidas de licença, escreva para o mesmo endereço e não mande a chave.
+O relatório não leva a sua chave nem os seus e-mails, mas pode trazer o nome de uma música. Tudo aparece na tela antes de você enviar. Para dúvidas de licença, escreva para o mesmo endereço e não mande a chave.
 
 **Enviar falhas automaticamente**, em **Ajustes > Opções**, só fica ligado se você permitir.

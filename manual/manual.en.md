@@ -41,7 +41,7 @@ The app talks to Live through a script called RC Bridge, which comes with it. If
 
 ![The Live setup, opened from the app](img/configurar.png)
 
-The dot at the top right of the window turns green when Live answers. Click it to see the state of Live and of the other computers.
+The dot at the top right of the window turns green when Live answers. With two computers, it turns orange if the other one drops. Click it to see the state of Live and of the other computers.
 
 ## Mark the songs in Live {#marcar}
 
@@ -51,7 +51,7 @@ You mark the songs in Live itself, and the app reads the marks.
 
 1. Create a locator at the start of each song, with its name.
 2. To mark a section, create a locator with the song name, the `>` sign and the section name, such as `Clear Night > Chorus`. Inside the song, `> Chorus` works too.
-3. In the app, open **Show** and tap the reload button, to the right of **Count-in**.
+3. In the app, open **Show** and tap the reload button, to the right of **Count-in**. If it says **No song in the set**, check the names of the locators in Live and reload.
 
 A word in brackets in the locator name tells the app what to do when Live reaches that point:
 
@@ -93,7 +93,7 @@ Above the transport buttons are:
 
 - **Guide**, which turns the guide track on and off. Choose the track in **Settings**, under **Guide track**.
 - **Click**, which turns the Live metronome on and off.
-- **Count-in**, which counts one bar before playing when Live is stopped.
+- **Count-in**, which, when on, counts one bar before playing when Live is stopped. It starts off.
 - The reload button, which reads the Live marks again.
 
 At the top of the window, the pencil switches between **Show** and **Edit**. In **Show**, the list follows the song that plays. The lock locks the panel, so nobody bumps it.
@@ -199,6 +199,8 @@ Under **Settings > Shortcuts**, **MIDI** and **Keyboard** open the six moves of 
 2. Press **Learn** on the row of the move. The button changes to **Listening…**.
 3. Press the key or the control.
 
+To give up, click **Listening…** again. Keyboard shortcuts only work with the app window in focus and no sheet open.
+
 To delete a shortcut, press **Clear** on the row. In **MIDI**, the **MIDI input** row chooses which device the app listens to.
 
 ## Activate your licence {#ativar}
@@ -228,7 +230,7 @@ Paste the paid key on the new computer and click **Activate**. The licence moves
 
 ### Work without internet {#trabalhar-sem-internet}
 
-After activating, you can play without internet. When there is internet, the app renews the licence every seven days. A network failure does not remove the licence right away, but it has an expiry date: before a long trip without internet, open the app once while connected.
+After activating, you can play without internet. When there is internet, the app renews the licence every seven days. A network failure does not remove the licence right away, but it has an expiry date: if it expires, the app locks and the phones lose the connection until it reaches the server. Before a long trip without internet, open the app once while connected.
 
 ## Problems {#problemas}
 
@@ -268,7 +270,7 @@ Each Live Set has its own setlists. Open the Set you want, keep Live stopped and
 
 When you save the Set under another name, the setlists go along if all the songs are still in it.
 
-On Mac, the app needs the Accessibility permission to read the title of the Live window: open System Settings > Privacy & Security > Accessibility and allow RC Setlist.
+On Mac, the app needs the Accessibility permission to read the title of the Live window: open System Settings > Privacy & Security > Accessibility and allow RC Setlist. If the Mac asks for permission to control System Events, allow it too.
 
 ## Questions {#duvidas}
 
@@ -278,7 +280,7 @@ Yes, once every 30 days. Paste the paid key on the new computer and click **Acti
 
 ### How does the free trial work? {#duvida-teste}
 
-It is 10 days from the first activation, on one computer only. The key comes from the [trial page](https://gabworm.gumroad.com/l/rc-setlist-trial). When the trial ends, the app shows **Trial ended** and blocks the stage pages, but your data stays saved.
+It is 10 days from the first activation, on one computer only. The key comes from the [trial page](https://gabworm.gumroad.com/l/rc-setlist-trial). When the trial ends, the app shows **Trial ended**, the licence screen covers the window and the phones lose the connection. Your data stays saved.
 
 ### Do I need internet on stage? {#duvida-internet}
 
@@ -290,7 +292,7 @@ The stage screen warns and tries to come back on its own. If Live stops answerin
 
 ### Does the app touch my Live set? {#duvida-set}
 
-Only when you edit. The name, the loop, the click and the tempo you change in the sheet of a song are written to the Live locator, so save the Set afterwards. Setlists, colours, notes and lyrics stay in the RC Setlist data. During the show, the app plays, stops, jumps and turns the metronome and the guide track on and off.
+When you edit, yes. The name, the loop, the click and the tempo you change in the sheet of a song are written to the Live locator, so save the Set afterwards. Setlists, colours, notes and lyrics stay in the RC Setlist data. During the show, the app plays, stops, jumps, turns the metronome on and off, and mutes or opens the guide track. With **Set Live tempo on jump** on, each jump also changes the Live tempo.
 
 ### Can I use two computers? {#duvida-dois}
 
@@ -348,6 +350,6 @@ The exported setlists stay in the `packages` folder, inside it. The path shows i
 2. Describe what happened and check the data on the screen.
 3. Click **Send** to send the report to support, or **Copy** to paste it into an email to gabwormtrad@gmail.com.
 
-The report does not carry your key or your emails. For licence questions, write to the same address and do not send the key.
+The report does not carry your key or your emails, but it may contain the name of a song. Everything shows on the screen before you send it. For licence questions, write to the same address and do not send the key.
 
 **Send failures automatically**, under **Settings > Options**, only stays on if you allow it.

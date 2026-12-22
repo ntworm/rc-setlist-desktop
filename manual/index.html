@@ -72,13 +72,13 @@
 <p>The app talks to Live through a script called RC Bridge, which comes with it. If the licence screen shows the first time, activate your key first: see <a href="#ativar">Activate the licence</a>. Then the setup opens by itself. To go back to it, open <b>Settings</b>, on the wrench icon, and tap <b>Set up Live</b>.</p>
 <ol><li><span>Click <b>Set up now</b>.</span></li><li><span>On the <b>Install the RC Bridge</b> step, click <b>Install</b> and then <b>Next</b>.</span></li><li><span>Open Live, or restart it if it was already open.</span></li><li><span>In Live, go to Settings &gt; Link, Tempo &amp; MIDI. Under Control Surface, choose RCBridge and leave Input and Output on None.</span></li><li><span>Go back to the app, click <b>Test the connection now</b> and then <b>Next</b>.</span></li><li><span>If the computer asks, allow access to the private network, which the phones use. Click <b>Done</b>.</span></li></ol>
 <figure class="alta"><img src="img/en/configurar.png" width="872" height="1520" loading="lazy" alt="The Live setup, opened from the app"><figcaption>The Live setup, opened from the app</figcaption></figure>
-<p>The dot at the top right of the window turns green when Live answers. Click it to see the state of Live and of the other computers.</p>
+<p>The dot at the top right of the window turns green when Live answers. With two computers, it turns orange if the other one drops. Click it to see the state of Live and of the other computers.</p>
 </section>
 <section class="m-sec" id="marcar" style="--c:#92fcbe">
 <h2><i>03</i><span>Mark the songs in Live</span></h2>
 <p>You mark the songs in Live itself, and the app reads the marks.</p>
 <h3 id="marcar-arrangement">In the Arrangement</h3>
-<ol><li><span>Create a locator at the start of each song, with its name.</span></li><li><span>To mark a section, create a locator with the song name, the <code>&gt;</code> sign and the section name, such as <code>Clear Night &gt; Chorus</code>. Inside the song, <code>&gt; Chorus</code> works too.</span></li><li><span>In the app, open <b>Show</b> and tap the reload button, to the right of <b>Count-in</b>.</span></li></ol>
+<ol><li><span>Create a locator at the start of each song, with its name.</span></li><li><span>To mark a section, create a locator with the song name, the <code>&gt;</code> sign and the section name, such as <code>Clear Night &gt; Chorus</code>. Inside the song, <code>&gt; Chorus</code> works too.</span></li><li><span>In the app, open <b>Show</b> and tap the reload button, to the right of <b>Count-in</b>. If it says <b>No song in the set</b>, check the names of the locators in Live and reload.</span></li></ol>
 <p>A word in brackets in the locator name tells the app what to do when Live reaches that point:</p>
 <div class="tabela"><table><thead><tr><th>In the locator name</th><th>What happens</th></tr></thead><tbody><tr><td data-h="In the locator name"><code>[loop]</code></td><td data-h="What happens">Repeats the section until you move on.</td></tr><tr><td data-h="In the locator name"><code>[loop 2x]</code></td><td data-h="What happens">Plays the section twice in total.</td></tr><tr><td data-h="In the locator name"><code>[stop]</code></td><td data-h="What happens">Stops Live there.</td></tr><tr><td data-h="In the locator name"><code>[next]</code></td><td data-h="What happens">Goes to the next song of the setlist.</td></tr><tr><td data-h="In the locator name"><code>[skip]</code></td><td data-h="What happens">Jumps to the next section or song.</td></tr><tr><td data-h="In the locator name"><code>[click]</code> and <code>[click off]</code></td><td data-h="What happens">Turns the metronome on and off.</td></tr><tr><td data-h="In the locator name"><code>[bpm 120]</code></td><td data-h="What happens">Changes the tempo. To change it at the moment of the jump, turn on <b>Set Live tempo on jump</b>, in <b>Settings</b>.</td></tr></tbody></table></div>
 <p>You can also choose most of this in the song sheet, without writing the tags. See <a href="#editar">Edit a song</a>.</p>
@@ -94,7 +94,7 @@
 <ol><li><span>Tap a song or a section to jump to it. While Live is playing, the jump waits for the global quantization.</span></li><li><span>Tap play to start.</span></li><li><span>To stop or to change song and section with the bottom buttons, hold the button for half a second. A quick tap does nothing, to avoid accidents, and the app shows <b>Hold to confirm</b>.</span></li></ol>
 <figure class="alta"><img src="img/en/show.png" width="872" height="1520" loading="lazy" alt="The Show tab, with the playing song and its sections"><figcaption>The Show tab, with the playing song and its sections</figcaption></figure>
 <p>Above the transport buttons are:</p>
-<ul><li><span><b>Guide</b>, which turns the guide track on and off. Choose the track in <b>Settings</b>, under <b>Guide track</b>.</span></li><li><span><b>Click</b>, which turns the Live metronome on and off.</span></li><li><span><b>Count-in</b>, which counts one bar before playing when Live is stopped.</span></li><li><span>The reload button, which reads the Live marks again.</span></li></ul>
+<ul><li><span><b>Guide</b>, which turns the guide track on and off. Choose the track in <b>Settings</b>, under <b>Guide track</b>.</span></li><li><span><b>Click</b>, which turns the Live metronome on and off.</span></li><li><span><b>Count-in</b>, which, when on, counts one bar before playing when Live is stopped. It starts off.</span></li><li><span>The reload button, which reads the Live marks again.</span></li></ul>
 <p>At the top of the window, the pencil switches between <b>Show</b> and <b>Edit</b>. In <b>Show</b>, the list follows the song that plays. The lock locks the panel, so nobody bumps it.</p>
 </section>
 <section class="m-sec" id="setlists" style="--c:#ee92fc">
@@ -149,6 +149,7 @@
 <h2><i>10</i><span>MIDI and keyboard shortcuts</span></h2>
 <p>Under <b>Settings &gt; Shortcuts</b>, <b>MIDI</b> and <b>Keyboard</b> open the six moves of the show: play, stop, next section, previous section, next song and previous song.</p>
 <ol><li><span>Open <b>Settings &gt; Shortcuts &gt; Keyboard</b> or <b>MIDI</b>.</span></li><li><span>Press <b>Learn</b> on the row of the move. The button changes to <b>Listening…</b>.</span></li><li><span>Press the key or the control.</span></li></ol>
+<p>To give up, click <b>Listening…</b> again. Keyboard shortcuts only work with the app window in focus and no sheet open.</p>
 <p>To delete a shortcut, press <b>Clear</b> on the row. In <b>MIDI</b>, the <b>MIDI input</b> row chooses which device the app listens to.</p>
 </section>
 <section class="m-sec" id="ativar" style="--c:#fcae92">
@@ -164,7 +165,7 @@
 <h3 id="trocar-de-computador">Move to another computer</h3>
 <p>Paste the paid key on the new computer and click <b>Activate</b>. The licence moves to it, and the old computer stops working within 14 days. You can do this once every 30 days. If you need it sooner, write to <a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a>. The trial key does not move between computers.</p>
 <h3 id="trabalhar-sem-internet">Work without internet</h3>
-<p>After activating, you can play without internet. When there is internet, the app renews the licence every seven days. A network failure does not remove the licence right away, but it has an expiry date: before a long trip without internet, open the app once while connected.</p>
+<p>After activating, you can play without internet. When there is internet, the app renews the licence every seven days. A network failure does not remove the licence right away, but it has an expiry date: if it expires, the app locks and the phones lose the connection until it reaches the server. Before a long trip without internet, open the app once while connected.</p>
 </section>
 <section class="m-sec" id="problemas" style="--c:#eafc92">
 <h2><i>12</i><span>Problems</span></h2>
@@ -184,20 +185,20 @@
 <h3 id="o-setlist-fica-vazio-depois-de-abrir-outro-set">The setlists disappear when I open another Set</h3>
 <p>Each Live Set has its own setlists. Open the Set you want, keep Live stopped and wait for the app to recognize the project. To see the old ones, open the old Set.</p>
 <p>When you save the Set under another name, the setlists go along if all the songs are still in it.</p>
-<p>On Mac, the app needs the Accessibility permission to read the title of the Live window: open System Settings &gt; Privacy &amp; Security &gt; Accessibility and allow RC Setlist.</p>
+<p>On Mac, the app needs the Accessibility permission to read the title of the Live window: open System Settings &gt; Privacy &amp; Security &gt; Accessibility and allow RC Setlist. If the Mac asks for permission to control System Events, allow it too.</p>
 </section>
 <section class="m-sec" id="duvidas" style="--c:#92fcbe">
 <h2><i>13</i><span>Questions</span></h2>
 <h3 id="duvida-computador">Can I move to another computer?</h3>
 <p>Yes, once every 30 days. Paste the paid key on the new computer and click <b>Activate</b>. See <a href="#trocar-de-computador">Move to another computer</a>.</p>
 <h3 id="duvida-teste">How does the free trial work?</h3>
-<p>It is 10 days from the first activation, on one computer only. The key comes from the <a href="https://gabworm.gumroad.com/l/rc-setlist-trial">trial page</a>. When the trial ends, the app shows <b>Trial ended</b> and blocks the stage pages, but your data stays saved.</p>
+<p>It is 10 days from the first activation, on one computer only. The key comes from the <a href="https://gabworm.gumroad.com/l/rc-setlist-trial">trial page</a>. When the trial ends, the app shows <b>Trial ended</b>, the licence screen covers the window and the phones lose the connection. Your data stays saved.</p>
 <h3 id="duvida-internet">Do I need internet on stage?</h3>
 <p>No, if the licence is up to date. The phone and the computers talk over the local network. The internet is for activating and renewing the licence, looking for new versions and sending reports.</p>
 <h3 id="duvida-rede">What if the network drops in the middle of the show?</h3>
 <p>The stage screen warns and tries to come back on its own. If Live stops answering, the app shows <b>No connection to Live</b> and reconnects when Live comes back. Nothing is lost: setlists, lyrics and options are on the computer.</p>
 <h3 id="duvida-set">Does the app touch my Live set?</h3>
-<p>Only when you edit. The name, the loop, the click and the tempo you change in the sheet of a song are written to the Live locator, so save the Set afterwards. Setlists, colours, notes and lyrics stay in the RC Setlist data. During the show, the app plays, stops, jumps and turns the metronome and the guide track on and off.</p>
+<p>When you edit, yes. The name, the loop, the click and the tempo you change in the sheet of a song are written to the Live locator, so save the Set afterwards. Setlists, colours, notes and lyrics stay in the RC Setlist data. During the show, the app plays, stops, jumps, turns the metronome on and off, and mutes or opens the guide track. With <b>Set Live tempo on jump</b> on, each jump also changes the Live tempo.</p>
 <h3 id="duvida-dois">Can I use two computers?</h3>
 <p>Yes. One is the master and the other is the slave. Under <b>Network &gt; Computers</b>, choose the role of each one and what the slave follows: <b>All</b>, <b>Transport</b> or <b>Independent</b>.</p>
 <h3 id="duvida-backup">How do I back up the setlists?</h3>
@@ -228,7 +229,7 @@
 <section class="m-sec" id="ajuda" style="--c:#ee92fc">
 <h2><i>15</i><span>Help</span></h2>
 <ol><li><span>Open <b>Settings &gt; Help and information &gt; Report a problem</b>.</span></li><li><span>Describe what happened and check the data on the screen.</span></li><li><span>Click <b>Send</b> to send the report to support, or <b>Copy</b> to paste it into an email to <a href="mailto:gabwormtrad@gmail.com">gabwormtrad@gmail.com</a>.</span></li></ol>
-<p>The report does not carry your key or your emails. For licence questions, write to the same address and do not send the key.</p>
+<p>The report does not carry your key or your emails, but it may contain the name of a song. Everything shows on the screen before you send it. For licence questions, write to the same address and do not send the key.</p>
 <p><b>Send failures automatically</b>, under <b>Settings &gt; Options</b>, only stays on if you allow it.</p>
 </section>
 </main>
