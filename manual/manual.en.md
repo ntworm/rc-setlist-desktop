@@ -69,15 +69,17 @@ You can also choose most of this in the song sheet, without writing the tags. Se
 
 ### In Session View {#marcar-session}
 
-In the **Session** tab, turn on **Session View** and go back to **Show**. Each Live scene becomes a song, with the same naming rules, and you do not need locators. Scenes without a name are left out. Jumping to a song fires the scene.
+In the **Session** tab, choose **Session View**. Each scene with clips becomes a song, with the same naming rules, and you do not need locators. Jumping to a song fires the scene. The app remembers the choice for each Live Set.
 
-- `[stop]` stops all clips. `[stop 2b]` stops after 2 beats, and `[stop 3s]`, after 3 seconds.
-- `[next]` fires the scene of the next song in the setlist. `[next 1.5s]` waits one and a half seconds first.
+The tab lists the scenes, with the number and the length of each one. With Live stopped, tap a scene to say what it is: **Song**, **Section of the song above** or **Leave out**. This changes the scene name in Live, and **Undo**, which shows for a few seconds, puts the old name back. If scenes carry the name of the song above them, as in `Clear Night` and `Clear Night Solo`, tap **Make sections** to change them all at once.
+
+- `[stop]` stops all clips when the clip of the scene ends. `[stop 2b]` stops after 2 beats, and `[stop 3s]`, after 3 seconds.
+- `[next]` fires the scene of the next song in the setlist when the clip of the scene ends. `[next 1.5s]` waits one and a half seconds first.
 - `[loop]` does not work in Session View.
 
 ![The Session tab, with the Live scenes as the setlist](img/session.png)
 
-To go back to locators, turn **Session View** off.
+To go back to locators, choose **Arrangement**.
 
 ## Play the show {#tocar}
 
@@ -167,13 +169,15 @@ The lyrics open in a window of their own, so the play button stays at hand. Live
 1. Paste the lyrics, one line per verse, and click **Done**. If the song already has lyrics, click **Edit text** first.
 2. Time the first line and a few others, as explained below.
 3. Click **Fill the gaps** to spread the time over the lines that are missing it.
-4. Check them and click **Save**. While any line has no time, the lyrics stay as a **Draft** on this computer.
+4. Check them and click **Save**.
+
+The lyrics can also have no times at all: paste them, click **Done** and **Save**, and on the display they roll along with the song. On the phone, a finger moves the lyrics and the roll goes on from where you left them. With times on only some lines the lyrics do not save, and they stay as a **Draft** on this computer.
 
 ![The lyrics window, with the lines and the times](img/letras.png)
 
 ### Mark the lines {#marcar-as-linhas}
 
-In **Listening** mode, with the song playing, press **Space** the moment the line comes in. **Backspace** clears the time of the line above and goes back to it, and the arrow keys choose the line. **Play from the top** starts the song again.
+In **Listening** mode, with the song playing, press **Space** the moment the line comes in. **Backspace** clears the time of the line above and goes back to it, and the arrow keys choose the line. **Play from the top** starts the song again. On a phone or tablet, use the **Mark** and **Undo** buttons.
 
 In **Without listening** mode, open a section and click the bar where the line comes in. For a beat inside the bar, type it in the box beside the line: `17.3` is the third beat of bar 17, counted from the start of the song.
 
@@ -298,11 +302,13 @@ Yes. One is the master and the other is the slave. Under **Network > Computers**
 
 ### How do I back up the setlists? {#duvida-backup}
 
-In the menu of a setlist, choose **Export setlist (package)**. The `.rcsetlist` file carries every setlist of the Set, with colours, notes and lyrics. Keep it together with the Live Set. To recover, open the Set and use **Setlists > Import**.
+The app keeps copies by itself. To go back to one, stop Live, open **Setlists > Backups** and choose the date. The order, colours, notes and lyrics go back to that day, and the app first keeps a copy of how it is now.
+
+To have a copy outside this computer, open the menu of a setlist and choose **Export setlist (package)**. The `.rcsetlist` file carries every setlist of the Set, with colours, notes and lyrics. Keep it together with the Live Set. To recover, open the Set and use **Setlists > Import**.
 
 ### How do I undo an edit? {#duvida-desfazer}
 
-The app has no undo button for the setlists: before a big change, keep a copy with **Export setlist (package)**. A deleted setlist goes to **Deleted** and comes back with **Restore**. In the lyrics, while listening, **Backspace** clears the time of the line above the chosen one.
+The app has no undo button for the setlists. Go back to a copy in **Setlists > Backups**. A deleted setlist goes to **Deleted** and comes back with **Restore**. In the lyrics, while listening, **Backspace** clears the time of the line above the chosen one.
 
 ### Which Live edition does the app work with? {#duvida-edicao}
 

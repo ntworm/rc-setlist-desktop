@@ -69,15 +69,17 @@ Você também pode escolher quase tudo isso na ficha da música, sem escrever as
 
 ### Na Session View {#marcar-session}
 
-Na aba **Session**, ligue **Session View** e volte ao **Show**. Cada cena do Live vira uma música, com as mesmas regras de nome, e você não precisa de locators. Cenas sem nome ficam de fora. Pular para uma música dispara a cena.
+Na aba **Session**, escolha **Session View**. Cada cena com clips vira uma música, com as mesmas regras de nome, e você não precisa de locators. Pular para uma música dispara a cena. O app lembra a escolha de cada Live Set.
 
-- `[stop]` para todos os clips. `[stop 2b]` para depois de 2 tempos, e `[stop 3s]`, depois de 3 segundos.
-- `[next]` dispara a cena da próxima música do setlist. `[next 1.5s]` espera um segundo e meio antes.
+A aba lista as cenas, com o número e a duração de cada uma. Com o Live parado, toque numa cena para dizer o que ela é: **Música**, **Seção da música de cima** ou **Deixar de fora**. Isso muda o nome da cena no Live, e **Desfazer**, que aparece por alguns segundos, devolve o nome antigo. Se as cenas levam o nome da música de cima, como `Noite Clara` e `Noite Clara Solo`, toque em **Virar seções** para mudar todas de uma vez.
+
+- `[stop]` para todos os clips quando o clip da cena acaba. `[stop 2b]` para depois de 2 tempos, e `[stop 3s]`, depois de 3 segundos.
+- `[next]` dispara a cena da próxima música do setlist quando o clip da cena acaba. `[next 1.5s]` espera um segundo e meio antes.
 - `[loop]` não funciona na Session View.
 
 ![A aba Session, com as cenas do Live como setlist](img/session.png)
 
-Para voltar aos locators, desligue **Session View**.
+Para voltar aos locators, escolha **Arranjo**.
 
 ## Tocar o show {#tocar}
 
@@ -167,13 +169,15 @@ A letra abre numa janela à parte, para o botão de play continuar à mão. O Li
 1. Cole a letra, uma linha por verso, e clique em **Pronto**. Se a música já tiver letra, clique antes em **Editar texto**.
 2. Marque o tempo da primeira linha e de algumas outras, como explicado abaixo.
 3. Clique em **Preencher vazios** para repartir o tempo entre as linhas que faltam.
-4. Confira e clique em **Salvar**. Enquanto faltar tempo em alguma linha, a letra fica como **Rascunho** neste computador.
+4. Confira e clique em **Salvar**.
+
+A letra também pode ficar sem tempo nenhum: cole, clique em **Pronto** e em **Salvar**, e no display ela rola junto com a música. No celular, o dedo move a letra e a rolagem segue de onde você deixou. Com tempo em só algumas linhas a letra não salva e fica como **Rascunho** neste computador.
 
 ![A janela de letras, com as linhas e os tempos](img/letras.png)
 
 ### Marcar as linhas {#marcar-as-linhas}
 
-No modo **Ouvindo**, com a música tocando, aperte **Espaço** no momento em que a linha entra. **Backspace** apaga o tempo da linha de cima e volta para ela, e as setas escolhem a linha. **Tocar do início** recomeça a música.
+No modo **Ouvindo**, com a música tocando, aperte **Espaço** no momento em que a linha entra. **Backspace** apaga o tempo da linha de cima e volta para ela, e as setas escolhem a linha. **Tocar do início** recomeça a música. No celular e no tablet, use os botões **Marcar** e **Desfazer**.
 
 No modo **Sem ouvir**, abra uma seção e clique no compasso onde a linha entra. Para um tempo no meio do compasso, digite na caixa ao lado da linha: `17.3` é o terceiro tempo do compasso 17, contado do começo da música.
 
@@ -298,11 +302,13 @@ Sim. Um é o master e o outro é o slave. Em **Rede > Computadores**, escolha o 
 
 ### Como faço backup dos setlists? {#duvida-backup}
 
-No menu de um setlist, escolha **Exportar setlist (pacote)**. O arquivo `.rcsetlist` leva todos os setlists do Set, com cores, notas e letras. Guarde-o junto com o Set do Live. Para recuperar, abra o Set e use **Setlists > Importar**.
+O app guarda cópias sozinho. Para voltar a uma, pare o Live, abra **Setlists > Cópias de segurança** e escolha a data. A ordem, as cores, as notas e as letras voltam a ser as daquele dia, e o app guarda antes uma cópia de como está agora.
+
+Para ter uma cópia fora deste computador, abra o menu de um setlist e escolha **Exportar setlist (pacote)**. O arquivo `.rcsetlist` leva todos os setlists do Set, com cores, notas e letras. Guarde-o junto com o Set do Live. Para recuperar, abra o Set e use **Setlists > Importar**.
 
 ### Como desfaço uma edição? {#duvida-desfazer}
 
-O app não tem um botão de desfazer para os setlists: antes de uma mudança grande, guarde uma cópia com **Exportar setlist (pacote)**. Um setlist apagado vai para **Apagados** e volta com **Restaurar**. Nas letras, ouvindo a música, **Backspace** apaga o tempo da linha acima da escolhida.
+O app não tem um botão de desfazer para os setlists. Volte a uma cópia em **Setlists > Cópias de segurança**. Um setlist apagado vai para **Apagados** e volta com **Restaurar**. Nas letras, ouvindo a música, **Backspace** apaga o tempo da linha acima da escolhida.
 
 ### Qual edição do Live o app usa? {#duvida-edicao}
 
