@@ -26,7 +26,7 @@ If macOS says the app is damaged, open Terminal, run this command and open the a
 xattr -cr "/Applications/RC Setlist.app"
 ```
 
-We have not tested the app with Live on a Mac yet.
+We have not tested the app with Live on a Mac yet, and we have not opened the Intel version on a Mac.
 
 ## Connect the app to Live {#ligar-no-live}
 
@@ -333,7 +333,7 @@ The app has versions for Apple silicon and for Intel and needs macOS 13 or newer
 When there is a new version, the **New version available** row shows in **Settings > Help and information**.
 
 1. Click it and then **Update now**.
-2. If, on Mac, the app opens a folder with the new version, quit RC Setlist and replace the app in the Applications folder.
+2. If, on Mac, the app opens a folder with the new version, quit RC Setlist and replace the app in the Applications folder. We have not tested the update on a Mac yet: if it does not work, download the new zip from your [Gumroad library](https://app.gumroad.com/library) and replace the app.
 
 Setlists, lyrics, options and licence stay.
 

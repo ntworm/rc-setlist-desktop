@@ -26,7 +26,7 @@ Se o macOS disser que o app está danificado, abra o Terminal, rode este comando
 xattr -cr "/Applications/RC Setlist.app"
 ```
 
-Nós ainda não testamos o app com o Live num Mac.
+Nós ainda não testamos o app com o Live num Mac, nem abrimos a versão para Intel num Mac.
 
 ## Ligar o app ao Live {#ligar-no-live}
 
@@ -333,7 +333,7 @@ O app tem versões para Apple silicon e para Intel e pede macOS 13 ou mais novo.
 Quando há uma versão nova, a linha **Versão nova disponível** aparece em **Ajustes > Ajuda e informações**.
 
 1. Clique nela e depois em **Atualizar agora**.
-2. Se, no Mac, o app abrir uma pasta com a versão nova, feche o RC Setlist e troque o app na pasta Aplicativos.
+2. Se, no Mac, o app abrir uma pasta com a versão nova, feche o RC Setlist e troque o app na pasta Aplicativos. Nós ainda não testamos a atualização num Mac: se ela não funcionar, baixe o zip novo na sua [biblioteca do Gumroad](https://app.gumroad.com/library) e troque o app.
 
 Setlists, letras, opções e licença continuam.
 
