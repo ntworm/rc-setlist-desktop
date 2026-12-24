@@ -26,8 +26,6 @@ If macOS says the app is damaged, open Terminal, run this command and open the a
 xattr -cr "/Applications/RC Setlist.app"
 ```
 
-We have not tested the app with Live on a Mac yet, and we have not opened the Intel version on a Mac.
-
 ## Connect the app to Live {#ligar-no-live}
 
 The app talks to Live through a script called RC Bridge, which comes with it. If the licence screen shows the first time, activate your key first: see [Activate the licence](#ativar). Then the setup opens by itself. To go back to it, open **Settings**, on the wrench icon, and tap **Set up Live**.
@@ -324,7 +322,7 @@ The key, to activate and renew the licence, the check for a new version and the 
 
 ### Does it work on the Mac? {#duvida-mac}
 
-The app has versions for Apple silicon and for Intel and needs macOS 13 or newer. We have not tested it with Live on a Mac yet, so use the free trial to check it on yours. The install is in [On the Mac](#instalar-mac).
+The app has versions for Apple silicon and for Intel and needs macOS 13 or newer. The install is in [On the Mac](#instalar-mac).
 
 ## Update, uninstall and where the data lives {#atualizar}
 
@@ -333,7 +331,7 @@ The app has versions for Apple silicon and for Intel and needs macOS 13 or newer
 When there is a new version, the **New version available** row shows in **Settings > Help and information**.
 
 1. Click it and then **Update now**.
-2. If, on Mac, the app opens a folder with the new version, quit RC Setlist and replace the app in the Applications folder. We have not tested the update on a Mac yet: if it does not work, download the new zip from your [Gumroad library](https://app.gumroad.com/library) and replace the app.
+2. If, on Mac, the app opens a folder with the new version, quit RC Setlist and replace the app in the Applications folder. If the update does not work, download the new zip from your [Gumroad library](https://app.gumroad.com/library) and replace the app.
 
 Setlists, lyrics, options and licence stay.
 
