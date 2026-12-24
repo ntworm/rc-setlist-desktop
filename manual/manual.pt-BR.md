@@ -300,6 +300,10 @@ Quando você edita, sim. O nome, o loop, o click e o andamento que você muda na
 
 Sim. Um é o master e o outro é o slave. Em **Rede > Computadores**, escolha o papel de cada um e o que o slave segue: **Tudo**, **Transporte** ou **Independente**.
 
+### Dois Live Sets podem ter o mesmo nome? {#duvida-nome-do-set}
+
+Dê um nome próprio a cada Live Set. O RC Setlist só distingue os seus Sets pelo nome do arquivo, então dois Sets com o mesmo nome, mesmo em pastas diferentes, dividem os mesmos setlists.
+
 ### Como faço backup dos setlists? {#duvida-backup}
 
 O app guarda cópias sozinho. Para voltar a uma, pare o Live, abra **Setlists > Cópias de segurança** e escolha a data. A ordem, as cores, as notas e as letras voltam a ser as daquele dia, e o app guarda antes uma cópia de como está agora.

@@ -300,6 +300,10 @@ When you edit, yes. The name, the loop, the click and the tempo you change in th
 
 Yes. One is the master and the other is the slave. Under **Network > Computers**, choose the role of each one and what the slave follows: **All**, **Transport** or **Independent**.
 
+### Can two Live Sets have the same name? {#duvida-nome-do-set}
+
+Give each Live Set its own name. RC Setlist can tell your Sets apart only by their file name, so two Sets called the same, even in different folders, share the same setlists.
+
 ### How do I back up the setlists? {#duvida-backup}
 
 The app keeps copies by itself. To go back to one, stop Live, open **Setlists > Backups** and choose the date. The order, colours, notes and lyrics go back to that day, and the app first keeps a copy of how it is now.
