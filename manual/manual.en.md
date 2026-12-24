@@ -207,7 +207,7 @@ To delete a shortcut, press **Clear** on the row. In **MIDI**, the **MIDI input*
 
 ## Activate your licence {#ativar}
 
-The app costs US$19.90, in one payment, and one key works on one computer. The purchase is on the [RC Setlist page](https://gabworm.gumroad.com/l/rc-setlist), and the [free trial](https://gabworm.gumroad.com/l/rc-setlist-trial) lasts 10 days.
+The app costs US$19.90, in one payment. The same key works on Windows and on the Mac, on one computer. The purchase is on the [RC Setlist page](https://gabworm.gumroad.com/l/rc-setlist), and the [free trial](https://gabworm.gumroad.com/l/rc-setlist-trial) lasts 10 days.
 
 ### Activate a paid key {#ativar-uma-chave-paga}
 

@@ -207,7 +207,7 @@ Para apagar um atalho, aperte **Limpar** na linha. Em **MIDI**, a linha **Entrad
 
 ## Ativar a licença {#ativar}
 
-O app custa US$ 19,90, em um pagamento só, e uma chave vale para um computador. A compra fica na [página do RC Setlist](https://gabworm.gumroad.com/l/rc-setlist), e o [teste grátis](https://gabworm.gumroad.com/l/rc-setlist-trial) dura 10 dias.
+O app custa US$ 19,90, em um pagamento só. A mesma chave serve no Windows e no Mac, em um computador. A compra fica na [página do RC Setlist](https://gabworm.gumroad.com/l/rc-setlist), e o [teste grátis](https://gabworm.gumroad.com/l/rc-setlist-trial) dura 10 dias.
 
 ### Ativar uma chave paga {#ativar-uma-chave-paga}
 
